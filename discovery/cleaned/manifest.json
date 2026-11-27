@@ -1,0 +1,124 @@
+{
+  "original_sha256": {
+    "sku_master.csv": "4dd30ed89870bd897fbee88f2df39d62fd5be19b31d8b69f1f9efd48a2436bee",
+    "batch_master.csv": "c86d188c63a9fe581eb50a6c7e31cdfb4dc26753aaf6129031e3f3761f3c7deb",
+    "stockist_master.csv": "ed2a78068d53da03ac8e9eb6bfe5547652926f436a7ce497ec9ac4f423f33011",
+    "primary_sales.csv": "fce56c5829392dbecb959350c5e76bfe9c0f4b732195ea0ea4a39a51c8c196d7",
+    "cnf_stock_snapshot.csv": "fa768a018c3a4cee3a907768424d3a075a412bb52f560e1a87b31cff5ad4d1b0",
+    "expiry_claims.csv": "640f714e03a786e9ce26071189f20041dcfe5a4d655ffadcc2c13bb592e2f2bd",
+    "claim_emails.csv": "2bb5b1067df99c8f9debc8e2e6eeb947550f3112ed45334f6607b1e5a40eaa63"
+  },
+  "files": {
+    "sku_master": {
+      "rows_retained": 36,
+      "provisional_rows": 36,
+      "raw_exact_duplicate_candidates": 0,
+      "additional_normalized_duplicate_candidates": 0,
+      "changed_cells": 0,
+      "changes_by_rule": {},
+      "cleaned_sha256": "4baf9ef44eafcf353274b51a81c42728922b277d5817e6a78b2f5c75ae95a5b3"
+    },
+    "batch_master": {
+      "rows_retained": 663,
+      "provisional_rows": 663,
+      "raw_exact_duplicate_candidates": 0,
+      "additional_normalized_duplicate_candidates": 0,
+      "changed_cells": 1194,
+      "changes_by_rule": {
+        "date_to_iso": 1194
+      },
+      "cleaned_sha256": "08d3e5751356b590370a77eb9ccc960c9ce1e9c4ee29fc30802528800512dcb6"
+    },
+    "stockist_master": {
+      "rows_retained": 156,
+      "provisional_rows": 156,
+      "raw_exact_duplicate_candidates": 0,
+      "additional_normalized_duplicate_candidates": 0,
+      "changed_cells": 6,
+      "changes_by_rule": {
+        "date_to_iso": 6
+      },
+      "cleaned_sha256": "0748a402e6654db9e7948cc2b626073e6e1d64648b9725d87b8e3eedb9aebc5d"
+    },
+    "primary_sales": {
+      "rows_retained": 93809,
+      "provisional_rows": 93064,
+      "raw_exact_duplicate_candidates": 745,
+      "additional_normalized_duplicate_candidates": 1,
+      "changed_cells": 127058,
+      "changes_by_rule": {
+        "date_to_iso": 86298,
+        "no_scheme_marker": 32641,
+        "number_to_decimal_text": 5364,
+        "trim_upper_identifier": 2755
+      },
+      "cleaned_sha256": "e96f37dbbbf874fbe42c6d2291d9a46fa9d0c3f59c101774d0bf873d02172ac3"
+    },
+    "cnf_stock_snapshot": {
+      "rows_retained": 5015,
+      "provisional_rows": 5015,
+      "raw_exact_duplicate_candidates": 0,
+      "additional_normalized_duplicate_candidates": 0,
+      "changed_cells": 10190,
+      "changes_by_rule": {
+        "date_to_iso": 9760,
+        "number_to_decimal_text": 265,
+        "known_cnf_alias": 165
+      },
+      "cleaned_sha256": "6f67b1561595cf5ea9b5ce9f7ef1f59636445cf08d6443a419162c9bcbbfa200"
+    },
+    "expiry_claims": {
+      "rows_retained": 4526,
+      "provisional_rows": 4503,
+      "raw_exact_duplicate_candidates": 23,
+      "additional_normalized_duplicate_candidates": 0,
+      "changed_cells": 13080,
+      "changes_by_rule": {
+        "date_to_iso": 12295,
+        "number_to_decimal_text": 240,
+        "trim_upper_identifier": 221,
+        "reference_backed_sku_alias": 143,
+        "reference_backed_invoice_alias": 181
+      },
+      "cleaned_sha256": "5b17038f07dc5b326e9d45b563ee9bd18ea100a7662a75eb96df9f4e536a6144"
+    },
+    "claim_emails": {
+      "rows_retained": 30,
+      "provisional_rows": 30,
+      "raw_exact_duplicate_candidates": 0,
+      "additional_normalized_duplicate_candidates": 0,
+      "changed_cells": 30,
+      "changes_by_rule": {
+        "date_to_iso": 30
+      },
+      "cleaned_sha256": "d84e3a1f6c3945c7757fdd71e2cd1d0b87cfc0520a57250c17ae959596a98772"
+    }
+  },
+  "analysis_basis": "All source rows retained in cleaned files. Only raw exact repeats excluded from provisional analysis. Normalized-equal candidates retained.",
+  "limitations": [
+    "Order grouping lacks an order-line ID.",
+    "Stock snapshot repeated batch grain remains unresolved.",
+    "Claim timing provisionally uses claim_date as receipt.",
+    "Mailbox identity hints are not authenticated.",
+    "Formatting aliases do not authorize claims or establish historical evidence."
+  ],
+  "parse_review_count": 0,
+  "dependent_views": {
+    "sales_order_candidates": 87186,
+    "order_groups_needing_review": 0,
+    "stock_sku_candidates": 3024,
+    "stock_groups_with_unresolved_batch_grain": 744,
+    "claims_recheck_records": 4503,
+    "claims_recheck_counts": {
+      "missing_invoice_evidence_route": 879,
+      "outside_invoice_window": 232,
+      "unmatched_batch_no": 971,
+      "invoice_not_found": 768,
+      "no_observed_prior_supply": 971,
+      "missing_claim_value": 135,
+      "outside_master_expiry_window": 240,
+      "exceeds_observed_prior_supply": 36
+    },
+    "same_quantity_multi_credit_candidate_groups": 61
+  }
+}

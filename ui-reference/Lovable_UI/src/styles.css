@@ -1,0 +1,106 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-approve: var(--approve);
+  --color-approve-soft: var(--approve-soft);
+  --color-escalate: var(--escalate);
+  --color-escalate-soft: var(--escalate-soft);
+  --color-reject: var(--reject);
+  --color-reject-soft: var(--reject-soft);
+  --color-paper: var(--paper);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.968 0.011 85);
+  --paper: oklch(0.985 0.007 85);
+  --foreground: oklch(0.27 0.035 250);
+  --card: oklch(0.99 0.005 85);
+  --card-foreground: oklch(0.27 0.035 250);
+  --popover: oklch(0.99 0.005 85);
+  --popover-foreground: oklch(0.27 0.035 250);
+  --primary: oklch(0.47 0.08 188);
+  --primary-foreground: oklch(0.98 0.01 85);
+  --secondary: oklch(0.935 0.015 85);
+  --secondary-foreground: oklch(0.27 0.035 250);
+  --muted: oklch(0.935 0.015 85);
+  --muted-foreground: oklch(0.5 0.025 250);
+  --accent: oklch(0.92 0.04 80);
+  --accent-foreground: oklch(0.27 0.035 250);
+  --destructive: oklch(0.53 0.15 27);
+  --destructive-foreground: oklch(0.98 0.01 85);
+  --border: oklch(0.88 0.02 85);
+  --input: oklch(0.88 0.02 85);
+  --ring: oklch(0.47 0.08 188);
+  --ink: oklch(0.27 0.035 250);
+  --ink-foreground: oklch(0.95 0.015 85);
+  --approve: oklch(0.47 0.08 188);
+  --approve-soft: oklch(0.93 0.04 185);
+  --escalate: oklch(0.62 0.13 72);
+  --escalate-soft: oklch(0.94 0.05 82);
+  --reject: oklch(0.53 0.15 27);
+  --reject-soft: oklch(0.93 0.04 27);
+  --chart-1: oklch(0.47 0.08 188);
+  --chart-2: oklch(0.68 0.13 75);
+  --chart-3: oklch(0.53 0.15 27);
+  --chart-4: oklch(0.27 0.035 250);
+  --chart-5: oklch(0.65 0.05 230);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+}
+
+@utility tabular { font-variant-numeric: tabular-nums; }
+@utility font-display { font-family: var(--font-display); }
+@utility shimmer-line {
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--escalate) 60%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }

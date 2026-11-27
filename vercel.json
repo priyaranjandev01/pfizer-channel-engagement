@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    { "src": "frontend/package.json", "use": "@vercel/static-build", "config": { "distDir": "dist" } },
+    { "src": "api.py", "use": "@vercel/python", "config": { "maxDuration": 180, "excludeFiles": "{frontend/**,ui-reference/**,data-pack/**,backend/tests/**,backend/.venv/**,discovery/cleaned/orders.csv}" } }
+  ],
+  "routes": [
+    { "src": "/sw.js", "headers": { "Cache-Control": "no-cache, no-store, must-revalidate", "Service-Worker-Allowed": "/" }, "continue": true },
+    { "src": "/manifest.webmanifest", "headers": { "Cache-Control": "no-cache", "Content-Type": "application/manifest+json" }, "continue": true },
+    { "src": "/api/(.*)", "headers": { "Cache-Control": "no-store" }, "dest": "/api.py" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "headers": { "Cache-Control": "no-cache" }, "dest": "/index.html" }
+  ]
+}

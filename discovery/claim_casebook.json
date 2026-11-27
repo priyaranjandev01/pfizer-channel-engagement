@@ -1,0 +1,3597 @@
+{
+  "source_sha256": {
+    "expiry_claims.csv": "640f714e03a786e9ce26071189f20041dcfe5a4d655ffadcc2c13bb592e2f2bd",
+    "primary_sales.csv": "fce56c5829392dbecb959350c5e76bfe9c0f4b732195ea0ea4a39a51c8c196d7",
+    "sku_master.csv": "4dd30ed89870bd897fbee88f2df39d62fd5be19b31d8b69f1f9efd48a2436bee",
+    "batch_master.csv": "c86d188c63a9fe581eb50a6c7e31cdfb4dc26753aaf6129031e3f3761f3c7deb",
+    "stockist_master.csv": "ed2a78068d53da03ac8e9eb6bfe5547652926f436a7ce497ec9ac4f423f33011"
+  },
+  "first_pass_profile_sha256": "23d2d71e03b981e32a22541b21aff7482fcbb8ed759f851578441105c086c91a",
+  "alias_audit_counts": {
+    "invoice_not_found_after_candidate_alias": 768,
+    "sku_alias_candidate_rows": 143,
+    "invoice_alias_candidate_rows": 180,
+    "sku_unmatched_after_candidate_alias": 0,
+    "batch_sku_mismatch_after_candidate_alias": 0,
+    "invoice_identity_mismatch_after_candidate_alias": 0
+  },
+  "alias_candidates": [
+    {
+      "source_row": 60,
+      "field": "sku_code",
+      "raw": "PFL-1301",
+      "candidate": "PFL1301"
+    },
+    {
+      "source_row": 126,
+      "field": "sku_code",
+      "raw": "PFL-1602",
+      "candidate": "PFL1602"
+    },
+    {
+      "source_row": 241,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 266,
+      "field": "sku_code",
+      "raw": "PFL-1005",
+      "candidate": "PFL1005"
+    },
+    {
+      "source_row": 285,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 335,
+      "field": "sku_code",
+      "raw": "PFL-1006",
+      "candidate": "PFL1006"
+    },
+    {
+      "source_row": 350,
+      "field": "sku_code",
+      "raw": "PFL-1002",
+      "candidate": "PFL1002"
+    },
+    {
+      "source_row": 359,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2409/014615",
+      "candidate": "INV/E01/2409/014615"
+    },
+    {
+      "source_row": 376,
+      "field": "sku_code",
+      "raw": "PFL-1002",
+      "candidate": "PFL1002"
+    },
+    {
+      "source_row": 408,
+      "field": "sku_code",
+      "raw": "PFL-1501",
+      "candidate": "PFL1501"
+    },
+    {
+      "source_row": 446,
+      "field": "sku_code",
+      "raw": "PFL-1403",
+      "candidate": "PFL1403"
+    },
+    {
+      "source_row": 452,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 480,
+      "field": "sku_code",
+      "raw": "PFL-1204",
+      "candidate": "PFL1204"
+    },
+    {
+      "source_row": 541,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 544,
+      "field": "sku_code",
+      "raw": "PFL-1205",
+      "candidate": "PFL1205"
+    },
+    {
+      "source_row": 555,
+      "field": "sku_code",
+      "raw": "PFL-1302",
+      "candidate": "PFL1302"
+    },
+    {
+      "source_row": 569,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 572,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2410/018699",
+      "candidate": "INV/S02/2410/018699"
+    },
+    {
+      "source_row": 635,
+      "field": "sku_code",
+      "raw": "PFL-1601",
+      "candidate": "PFL1601"
+    },
+    {
+      "source_row": 647,
+      "field": "sku_code",
+      "raw": "PFL-1403",
+      "candidate": "PFL1403"
+    },
+    {
+      "source_row": 659,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 677,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 730,
+      "field": "sku_code",
+      "raw": "PFL-1102",
+      "candidate": "PFL1102"
+    },
+    {
+      "source_row": 740,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 752,
+      "field": "sku_code",
+      "raw": "PFL-1505",
+      "candidate": "PFL1505"
+    },
+    {
+      "source_row": 766,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 781,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 791,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 836,
+      "field": "sku_code",
+      "raw": "PFL-1102",
+      "candidate": "PFL1102"
+    },
+    {
+      "source_row": 884,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2501/027328",
+      "candidate": "INV/S02/2501/027328"
+    },
+    {
+      "source_row": 907,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 934,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 942,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 959,
+      "field": "sku_code",
+      "raw": "PFL-1402",
+      "candidate": "PFL1402"
+    },
+    {
+      "source_row": 964,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2407/009131",
+      "candidate": "INV/E01/2407/009131"
+    },
+    {
+      "source_row": 1002,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2405/003336",
+      "candidate": "INV/E01/2405/003336"
+    },
+    {
+      "source_row": 1004,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 1008,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2502/029989",
+      "candidate": "INV/S02/2502/029989"
+    },
+    {
+      "source_row": 1042,
+      "field": "sku_code",
+      "raw": "PFL-1404",
+      "candidate": "PFL1404"
+    },
+    {
+      "source_row": 1066,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 1079,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 1104,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 1126,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 1128,
+      "field": "sku_code",
+      "raw": "PFL-1102",
+      "candidate": "PFL1102"
+    },
+    {
+      "source_row": 1131,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2405/004097",
+      "candidate": "INV/W01/2405/004097"
+    },
+    {
+      "source_row": 1163,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2502/029302",
+      "candidate": "INV/W01/2502/029302"
+    },
+    {
+      "source_row": 1171,
+      "field": "sku_code",
+      "raw": "PFL-1008",
+      "candidate": "PFL1008"
+    },
+    {
+      "source_row": 1199,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2405/003443",
+      "candidate": "INV/E01/2405/003443"
+    },
+    {
+      "source_row": 1200,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2406/007460",
+      "candidate": "INV/S01/2406/007460"
+    },
+    {
+      "source_row": 1209,
+      "field": "sku_code",
+      "raw": "PFL-1201",
+      "candidate": "PFL1201"
+    },
+    {
+      "source_row": 1215,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 1218,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1237,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2503/032864",
+      "candidate": "INV/S01/2503/032864"
+    },
+    {
+      "source_row": 1241,
+      "field": "sku_code",
+      "raw": "PFL-1304",
+      "candidate": "PFL1304"
+    },
+    {
+      "source_row": 1243,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2405/003265",
+      "candidate": "INV/N02/2405/003265"
+    },
+    {
+      "source_row": 1308,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2406/007110",
+      "candidate": "INV/W01/2406/007110"
+    },
+    {
+      "source_row": 1311,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1317,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2406/005595",
+      "candidate": "INV/N02/2406/005595"
+    },
+    {
+      "source_row": 1330,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2409/016209",
+      "candidate": "INV/S02/2409/016209"
+    },
+    {
+      "source_row": 1339,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2409/014398",
+      "candidate": "INV/E01/2409/014398"
+    },
+    {
+      "source_row": 1382,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1399,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2406/006679",
+      "candidate": "INV/W01/2406/006679"
+    },
+    {
+      "source_row": 1439,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2409/013849",
+      "candidate": "INV/N02/2409/013849"
+    },
+    {
+      "source_row": 1443,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2406/006177",
+      "candidate": "INV/E01/2406/006177"
+    },
+    {
+      "source_row": 1449,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2406/006233",
+      "candidate": "INV/E01/2406/006233"
+    },
+    {
+      "source_row": 1451,
+      "field": "sku_code",
+      "raw": "PFL-1103",
+      "candidate": "PFL1103"
+    },
+    {
+      "source_row": 1464,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2406/006181",
+      "candidate": "INV/E01/2406/006181"
+    },
+    {
+      "source_row": 1471,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2409/013217",
+      "candidate": "INV/N01/2409/013217"
+    },
+    {
+      "source_row": 1480,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2409/016099",
+      "candidate": "INV/S02/2409/016099"
+    },
+    {
+      "source_row": 1487,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2406/007102",
+      "candidate": "INV/W01/2406/007102"
+    },
+    {
+      "source_row": 1504,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2409/013856",
+      "candidate": "INV/N02/2409/013856"
+    },
+    {
+      "source_row": 1517,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1528,
+      "field": "sku_code",
+      "raw": "PFL-1103",
+      "candidate": "PFL1103"
+    },
+    {
+      "source_row": 1544,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2406/006143",
+      "candidate": "INV/E01/2406/006143"
+    },
+    {
+      "source_row": 1557,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2405/002973",
+      "candidate": "INV/N02/2405/002973"
+    },
+    {
+      "source_row": 1564,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 1571,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2505/037976",
+      "candidate": "INV/W01/2505/037976"
+    },
+    {
+      "source_row": 1574,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1594,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2409/014389",
+      "candidate": "INV/E01/2409/014389"
+    },
+    {
+      "source_row": 1605,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2412/021887",
+      "candidate": "INV/N01/2412/021887"
+    },
+    {
+      "source_row": 1608,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1613,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2406/004968",
+      "candidate": "INV/N01/2406/004968"
+    },
+    {
+      "source_row": 1616,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2409/013340",
+      "candidate": "INV/N01/2409/013340"
+    },
+    {
+      "source_row": 1624,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2409/013859",
+      "candidate": "INV/N02/2409/013859"
+    },
+    {
+      "source_row": 1626,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2408/011599",
+      "candidate": "INV/E01/2408/011599"
+    },
+    {
+      "source_row": 1634,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2408/011523",
+      "candidate": "INV/N02/2408/011523"
+    },
+    {
+      "source_row": 1639,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2410/018143",
+      "candidate": "INV/W01/2410/018143"
+    },
+    {
+      "source_row": 1648,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2411/019260",
+      "candidate": "INV/N01/2411/019260"
+    },
+    {
+      "source_row": 1650,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1686,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 1698,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2506/041261",
+      "candidate": "INV/W01/2506/041261"
+    },
+    {
+      "source_row": 1722,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2409/013337",
+      "candidate": "INV/N01/2409/013337"
+    },
+    {
+      "source_row": 1724,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2409/015364",
+      "candidate": "INV/W01/2409/015364"
+    },
+    {
+      "source_row": 1728,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2409/014387",
+      "candidate": "INV/E01/2409/014387"
+    },
+    {
+      "source_row": 1748,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2406/005071",
+      "candidate": "INV/N01/2406/005071"
+    },
+    {
+      "source_row": 1767,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 1771,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1771,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2407/010256",
+      "candidate": "INV/S01/2407/010256"
+    },
+    {
+      "source_row": 1775,
+      "field": "sku_code",
+      "raw": "PFL-1103",
+      "candidate": "PFL1103"
+    },
+    {
+      "source_row": 1790,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2507/043908",
+      "candidate": "INV/W01/2507/043908"
+    },
+    {
+      "source_row": 1803,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2409/015589",
+      "candidate": "INV/S01/2409/015589"
+    },
+    {
+      "source_row": 1821,
+      "field": "sku_code",
+      "raw": "PFL-1103",
+      "candidate": "PFL1103"
+    },
+    {
+      "source_row": 1835,
+      "field": "sku_code",
+      "raw": "PFL-1002",
+      "candidate": "PFL1002"
+    },
+    {
+      "source_row": 1851,
+      "field": "sku_code",
+      "raw": "PFL-1103",
+      "candidate": "PFL1103"
+    },
+    {
+      "source_row": 1860,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2409/014568",
+      "candidate": "INV/E01/2409/014568"
+    },
+    {
+      "source_row": 1868,
+      "field": "sku_code",
+      "raw": "PFL-1002",
+      "candidate": "PFL1002"
+    },
+    {
+      "source_row": 1885,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2405/004605",
+      "candidate": "INV/S02/2405/004605"
+    },
+    {
+      "source_row": 1921,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 1922,
+      "field": "sku_code",
+      "raw": "PFL-1002",
+      "candidate": "PFL1002"
+    },
+    {
+      "source_row": 1926,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2508/046120",
+      "candidate": "INV/E01/2508/046120"
+    },
+    {
+      "source_row": 1927,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2409/013842",
+      "candidate": "INV/N02/2409/013842"
+    },
+    {
+      "source_row": 1929,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1946,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2407/010728",
+      "candidate": "INV/S02/2407/010728"
+    },
+    {
+      "source_row": 1948,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2412/021599",
+      "candidate": "INV/N01/2412/021599"
+    },
+    {
+      "source_row": 1954,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2411/020880",
+      "candidate": "INV/S01/2411/020880"
+    },
+    {
+      "source_row": 1961,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2409/015896",
+      "candidate": "INV/S01/2409/015896"
+    },
+    {
+      "source_row": 1967,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 1971,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2411/021117",
+      "candidate": "INV/S02/2411/021117"
+    },
+    {
+      "source_row": 2002,
+      "field": "sku_code",
+      "raw": "PFL-1002",
+      "candidate": "PFL1002"
+    },
+    {
+      "source_row": 2008,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2407/010448",
+      "candidate": "INV/S02/2407/010448"
+    },
+    {
+      "source_row": 2016,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 2028,
+      "field": "sku_code",
+      "raw": "PFL-1003",
+      "candidate": "PFL1003"
+    },
+    {
+      "source_row": 2041,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2408/012434",
+      "candidate": "INV/S01/2408/012434"
+    },
+    {
+      "source_row": 2064,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 2082,
+      "field": "sku_code",
+      "raw": "PFL-1301",
+      "candidate": "PFL1301"
+    },
+    {
+      "source_row": 2121,
+      "field": "sku_code",
+      "raw": "PFL-1304",
+      "candidate": "PFL1304"
+    },
+    {
+      "source_row": 2124,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2412/021902",
+      "candidate": "INV/N01/2412/021902"
+    },
+    {
+      "source_row": 2141,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2509/049093",
+      "candidate": "INV/E01/2509/049093"
+    },
+    {
+      "source_row": 2187,
+      "field": "sku_code",
+      "raw": "PFL-1102",
+      "candidate": "PFL1102"
+    },
+    {
+      "source_row": 2187,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2406/007286",
+      "candidate": "INV/S01/2406/007286"
+    },
+    {
+      "source_row": 2197,
+      "field": "sku_code",
+      "raw": "PFL-1301",
+      "candidate": "PFL1301"
+    },
+    {
+      "source_row": 2216,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2409/016101",
+      "candidate": "INV/S02/2409/016101"
+    },
+    {
+      "source_row": 2235,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2409/016097",
+      "candidate": "INV/S02/2409/016097"
+    },
+    {
+      "source_row": 2236,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2410/018989",
+      "candidate": "INV/S02/2410/018989"
+    },
+    {
+      "source_row": 2237,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2412/024508",
+      "candidate": "INV/S01/2412/024508"
+    },
+    {
+      "source_row": 2282,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 2297,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2412/022698",
+      "candidate": "INV/N02/2412/022698"
+    },
+    {
+      "source_row": 2302,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 2312,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 2317,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 2342,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 2375,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 2376,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2411/019347",
+      "candidate": "INV/N01/2411/019347"
+    },
+    {
+      "source_row": 2408,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2412/025204",
+      "candidate": "INV/S02/2412/025204"
+    },
+    {
+      "source_row": 2409,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2405/004667",
+      "candidate": "INV/S02/2405/004667"
+    },
+    {
+      "source_row": 2431,
+      "field": "sku_code",
+      "raw": "PFL-1104",
+      "candidate": "PFL1104"
+    },
+    {
+      "source_row": 2436,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2412/024728",
+      "candidate": "INV/S02/2412/024728"
+    },
+    {
+      "source_row": 2459,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2412/023760",
+      "candidate": "INV/W01/2412/023760"
+    },
+    {
+      "source_row": 2462,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2408/012512",
+      "candidate": "INV/S01/2408/012512"
+    },
+    {
+      "source_row": 2486,
+      "field": "sku_code",
+      "raw": "PFL-1102",
+      "candidate": "PFL1102"
+    },
+    {
+      "source_row": 2510,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 2512,
+      "field": "sku_code",
+      "raw": "PFL-1003",
+      "candidate": "PFL1003"
+    },
+    {
+      "source_row": 2526,
+      "field": "sku_code",
+      "raw": "PFL-1102",
+      "candidate": "PFL1102"
+    },
+    {
+      "source_row": 2526,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2406/008174",
+      "candidate": "INV/S02/2406/008174"
+    },
+    {
+      "source_row": 2554,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2404/002082",
+      "candidate": "INV/S02/2404/002082"
+    },
+    {
+      "source_row": 2581,
+      "field": "sku_code",
+      "raw": "PFL-1003",
+      "candidate": "PFL1003"
+    },
+    {
+      "source_row": 2588,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2404/001219",
+      "candidate": "INV/E01/2404/001219"
+    },
+    {
+      "source_row": 2590,
+      "field": "sku_code",
+      "raw": "PFL-1301",
+      "candidate": "PFL1301"
+    },
+    {
+      "source_row": 2593,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 2597,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2410/018098",
+      "candidate": "INV/W01/2410/018098"
+    },
+    {
+      "source_row": 2634,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2406/007407",
+      "candidate": "INV/S01/2406/007407"
+    },
+    {
+      "source_row": 2641,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2405/003820",
+      "candidate": "INV/W01/2405/003820"
+    },
+    {
+      "source_row": 2644,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 2649,
+      "field": "sku_code",
+      "raw": "PFL-1102",
+      "candidate": "PFL1102"
+    },
+    {
+      "source_row": 2655,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2505/038507",
+      "candidate": "INV/S02/2505/038507"
+    },
+    {
+      "source_row": 2672,
+      "field": "sku_code",
+      "raw": "PFL-1202",
+      "candidate": "PFL1202"
+    },
+    {
+      "source_row": 2674,
+      "field": "sku_code",
+      "raw": "PFL-1302",
+      "candidate": "PFL1302"
+    },
+    {
+      "source_row": 2674,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2408/012543",
+      "candidate": "INV/S01/2408/012543"
+    },
+    {
+      "source_row": 2679,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2503/031560",
+      "candidate": "INV/E01/2503/031560"
+    },
+    {
+      "source_row": 2685,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 2686,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2409/016503",
+      "candidate": "INV/S02/2409/016503"
+    },
+    {
+      "source_row": 2691,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2412/024883",
+      "candidate": "INV/S02/2412/024883"
+    },
+    {
+      "source_row": 2693,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2504/035207",
+      "candidate": "INV/W01/2504/035207"
+    },
+    {
+      "source_row": 2701,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2412/022498",
+      "candidate": "INV/N02/2412/022498"
+    },
+    {
+      "source_row": 2710,
+      "field": "sku_code",
+      "raw": "PFL-1103",
+      "candidate": "PFL1103"
+    },
+    {
+      "source_row": 2725,
+      "field": "sku_code",
+      "raw": "PFL-1404",
+      "candidate": "PFL1404"
+    },
+    {
+      "source_row": 2755,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2412/022842",
+      "candidate": "INV/E01/2412/022842"
+    },
+    {
+      "source_row": 2783,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2406/006832",
+      "candidate": "INV/W01/2406/006832"
+    },
+    {
+      "source_row": 2795,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 2811,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2501/026144",
+      "candidate": "INV/E01/2501/026144"
+    },
+    {
+      "source_row": 2816,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2502/028560",
+      "candidate": "INV/E01/2502/028560"
+    },
+    {
+      "source_row": 2818,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2503/032139",
+      "candidate": "INV/W01/2503/032139"
+    },
+    {
+      "source_row": 2829,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 2840,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2503/031554",
+      "candidate": "INV/E01/2503/031554"
+    },
+    {
+      "source_row": 2846,
+      "field": "sku_code",
+      "raw": "PFL-1304",
+      "candidate": "PFL1304"
+    },
+    {
+      "source_row": 2906,
+      "field": "sku_code",
+      "raw": "PFL-1202",
+      "candidate": "PFL1202"
+    },
+    {
+      "source_row": 2947,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2406/008214",
+      "candidate": "INV/S02/2406/008214"
+    },
+    {
+      "source_row": 2955,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 2963,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2409/014381",
+      "candidate": "INV/E01/2409/014381"
+    },
+    {
+      "source_row": 2992,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2412/023729",
+      "candidate": "INV/W01/2412/023729"
+    },
+    {
+      "source_row": 2996,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2505/036848",
+      "candidate": "INV/N02/2505/036848"
+    },
+    {
+      "source_row": 2997,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2406/006552",
+      "candidate": "INV/E01/2406/006552"
+    },
+    {
+      "source_row": 3008,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2406/007607",
+      "candidate": "INV/S01/2406/007607"
+    },
+    {
+      "source_row": 3025,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2408/011244",
+      "candidate": "INV/N02/2408/011244"
+    },
+    {
+      "source_row": 3029,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2412/024717",
+      "candidate": "INV/S02/2412/024717"
+    },
+    {
+      "source_row": 3033,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2505/037675",
+      "candidate": "INV/W01/2505/037675"
+    },
+    {
+      "source_row": 3041,
+      "field": "sku_code",
+      "raw": "PFL-1204",
+      "candidate": "PFL1204"
+    },
+    {
+      "source_row": 3054,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2407/008449",
+      "candidate": "INV/N01/2407/008449"
+    },
+    {
+      "source_row": 3055,
+      "field": "sku_code",
+      "raw": "PFL-1005",
+      "candidate": "PFL1005"
+    },
+    {
+      "source_row": 3099,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2504/034828",
+      "candidate": "INV/E01/2504/034828"
+    },
+    {
+      "source_row": 3125,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 3138,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2412/021751",
+      "candidate": "INV/N01/2412/021751"
+    },
+    {
+      "source_row": 3151,
+      "field": "sku_code",
+      "raw": "PFL-1304",
+      "candidate": "PFL1304"
+    },
+    {
+      "source_row": 3160,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2406/007743",
+      "candidate": "INV/S02/2406/007743"
+    },
+    {
+      "source_row": 3171,
+      "field": "sku_code",
+      "raw": "PFL-1003",
+      "candidate": "PFL1003"
+    },
+    {
+      "source_row": 3185,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2503/031562",
+      "candidate": "INV/E01/2503/031562"
+    },
+    {
+      "source_row": 3190,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2409/014379",
+      "candidate": "INV/E01/2409/014379"
+    },
+    {
+      "source_row": 3191,
+      "field": "sku_code",
+      "raw": "PFL-1102",
+      "candidate": "PFL1102"
+    },
+    {
+      "source_row": 3212,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2409/015503",
+      "candidate": "INV/S01/2409/015503"
+    },
+    {
+      "source_row": 3215,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2412/024979",
+      "candidate": "INV/S02/2412/024979"
+    },
+    {
+      "source_row": 3226,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2407/009837",
+      "candidate": "INV/W01/2407/009837"
+    },
+    {
+      "source_row": 3247,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2503/030907",
+      "candidate": "INV/N02/2503/030907"
+    },
+    {
+      "source_row": 3250,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2603/068320",
+      "candidate": "INV/S01/2603/068320"
+    },
+    {
+      "source_row": 3257,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 3261,
+      "field": "sku_code",
+      "raw": "PFL-1104",
+      "candidate": "PFL1104"
+    },
+    {
+      "source_row": 3264,
+      "field": "sku_code",
+      "raw": "PFL-1002",
+      "candidate": "PFL1002"
+    },
+    {
+      "source_row": 3289,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2503/030201",
+      "candidate": "INV/N01/2503/030201"
+    },
+    {
+      "source_row": 3295,
+      "field": "sku_code",
+      "raw": "PFL-1205",
+      "candidate": "PFL1205"
+    },
+    {
+      "source_row": 3320,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 3331,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2409/014806",
+      "candidate": "INV/E01/2409/014806"
+    },
+    {
+      "source_row": 3339,
+      "field": "sku_code",
+      "raw": "PFL-1603",
+      "candidate": "PFL1603"
+    },
+    {
+      "source_row": 3362,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2409/013426",
+      "candidate": "INV/N01/2409/013426"
+    },
+    {
+      "source_row": 3365,
+      "field": "sku_code",
+      "raw": "PFL-1205",
+      "candidate": "PFL1205"
+    },
+    {
+      "source_row": 3368,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2603/066116",
+      "candidate": "INV/N02/2603/066116"
+    },
+    {
+      "source_row": 3391,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2412/021905",
+      "candidate": "INV/N01/2412/021905"
+    },
+    {
+      "source_row": 3394,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2603/067401",
+      "candidate": "INV/W01/2603/067401"
+    },
+    {
+      "source_row": 3411,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2503/033574",
+      "candidate": "INV/S02/2503/033574"
+    },
+    {
+      "source_row": 3422,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 3424,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 3429,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2412/022573",
+      "candidate": "INV/N02/2412/022573"
+    },
+    {
+      "source_row": 3432,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2412/024431",
+      "candidate": "INV/S01/2412/024431"
+    },
+    {
+      "source_row": 3482,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2503/031559",
+      "candidate": "INV/E01/2503/031559"
+    },
+    {
+      "source_row": 3487,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2410/017274",
+      "candidate": "INV/N02/2410/017274"
+    },
+    {
+      "source_row": 3498,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2503/031704",
+      "candidate": "INV/E01/2503/031704"
+    },
+    {
+      "source_row": 3504,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2502/027736",
+      "candidate": "INV/N01/2502/027736"
+    },
+    {
+      "source_row": 3518,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2504/035799",
+      "candidate": "INV/S01/2504/035799"
+    },
+    {
+      "source_row": 3526,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2505/037994",
+      "candidate": "INV/W01/2505/037994"
+    },
+    {
+      "source_row": 3532,
+      "field": "sku_code",
+      "raw": "PFL-1104",
+      "candidate": "PFL1104"
+    },
+    {
+      "source_row": 3536,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2412/022033",
+      "candidate": "INV/N01/2412/022033"
+    },
+    {
+      "source_row": 3558,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2504/033986",
+      "candidate": "INV/N01/2504/033986"
+    },
+    {
+      "source_row": 3563,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2410/017934",
+      "candidate": "INV/W01/2410/017934"
+    },
+    {
+      "source_row": 3566,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2412/024922",
+      "candidate": "INV/S02/2412/024922"
+    },
+    {
+      "source_row": 3570,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2503/030604",
+      "candidate": "INV/N01/2503/030604"
+    },
+    {
+      "source_row": 3576,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 3592,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2412/022380",
+      "candidate": "INV/N02/2412/022380"
+    },
+    {
+      "source_row": 3603,
+      "field": "sku_code",
+      "raw": "PFL-1007",
+      "candidate": "PFL1007"
+    },
+    {
+      "source_row": 3604,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2506/040318",
+      "candidate": "INV/E01/2506/040318"
+    },
+    {
+      "source_row": 3605,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2605/072344",
+      "candidate": "INV/N02/2605/072344"
+    },
+    {
+      "source_row": 3611,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2412/022372",
+      "candidate": "INV/N02/2412/022372"
+    },
+    {
+      "source_row": 3613,
+      "field": "sku_code",
+      "raw": "PFL-1401",
+      "candidate": "PFL1401"
+    },
+    {
+      "source_row": 3618,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2412/023051",
+      "candidate": "INV/E01/2412/023051"
+    },
+    {
+      "source_row": 3647,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2410/017275",
+      "candidate": "INV/N02/2410/017275"
+    },
+    {
+      "source_row": 3653,
+      "field": "sku_code",
+      "raw": "PFL-1302",
+      "candidate": "PFL1302"
+    },
+    {
+      "source_row": 3681,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 3707,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2412/021985",
+      "candidate": "INV/N01/2412/021985"
+    },
+    {
+      "source_row": 3709,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2412/023138",
+      "candidate": "INV/E01/2412/023138"
+    },
+    {
+      "source_row": 3713,
+      "field": "sku_code",
+      "raw": "PFL-1103",
+      "candidate": "PFL1103"
+    },
+    {
+      "source_row": 3716,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2410/018479",
+      "candidate": "INV/S01/2410/018479"
+    },
+    {
+      "source_row": 3717,
+      "field": "sku_code",
+      "raw": "PFL-1007",
+      "candidate": "PFL1007"
+    },
+    {
+      "source_row": 3719,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 3727,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2409/015560",
+      "candidate": "INV/S01/2409/015560"
+    },
+    {
+      "source_row": 3820,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 3831,
+      "field": "sku_code",
+      "raw": "PFL-1301",
+      "candidate": "PFL1301"
+    },
+    {
+      "source_row": 3836,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2506/039069",
+      "candidate": "INV/N01/2506/039069"
+    },
+    {
+      "source_row": 3861,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2506/038886",
+      "candidate": "INV/N01/2506/038886"
+    },
+    {
+      "source_row": 3870,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2502/028440",
+      "candidate": "INV/N02/2502/028440"
+    },
+    {
+      "source_row": 3872,
+      "field": "sku_code",
+      "raw": "PFL-1302",
+      "candidate": "PFL1302"
+    },
+    {
+      "source_row": 3877,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 3922,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2503/033342",
+      "candidate": "INV/S02/2503/033342"
+    },
+    {
+      "source_row": 3938,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2606/075178",
+      "candidate": "INV/N02/2606/075178"
+    },
+    {
+      "source_row": 3952,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2412/022899",
+      "candidate": "INV/E01/2412/022899"
+    },
+    {
+      "source_row": 3954,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2505/038624",
+      "candidate": "INV/S02/2505/038624"
+    },
+    {
+      "source_row": 3964,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 3987,
+      "field": "sku_code",
+      "raw": "PFL-1105",
+      "candidate": "PFL1105"
+    },
+    {
+      "source_row": 4000,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2506/040312",
+      "candidate": "INV/E01/2506/040312"
+    },
+    {
+      "source_row": 4026,
+      "field": "sku_code",
+      "raw": "PFL-1304",
+      "candidate": "PFL1304"
+    },
+    {
+      "source_row": 4038,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2412/022794",
+      "candidate": "INV/E01/2412/022794"
+    },
+    {
+      "source_row": 4046,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    },
+    {
+      "source_row": 4047,
+      "field": "sku_code",
+      "raw": "PFL-1205",
+      "candidate": "PFL1205"
+    },
+    {
+      "source_row": 4092,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2507/045077",
+      "candidate": "INV/S02/2507/045077"
+    },
+    {
+      "source_row": 4093,
+      "field": "sku_code",
+      "raw": "PFL-1104",
+      "candidate": "PFL1104"
+    },
+    {
+      "source_row": 4093,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2412/021652",
+      "candidate": "INV/N01/2412/021652"
+    },
+    {
+      "source_row": 4094,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2503/030673",
+      "candidate": "INV/N01/2503/030673"
+    },
+    {
+      "source_row": 4120,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2509/050446",
+      "candidate": "INV/S01/2509/050446"
+    },
+    {
+      "source_row": 4129,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2503/030255",
+      "candidate": "INV/N01/2503/030255"
+    },
+    {
+      "source_row": 4130,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2503/031736",
+      "candidate": "INV/E01/2503/031736"
+    },
+    {
+      "source_row": 4131,
+      "field": "sku_code",
+      "raw": "PFL-1102",
+      "candidate": "PFL1102"
+    },
+    {
+      "source_row": 4131,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2506/039614",
+      "candidate": "INV/N02/2506/039614"
+    },
+    {
+      "source_row": 4137,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2503/031463",
+      "candidate": "INV/E01/2503/031463"
+    },
+    {
+      "source_row": 4139,
+      "field": "sku_code",
+      "raw": "PFL-1004",
+      "candidate": "PFL1004"
+    },
+    {
+      "source_row": 4155,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2607/078996",
+      "candidate": "INV/N02/2607/078996"
+    },
+    {
+      "source_row": 4183,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2503/030678",
+      "candidate": "INV/N01/2503/030678"
+    },
+    {
+      "source_row": 4198,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2506/040151",
+      "candidate": "INV/E01/2506/040151"
+    },
+    {
+      "source_row": 4201,
+      "field": "sku_code",
+      "raw": "PFL-1401",
+      "candidate": "PFL1401"
+    },
+    {
+      "source_row": 4212,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2502/029606",
+      "candidate": "INV/S01/2502/029606"
+    },
+    {
+      "source_row": 4213,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2503/031664",
+      "candidate": "INV/E01/2503/031664"
+    },
+    {
+      "source_row": 4218,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2505/037901",
+      "candidate": "INV/W01/2505/037901"
+    },
+    {
+      "source_row": 4230,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2503/030687",
+      "candidate": "INV/N01/2503/030687"
+    },
+    {
+      "source_row": 4238,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2503/032942",
+      "candidate": "INV/S01/2503/032942"
+    },
+    {
+      "source_row": 4249,
+      "field": "sku_code",
+      "raw": "PFL-1001",
+      "candidate": "PFL1001"
+    },
+    {
+      "source_row": 4256,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2509/048372",
+      "candidate": "INV/N02/2509/048372"
+    },
+    {
+      "source_row": 4263,
+      "field": "sku_code",
+      "raw": "PFL-1002",
+      "candidate": "PFL1002"
+    },
+    {
+      "source_row": 4271,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2608/081752",
+      "candidate": "INV/E01/2608/081752"
+    },
+    {
+      "source_row": 4275,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2503/030853",
+      "candidate": "INV/N02/2503/030853"
+    },
+    {
+      "source_row": 4292,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2506/040414",
+      "candidate": "INV/E01/2506/040414"
+    },
+    {
+      "source_row": 4318,
+      "field": "original_invoice_ref",
+      "raw": "INV-W01/2608/082176",
+      "candidate": "INV/W01/2608/082176"
+    },
+    {
+      "source_row": 4321,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2503/031044",
+      "candidate": "INV/N02/2503/031044"
+    },
+    {
+      "source_row": 4324,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2503/032811",
+      "candidate": "INV/S01/2503/032811"
+    },
+    {
+      "source_row": 4340,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2505/037261",
+      "candidate": "INV/E01/2505/037261"
+    },
+    {
+      "source_row": 4347,
+      "field": "original_invoice_ref",
+      "raw": "INV-E01/2409/014434",
+      "candidate": "INV/E01/2409/014434"
+    },
+    {
+      "source_row": 4356,
+      "field": "sku_code",
+      "raw": "PFL-1101",
+      "candidate": "PFL1101"
+    },
+    {
+      "source_row": 4361,
+      "field": "sku_code",
+      "raw": "PFL-1507",
+      "candidate": "PFL1507"
+    },
+    {
+      "source_row": 4394,
+      "field": "sku_code",
+      "raw": "PFL-1202",
+      "candidate": "PFL1202"
+    },
+    {
+      "source_row": 4405,
+      "field": "original_invoice_ref",
+      "raw": "INV-S01/2509/050441",
+      "candidate": "INV/S01/2509/050441"
+    },
+    {
+      "source_row": 4425,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2506/039638",
+      "candidate": "INV/N02/2506/039638"
+    },
+    {
+      "source_row": 4449,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2503/030422",
+      "candidate": "INV/N01/2503/030422"
+    },
+    {
+      "source_row": 4460,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2506/040082",
+      "candidate": "INV/N02/2506/040082"
+    },
+    {
+      "source_row": 4475,
+      "field": "original_invoice_ref",
+      "raw": "INV-N02/2412/022127",
+      "candidate": "INV/N02/2412/022127"
+    },
+    {
+      "source_row": 4502,
+      "field": "original_invoice_ref",
+      "raw": "INV-S02/2509/050966",
+      "candidate": "INV/S02/2509/050966"
+    },
+    {
+      "source_row": 4516,
+      "field": "sku_code",
+      "raw": "PFL-1002",
+      "candidate": "PFL1002"
+    },
+    {
+      "source_row": 4518,
+      "field": "sku_code",
+      "raw": "PFL-1504",
+      "candidate": "PFL1504"
+    },
+    {
+      "source_row": 4524,
+      "field": "original_invoice_ref",
+      "raw": "INV-N01/2507/043020",
+      "candidate": "INV/N01/2507/043020"
+    },
+    {
+      "source_row": 4525,
+      "field": "sku_code",
+      "raw": "PFL-1303",
+      "candidate": "PFL1303"
+    }
+  ],
+  "cases": [
+    {
+      "source_row": 3596,
+      "selection_reasons": [
+        "Explicit claim referenced in inbox"
+      ],
+      "claim": {
+        "claim_no": "CLM-2605-04488",
+        "claim_date": "12-05-2026",
+        "stockist_code": "STK0025",
+        "cnf_code": "CF-N01",
+        "sku_code": "PFL1401",
+        "batch_no": "F2440122",
+        "expiry_date_as_claimed": "31-05-2026",
+        "qty_claimed": "272",
+        "claim_value_inr": "26846.4",
+        "claim_type": "Near expiry",
+        "original_invoice_ref": "",
+        "status": "Credited",
+        "verified_by": "R.Malhotra",
+        "credit_note_no": "CN/N01/2606/92434",
+        "credit_note_date": "05-06-2026",
+        "credit_value_inr": "26846.4",
+        "remarks": "Inv ref missing, verified on batch"
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 3596,
+          "field": "original_invoice_ref",
+          "raw_value": "",
+          "check": "missing_invoice_evidence_route",
+          "level": "missing_evidence",
+          "detail": "Need batch purchase ledger and written Area Manager approval; no automatic rejection."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1401",
+        "candidate_invoice": "",
+        "invoice_exists": false,
+        "matched_invoice_lines": 0,
+        "observed_prior_paid_plus_free": "2457",
+        "invoice_date_deltas_days": [],
+        "claim_to_credit_days": 24,
+        "pending_age_at_2026_09_30": null,
+        "days_claim_minus_master_expiry": -19
+      },
+      "sku_master": {
+        "source_row": 24,
+        "record": {
+          "sku_code": "PFL1401",
+          "product_description": "Pantoprazole 40 mg tablets",
+          "pack": "Strip of 15",
+          "therapy_area": "Gastro",
+          "shelf_life_months": "24",
+          "storage": "Below 30C",
+          "nlem_scheduled": "Y",
+          "pts_inr": "98.7",
+          "mrp_inr": "138.2"
+        }
+      },
+      "batch_master": {
+        "source_row": 411,
+        "record": {
+          "batch_no": "F2440122",
+          "sku_code": "PFL1401",
+          "mfg_site": "GOA-01",
+          "mfg_date": "27-06-2024",
+          "expiry_date": "31-05-2026",
+          "batch_qty_packs": "266170"
+        }
+      },
+      "invoice_lines_matching_identity": [],
+      "invoice_reference_lines": [],
+      "prior_supply_lines": [
+        {
+          "source_row": 26739,
+          "record": {
+            "invoice_no": "INV/N01/2412/022066",
+            "invoice_date": "30-12-2024",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0025",
+            "sku_code": "PFL1401",
+            "batch_no": "F2440122",
+            "ordered_qty": "1100",
+            "invoiced_qty": "1000",
+            "free_qty": "100",
+            "pts_inr": "98.7",
+            "net_value_inr": "98700.0",
+            "scheme_code": "QS-FY25Q3-B"
+          }
+        },
+        {
+          "source_row": 27473,
+          "record": {
+            "invoice_no": "INV/N01/2501/025592",
+            "invoice_date": "04-01-2025",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0025",
+            "sku_code": "PFL1401",
+            "batch_no": "F2440122",
+            "ordered_qty": "504",
+            "invoiced_qty": "504",
+            "free_qty": "0",
+            "pts_inr": "98.7",
+            "net_value_inr": "49,744.80",
+            "scheme_code": "-"
+          }
+        },
+        {
+          "source_row": 31110,
+          "record": {
+            "invoice_no": "INV/N01/2502/028061",
+            "invoice_date": "14-02-2025",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0025",
+            "sku_code": "PFL1401",
+            "batch_no": "F2440122",
+            "ordered_qty": "853",
+            "invoiced_qty": "853",
+            "free_qty": "0",
+            "pts_inr": "98.7",
+            "net_value_inr": "84191.1",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [
+        {
+          "source_row": 3269,
+          "record": {
+            "claim_no": "CLM-2603-01616",
+            "claim_date": "20-03-2026",
+            "stockist_code": "STK0025",
+            "cnf_code": "CF-N01",
+            "sku_code": "PFL1401",
+            "batch_no": "F2440122",
+            "expiry_date_as_claimed": "31-May-2026",
+            "qty_claimed": "272",
+            "claim_value_inr": "26846.4",
+            "claim_type": "Near expiry",
+            "original_invoice_ref": "INV/N01/2412/022066",
+            "status": "Credited",
+            "verified_by": "R.Malhotra",
+            "credit_note_no": "CN/N01/2604/17941",
+            "credit_note_date": "21-04-2026",
+            "credit_value_inr": "26846.4",
+            "remarks": "Stock counted at C&F"
+          }
+        }
+      ],
+      "interpretation": [
+        "Need batch purchase ledger and claim-specific written Area Manager approval. Pre-April-2025 cases also need version interpretation. No automatic approval or rejection.",
+        "Earlier same-stockist/batch records exist. Compare goods, quantities, credit delivery and reversals before alleging duplicate credit."
+      ]
+    },
+    {
+      "source_row": 3269,
+      "selection_reasons": [
+        "Same stockist/batch/quantity as inbox duplicate-credit question"
+      ],
+      "claim": {
+        "claim_no": "CLM-2603-01616",
+        "claim_date": "20-03-2026",
+        "stockist_code": "STK0025",
+        "cnf_code": "CF-N01",
+        "sku_code": "PFL1401",
+        "batch_no": "F2440122",
+        "expiry_date_as_claimed": "31-May-2026",
+        "qty_claimed": "272",
+        "claim_value_inr": "26846.4",
+        "claim_type": "Near expiry",
+        "original_invoice_ref": "INV/N01/2412/022066",
+        "status": "Credited",
+        "verified_by": "R.Malhotra",
+        "credit_note_no": "CN/N01/2604/17941",
+        "credit_note_date": "21-04-2026",
+        "credit_value_inr": "26846.4",
+        "remarks": "Stock counted at C&F"
+      },
+      "first_pass_flags": [],
+      "derived": {
+        "candidate_sku": "PFL1401",
+        "candidate_invoice": "INV/N01/2412/022066",
+        "invoice_exists": true,
+        "matched_invoice_lines": 1,
+        "observed_prior_paid_plus_free": "2457",
+        "invoice_date_deltas_days": [
+          445
+        ],
+        "claim_to_credit_days": 32,
+        "pending_age_at_2026_09_30": null,
+        "days_claim_minus_master_expiry": -72
+      },
+      "sku_master": {
+        "source_row": 24,
+        "record": {
+          "sku_code": "PFL1401",
+          "product_description": "Pantoprazole 40 mg tablets",
+          "pack": "Strip of 15",
+          "therapy_area": "Gastro",
+          "shelf_life_months": "24",
+          "storage": "Below 30C",
+          "nlem_scheduled": "Y",
+          "pts_inr": "98.7",
+          "mrp_inr": "138.2"
+        }
+      },
+      "batch_master": {
+        "source_row": 411,
+        "record": {
+          "batch_no": "F2440122",
+          "sku_code": "PFL1401",
+          "mfg_site": "GOA-01",
+          "mfg_date": "27-06-2024",
+          "expiry_date": "31-05-2026",
+          "batch_qty_packs": "266170"
+        }
+      },
+      "invoice_lines_matching_identity": [
+        {
+          "source_row": 26739,
+          "record": {
+            "invoice_no": "INV/N01/2412/022066",
+            "invoice_date": "30-12-2024",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0025",
+            "sku_code": "PFL1401",
+            "batch_no": "F2440122",
+            "ordered_qty": "1100",
+            "invoiced_qty": "1000",
+            "free_qty": "100",
+            "pts_inr": "98.7",
+            "net_value_inr": "98700.0",
+            "scheme_code": "QS-FY25Q3-B"
+          }
+        }
+      ],
+      "invoice_reference_lines": [
+        {
+          "source_row": 26739,
+          "record": {
+            "invoice_no": "INV/N01/2412/022066",
+            "invoice_date": "30-12-2024",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0025",
+            "sku_code": "PFL1401",
+            "batch_no": "F2440122",
+            "ordered_qty": "1100",
+            "invoiced_qty": "1000",
+            "free_qty": "100",
+            "pts_inr": "98.7",
+            "net_value_inr": "98700.0",
+            "scheme_code": "QS-FY25Q3-B"
+          }
+        }
+      ],
+      "prior_supply_lines": [
+        {
+          "source_row": 26739,
+          "record": {
+            "invoice_no": "INV/N01/2412/022066",
+            "invoice_date": "30-12-2024",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0025",
+            "sku_code": "PFL1401",
+            "batch_no": "F2440122",
+            "ordered_qty": "1100",
+            "invoiced_qty": "1000",
+            "free_qty": "100",
+            "pts_inr": "98.7",
+            "net_value_inr": "98700.0",
+            "scheme_code": "QS-FY25Q3-B"
+          }
+        },
+        {
+          "source_row": 27473,
+          "record": {
+            "invoice_no": "INV/N01/2501/025592",
+            "invoice_date": "04-01-2025",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0025",
+            "sku_code": "PFL1401",
+            "batch_no": "F2440122",
+            "ordered_qty": "504",
+            "invoiced_qty": "504",
+            "free_qty": "0",
+            "pts_inr": "98.7",
+            "net_value_inr": "49,744.80",
+            "scheme_code": "-"
+          }
+        },
+        {
+          "source_row": 31110,
+          "record": {
+            "invoice_no": "INV/N01/2502/028061",
+            "invoice_date": "14-02-2025",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0025",
+            "sku_code": "PFL1401",
+            "batch_no": "F2440122",
+            "ordered_qty": "853",
+            "invoiced_qty": "853",
+            "free_qty": "0",
+            "pts_inr": "98.7",
+            "net_value_inr": "84191.1",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "Recorded values warrant policy review under the first-pass flags. Confirm receipt date, completeness and supporting documents; no final adjudication here."
+      ]
+    },
+    {
+      "source_row": 4060,
+      "selection_reasons": [
+        "Explicit claim referenced in inbox"
+      ],
+      "claim": {
+        "claim_no": "CLM-2607-02627",
+        "claim_date": "29-07-2026",
+        "stockist_code": "STK0143",
+        "cnf_code": "CF-S02",
+        "sku_code": "PFL1401",
+        "batch_no": "K2440124",
+        "expiry_date_as_claimed": "30-09-2026",
+        "qty_claimed": "689",
+        "claim_value_inr": "68004.3",
+        "claim_type": "Near expiry",
+        "original_invoice_ref": "INV/S02/2503/033678",
+        "status": "Pending",
+        "verified_by": "",
+        "credit_note_no": "",
+        "credit_note_date": "",
+        "credit_value_inr": "",
+        "remarks": ""
+      },
+      "first_pass_flags": [],
+      "derived": {
+        "candidate_sku": "PFL1401",
+        "candidate_invoice": "INV/S02/2503/033678",
+        "invoice_exists": true,
+        "matched_invoice_lines": 1,
+        "observed_prior_paid_plus_free": "2455",
+        "invoice_date_deltas_days": [
+          486
+        ],
+        "claim_to_credit_days": null,
+        "pending_age_at_2026_09_30": 63,
+        "days_claim_minus_master_expiry": -63
+      },
+      "sku_master": {
+        "source_row": 24,
+        "record": {
+          "sku_code": "PFL1401",
+          "product_description": "Pantoprazole 40 mg tablets",
+          "pack": "Strip of 15",
+          "therapy_area": "Gastro",
+          "shelf_life_months": "24",
+          "storage": "Below 30C",
+          "nlem_scheduled": "Y",
+          "pts_inr": "98.7",
+          "mrp_inr": "138.2"
+        }
+      },
+      "batch_master": {
+        "source_row": 413,
+        "record": {
+          "batch_no": "K2440124",
+          "sku_code": "PFL1401",
+          "mfg_site": "GOA-01",
+          "mfg_date": "30-10-2024",
+          "expiry_date": "30-09-2026",
+          "batch_qty_packs": "242070"
+        }
+      },
+      "invoice_lines_matching_identity": [
+        {
+          "source_row": 36316,
+          "record": {
+            "invoice_no": "INV/S02/2503/033678",
+            "invoice_date": "30-03-2025",
+            "cnf_code": "CF-S02",
+            "stockist_code": "STK0143",
+            "sku_code": "PFL1401",
+            "batch_no": "K2440124",
+            "ordered_qty": "1650",
+            "invoiced_qty": "1500",
+            "free_qty": "150",
+            "pts_inr": "98.7",
+            "net_value_inr": "148050.0",
+            "scheme_code": "QS-FY25Q4-B"
+          }
+        }
+      ],
+      "invoice_reference_lines": [
+        {
+          "source_row": 36316,
+          "record": {
+            "invoice_no": "INV/S02/2503/033678",
+            "invoice_date": "30-03-2025",
+            "cnf_code": "CF-S02",
+            "stockist_code": "STK0143",
+            "sku_code": "PFL1401",
+            "batch_no": "K2440124",
+            "ordered_qty": "1650",
+            "invoiced_qty": "1500",
+            "free_qty": "150",
+            "pts_inr": "98.7",
+            "net_value_inr": "148050.0",
+            "scheme_code": "QS-FY25Q4-B"
+          }
+        }
+      ],
+      "prior_supply_lines": [
+        {
+          "source_row": 36316,
+          "record": {
+            "invoice_no": "INV/S02/2503/033678",
+            "invoice_date": "30-03-2025",
+            "cnf_code": "CF-S02",
+            "stockist_code": "STK0143",
+            "sku_code": "PFL1401",
+            "batch_no": "K2440124",
+            "ordered_qty": "1650",
+            "invoiced_qty": "1500",
+            "free_qty": "150",
+            "pts_inr": "98.7",
+            "net_value_inr": "148050.0",
+            "scheme_code": "QS-FY25Q4-B"
+          }
+        },
+        {
+          "source_row": 38219,
+          "record": {
+            "invoice_no": "INV/S02/2504/036201",
+            "invoice_date": "18-04-2025",
+            "cnf_code": "CF-S02",
+            "stockist_code": "STK0143",
+            "sku_code": "PFL1401",
+            "batch_no": "K2440124",
+            "ordered_qty": "805",
+            "invoiced_qty": "805",
+            "free_qty": "0",
+            "pts_inr": "98.7",
+            "net_value_inr": "79453.5",
+            "scheme_code": "NA"
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "Outstanding credit as of the extract, not an already paid loss. Claim date is only a provisional receipt date."
+      ]
+    },
+    {
+      "source_row": 907,
+      "selection_reasons": [
+        "First credited example of batch_sku_mismatch"
+      ],
+      "claim": {
+        "claim_no": "CLM-2501-00206",
+        "claim_date": "29-01-2025",
+        "stockist_code": "STK0006",
+        "cnf_code": "CF-N01",
+        "sku_code": "PFL-1303",
+        "batch_no": "K2330377",
+        "expiry_date_as_claimed": "31-03-2025",
+        "qty_claimed": "107",
+        "claim_value_inr": "9062.9",
+        "claim_type": "Near expiry",
+        "original_invoice_ref": "INV/N01/2406/005216",
+        "status": "Credited",
+        "verified_by": "R.Malhotra",
+        "credit_note_no": "CN/N01/2503/43081",
+        "credit_note_date": "13-03-2025",
+        "credit_value_inr": "9062.9",
+        "remarks": "OK as per policy"
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 907,
+          "field": "sku_code",
+          "raw_value": "PFL-1303",
+          "check": "unmatched_sku_code",
+          "level": "missing_evidence",
+          "detail": "Absent from supplied master; investigate coverage, not automatic rejection."
+        },
+        {
+          "source_row": 907,
+          "field": "batch_no",
+          "raw_value": "K2330377",
+          "check": "batch_sku_mismatch",
+          "level": "error",
+          "detail": "Batch assigned to different SKU."
+        },
+        {
+          "source_row": 907,
+          "field": "original_invoice_ref",
+          "raw_value": "INV/N01/2406/005216",
+          "check": "invoice_identity_mismatch",
+          "level": "policy_signal",
+          "detail": "Invoice exists but no matching stockist/C&F/SKU/batch line."
+        },
+        {
+          "source_row": 907,
+          "field": "qty_claimed",
+          "raw_value": "107",
+          "check": "no_observed_prior_supply",
+          "level": "missing_evidence",
+          "detail": "No positive matched supply before claim in extract. Historical coverage/identifiers need verification; do not infer zero real supply."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1303",
+        "candidate_invoice": "INV/N01/2406/005216",
+        "invoice_exists": true,
+        "matched_invoice_lines": 1,
+        "observed_prior_paid_plus_free": "1564",
+        "invoice_date_deltas_days": [
+          213
+        ],
+        "claim_to_credit_days": 43,
+        "pending_age_at_2026_09_30": null,
+        "days_claim_minus_master_expiry": -61
+      },
+      "sku_master": {
+        "source_row": 22,
+        "record": {
+          "sku_code": "PFL1303",
+          "product_description": "Ambroxol + Guaifenesin syrup 100 ml",
+          "pack": "Bottle",
+          "therapy_area": "Respiratory",
+          "shelf_life_months": "18",
+          "storage": "Below 25C",
+          "nlem_scheduled": "N",
+          "pts_inr": "84.7",
+          "mrp_inr": "118.6"
+        }
+      },
+      "batch_master": {
+        "source_row": 369,
+        "record": {
+          "batch_no": "K2330377",
+          "sku_code": "PFL1303",
+          "mfg_site": "GOA-01",
+          "mfg_date": "16-10-2023",
+          "expiry_date": "31-03-2025",
+          "batch_qty_packs": "101130"
+        }
+      },
+      "invoice_lines_matching_identity": [
+        {
+          "source_row": 8648,
+          "record": {
+            "invoice_no": "INV/N01/2406/005216",
+            "invoice_date": "30-06-2024",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0006",
+            "sku_code": "PFL1303",
+            "batch_no": "K2330377",
+            "ordered_qty": "487",
+            "invoiced_qty": "487",
+            "free_qty": "0",
+            "pts_inr": "84.7",
+            "net_value_inr": "41248.9",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "invoice_reference_lines": [
+        {
+          "source_row": 8648,
+          "record": {
+            "invoice_no": "INV/N01/2406/005216",
+            "invoice_date": "30-06-2024",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0006",
+            "sku_code": "PFL1303",
+            "batch_no": "K2330377",
+            "ordered_qty": "487",
+            "invoiced_qty": "487",
+            "free_qty": "0",
+            "pts_inr": "84.7",
+            "net_value_inr": "41248.9",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "prior_supply_lines": [
+        {
+          "source_row": 1767,
+          "record": {
+            "invoice_no": "INV/N01/2404/000172",
+            "invoice_date": "22-04-2024",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0006",
+            "sku_code": "PFL1303",
+            "batch_no": "K2330377",
+            "ordered_qty": "413",
+            "invoiced_qty": "413",
+            "free_qty": "0",
+            "pts_inr": "84.7",
+            "net_value_inr": "34981.1",
+            "scheme_code": ""
+          }
+        },
+        {
+          "source_row": 3389,
+          "record": {
+            "invoice_no": "INV/N01/2405/002648",
+            "invoice_date": "11-05-2024",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0006",
+            "sku_code": "PFL1303",
+            "batch_no": "K2330377",
+            "ordered_qty": "664",
+            "invoiced_qty": "664",
+            "free_qty": "0",
+            "pts_inr": "84.7",
+            "net_value_inr": "56240.8",
+            "scheme_code": "NA"
+          }
+        },
+        {
+          "source_row": 8648,
+          "record": {
+            "invoice_no": "INV/N01/2406/005216",
+            "invoice_date": "30-06-2024",
+            "cnf_code": "CF-N01",
+            "stockist_code": "STK0006",
+            "sku_code": "PFL1303",
+            "batch_no": "K2330377",
+            "ordered_qty": "487",
+            "invoiced_qty": "487",
+            "free_qty": "0",
+            "pts_inr": "84.7",
+            "net_value_inr": "41248.9",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "First-pass SKU conflict is explained by a master-backed punctuation candidate. Do not count as a proven product mismatch."
+      ]
+    },
+    {
+      "source_row": 765,
+      "selection_reasons": [
+        "First credited example of outside_master_expiry_window"
+      ],
+      "claim": {
+        "claim_no": "CLM-2412-00383",
+        "claim_date": "27-Dec-2024",
+        "stockist_code": "STK0083",
+        "cnf_code": "CF-W01",
+        "sku_code": "PFL1101",
+        "batch_no": "K2310149",
+        "expiry_date_as_claimed": "31-03-2025",
+        "qty_claimed": "472",
+        "claim_value_inr": "14726.4",
+        "claim_type": "Near expiry",
+        "original_invoice_ref": "INV/W01/2406/006664",
+        "status": "Credited",
+        "verified_by": "A.Kulkarni",
+        "credit_note_no": "CN/W01/2501/98276",
+        "credit_note_date": "24-01-2025",
+        "credit_value_inr": "14726.4",
+        "remarks": "Verified"
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 765,
+          "field": "claim_date",
+          "raw_value": "27-Dec-2024",
+          "check": "outside_master_expiry_window",
+          "level": "policy_signal",
+          "detail": "Near expiry; claim date minus master expiry = -94 days. Receipt-date assumption unconfirmed."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1101",
+        "candidate_invoice": "INV/W01/2406/006664",
+        "invoice_exists": true,
+        "matched_invoice_lines": 1,
+        "observed_prior_paid_plus_free": "4517",
+        "invoice_date_deltas_days": [
+          209
+        ],
+        "claim_to_credit_days": 28,
+        "pending_age_at_2026_09_30": null,
+        "days_claim_minus_master_expiry": -94
+      },
+      "sku_master": {
+        "source_row": 10,
+        "record": {
+          "sku_code": "PFL1101",
+          "product_description": "Vitamin B-complex with zinc capsules",
+          "pack": "Strip of 15",
+          "therapy_area": "Vitamins and nutrition",
+          "shelf_life_months": "18",
+          "storage": "Below 25C",
+          "nlem_scheduled": "N",
+          "pts_inr": "31.2",
+          "mrp_inr": "43.7"
+        }
+      },
+      "batch_master": {
+        "source_row": 147,
+        "record": {
+          "batch_no": "K2310149",
+          "sku_code": "PFL1101",
+          "mfg_site": "GOA-01",
+          "mfg_date": "11-10-2023",
+          "expiry_date": "31-03-2025",
+          "batch_qty_packs": "224470"
+        }
+      },
+      "invoice_lines_matching_identity": [
+        {
+          "source_row": 5286,
+          "record": {
+            "invoice_no": "INV/W01/2406/006664",
+            "invoice_date": "01-06-2024",
+            "cnf_code": "CF-W01",
+            "stockist_code": "STK0083",
+            "sku_code": "PFL1101",
+            "batch_no": "K2310149",
+            "ordered_qty": "1302",
+            "invoiced_qty": "1302",
+            "free_qty": "0",
+            "pts_inr": "31.2",
+            "net_value_inr": "40622.4",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "invoice_reference_lines": [
+        {
+          "source_row": 5286,
+          "record": {
+            "invoice_no": "INV/W01/2406/006664",
+            "invoice_date": "01-06-2024",
+            "cnf_code": "CF-W01",
+            "stockist_code": "STK0083",
+            "sku_code": "PFL1101",
+            "batch_no": "K2310149",
+            "ordered_qty": "1302",
+            "invoiced_qty": "1302",
+            "free_qty": "0",
+            "pts_inr": "31.2",
+            "net_value_inr": "40622.4",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "prior_supply_lines": [
+        {
+          "source_row": 2481,
+          "record": {
+            "invoice_no": "INV/W01/2404/001280",
+            "invoice_date": "30-04-2024",
+            "cnf_code": "CF-W01",
+            "stockist_code": "STK0083",
+            "sku_code": "PFL1101",
+            "batch_no": "K2310149",
+            "ordered_qty": "1231",
+            "invoiced_qty": "1231",
+            "free_qty": "0",
+            "pts_inr": "31.2",
+            "net_value_inr": "38407.2",
+            "scheme_code": "-"
+          }
+        },
+        {
+          "source_row": 4278,
+          "record": {
+            "invoice_no": "INV/W01/2405/003757",
+            "invoice_date": "20-05-2024",
+            "cnf_code": "CF-W01",
+            "stockist_code": "STK0083",
+            "sku_code": "PFL1101",
+            "batch_no": "K2310149",
+            "ordered_qty": "1984",
+            "invoiced_qty": "1984",
+            "free_qty": "0",
+            "pts_inr": "31.2",
+            "net_value_inr": "61,900.80",
+            "scheme_code": "-"
+          }
+        },
+        {
+          "source_row": 5286,
+          "record": {
+            "invoice_no": "INV/W01/2406/006664",
+            "invoice_date": "01-06-2024",
+            "cnf_code": "CF-W01",
+            "stockist_code": "STK0083",
+            "sku_code": "PFL1101",
+            "batch_no": "K2310149",
+            "ordered_qty": "1302",
+            "invoiced_qty": "1302",
+            "free_qty": "0",
+            "pts_inr": "31.2",
+            "net_value_inr": "40622.4",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "Recorded values warrant policy review under the first-pass flags. Confirm receipt date, completeness and supporting documents; no final adjudication here."
+      ]
+    },
+    {
+      "source_row": 4,
+      "selection_reasons": [
+        "First credited example of outside_invoice_window"
+      ],
+      "claim": {
+        "claim_no": "CLM-2404-04044",
+        "claim_date": "23-04-2024",
+        "stockist_code": "STK0123",
+        "cnf_code": "CF-S01",
+        "sku_code": "PFL1507",
+        "batch_no": "K2350708",
+        "expiry_date_as_claimed": "30-Sep-2025",
+        "qty_claimed": "11",
+        "claim_value_inr": "2027.3",
+        "claim_type": "Short supply",
+        "original_invoice_ref": "INV/S01/2404/001851",
+        "status": "Credited",
+        "verified_by": "K.Raman",
+        "credit_note_no": "CN/S01/2406/82154",
+        "credit_note_date": "18-06-2024",
+        "credit_value_inr": "2027.3",
+        "remarks": ""
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 4,
+          "field": "claim_date",
+          "raw_value": "23-04-2024",
+          "check": "outside_invoice_window",
+          "level": "policy_signal",
+          "detail": "No matching invoice line within preceding 7 days; receipt-date assumption unconfirmed."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1507",
+        "candidate_invoice": "INV/S01/2404/001851",
+        "invoice_exists": true,
+        "matched_invoice_lines": 1,
+        "observed_prior_paid_plus_free": "363",
+        "invoice_date_deltas_days": [
+          15
+        ],
+        "claim_to_credit_days": 56,
+        "pending_age_at_2026_09_30": null,
+        "days_claim_minus_master_expiry": -525
+      },
+      "sku_master": {
+        "source_row": 34,
+        "record": {
+          "sku_code": "PFL1507",
+          "product_description": "Sitagliptin 100 mg tablets",
+          "pack": "Strip of 10",
+          "therapy_area": "Cardio-metabolic",
+          "shelf_life_months": "24",
+          "storage": "Below 30C",
+          "nlem_scheduled": "N",
+          "pts_inr": "184.3",
+          "mrp_inr": "258.0"
+        }
+      },
+      "batch_master": {
+        "source_row": 591,
+        "record": {
+          "batch_no": "K2350708",
+          "sku_code": "PFL1507",
+          "mfg_site": "GOA-01",
+          "mfg_date": "02-10-2023",
+          "expiry_date": "30-09-2025",
+          "batch_qty_packs": "79810"
+        }
+      },
+      "invoice_lines_matching_identity": [
+        {
+          "source_row": 598,
+          "record": {
+            "invoice_no": "INV/S01/2404/001851",
+            "invoice_date": "08-04-2024",
+            "cnf_code": "CF-S01",
+            "stockist_code": "STK0123",
+            "sku_code": "PFL1507",
+            "batch_no": "K2350708",
+            "ordered_qty": "363",
+            "invoiced_qty": "363",
+            "free_qty": "0",
+            "pts_inr": "184.3",
+            "net_value_inr": "66900.9",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "invoice_reference_lines": [
+        {
+          "source_row": 598,
+          "record": {
+            "invoice_no": "INV/S01/2404/001851",
+            "invoice_date": "08-04-2024",
+            "cnf_code": "CF-S01",
+            "stockist_code": "STK0123",
+            "sku_code": "PFL1507",
+            "batch_no": "K2350708",
+            "ordered_qty": "363",
+            "invoiced_qty": "363",
+            "free_qty": "0",
+            "pts_inr": "184.3",
+            "net_value_inr": "66900.9",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "prior_supply_lines": [
+        {
+          "source_row": 598,
+          "record": {
+            "invoice_no": "INV/S01/2404/001851",
+            "invoice_date": "08-04-2024",
+            "cnf_code": "CF-S01",
+            "stockist_code": "STK0123",
+            "sku_code": "PFL1507",
+            "batch_no": "K2350708",
+            "ordered_qty": "363",
+            "invoiced_qty": "363",
+            "free_qty": "0",
+            "pts_inr": "184.3",
+            "net_value_inr": "66900.9",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "Recorded values warrant policy review under the first-pass flags. Confirm receipt date, completeness and supporting documents; no final adjudication here."
+      ]
+    },
+    {
+      "source_row": 926,
+      "selection_reasons": [
+        "First credited example of exceeds_observed_prior_supply"
+      ],
+      "claim": {
+        "claim_no": "CLM-2502-00553",
+        "claim_date": "01-02-2025",
+        "stockist_code": "STK0148",
+        "cnf_code": "CF-S02",
+        "sku_code": "PFL1105",
+        "batch_no": "K2310525",
+        "expiry_date_as_claimed": "31-03-2025",
+        "qty_claimed": "1081",
+        "claim_value_inr": "",
+        "claim_type": "Near expiry",
+        "original_invoice_ref": "",
+        "status": "Credited",
+        "verified_by": "V.Reddy",
+        "credit_note_no": "CN/S02/2504/10199",
+        "credit_note_date": "11-04-2025",
+        "credit_value_inr": "127774.2",
+        "remarks": "Invoice copy not attached, accepted on stockist ledger"
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 926,
+          "field": "claim_value_inr",
+          "raw_value": "",
+          "check": "missing_claim_value",
+          "level": "missing_evidence",
+          "detail": "Keep unknown; do not silently fill from credit value."
+        },
+        {
+          "source_row": 926,
+          "field": "original_invoice_ref",
+          "raw_value": "",
+          "check": "missing_invoice_evidence_route",
+          "level": "missing_evidence",
+          "detail": "Need batch purchase ledger and written Area Manager approval; no automatic rejection."
+        },
+        {
+          "source_row": 926,
+          "field": "qty_claimed",
+          "raw_value": "1081",
+          "check": "exceeds_observed_prior_supply",
+          "level": "policy_signal",
+          "detail": "Observed paid+free supply before claim = 1075; exact-dedup assumption and historical coverage apply. No cumulative-claim adjudication."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1105",
+        "candidate_invoice": "",
+        "invoice_exists": false,
+        "matched_invoice_lines": 0,
+        "observed_prior_paid_plus_free": "1075",
+        "invoice_date_deltas_days": [],
+        "claim_to_credit_days": 69,
+        "pending_age_at_2026_09_30": null,
+        "days_claim_minus_master_expiry": -58
+      },
+      "sku_master": {
+        "source_row": 14,
+        "record": {
+          "sku_code": "PFL1105",
+          "product_description": "Multivitamin syrup 200 ml",
+          "pack": "Bottle",
+          "therapy_area": "Vitamins and nutrition",
+          "shelf_life_months": "18",
+          "storage": "Below 25C",
+          "nlem_scheduled": "N",
+          "pts_inr": "118.2",
+          "mrp_inr": "165.5"
+        }
+      },
+      "batch_master": {
+        "source_row": 220,
+        "record": {
+          "batch_no": "K2310525",
+          "sku_code": "PFL1105",
+          "mfg_site": "GOA-01",
+          "mfg_date": "30-10-2023",
+          "expiry_date": "31-03-2025",
+          "batch_qty_packs": "54890"
+        }
+      },
+      "invoice_lines_matching_identity": [],
+      "invoice_reference_lines": [],
+      "prior_supply_lines": [
+        {
+          "source_row": 2390,
+          "record": {
+            "invoice_no": "INV/S02/2404/002154",
+            "invoice_date": "29-04-2024",
+            "cnf_code": "CF-S02",
+            "stockist_code": "STK0148",
+            "sku_code": "PFL1105",
+            "batch_no": "K2310525",
+            "ordered_qty": "221",
+            "invoiced_qty": "221",
+            "free_qty": "0",
+            "pts_inr": "118.2",
+            "net_value_inr": "26,122.20",
+            "scheme_code": "NA"
+          }
+        },
+        {
+          "source_row": 3884,
+          "record": {
+            "invoice_no": "INV/S02/2405/004629",
+            "invoice_date": "16-05-2024",
+            "cnf_code": "CF-S02",
+            "stockist_code": "STK0148",
+            "sku_code": "PFL1105",
+            "batch_no": "K2310525",
+            "ordered_qty": "582",
+            "invoiced_qty": "582",
+            "free_qty": "0",
+            "pts_inr": "118.2",
+            "net_value_inr": "68792.4",
+            "scheme_code": "NA"
+          }
+        },
+        {
+          "source_row": 7285,
+          "record": {
+            "invoice_no": "INV/S02/2406/007814",
+            "invoice_date": "23-06-2024",
+            "cnf_code": "CF-S02",
+            "stockist_code": "STK0148",
+            "sku_code": "PFL1105",
+            "batch_no": "K2310525",
+            "ordered_qty": "272",
+            "invoiced_qty": "272",
+            "free_qty": "0",
+            "pts_inr": "118.2",
+            "net_value_inr": "32150.4",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "Need batch purchase ledger and claim-specific written Area Manager approval. Pre-April-2025 cases also need version interpretation. No automatic approval or rejection."
+      ]
+    },
+    {
+      "source_row": 29,
+      "selection_reasons": [
+        "First credited example of invoice_not_found"
+      ],
+      "claim": {
+        "claim_no": "CLM-2407-03249",
+        "claim_date": "01-07-2024",
+        "stockist_code": "STK0093 ",
+        "cnf_code": "CF-W01",
+        "sku_code": "PFL1001",
+        "batch_no": "L2200185",
+        "expiry_date_as_claimed": "2024-05-31",
+        "qty_claimed": "41",
+        "claim_value_inr": "2927.4",
+        "claim_type": "Expired",
+        "original_invoice_ref": "INV/W01/2302/002323",
+        "status": "Credited",
+        "verified_by": "A.Kulkarni",
+        "credit_note_no": "CN/W01/2408/76517",
+        "credit_note_date": "05-Aug-2024",
+        "credit_value_inr": "2927.4",
+        "remarks": "OK as per policy"
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 29,
+          "field": "stockist_code",
+          "raw_value": "STK0093 ",
+          "check": "identifier_normalization",
+          "level": "format",
+          "detail": "Candidate normalized value: STK0093"
+        },
+        {
+          "source_row": 29,
+          "field": "batch_no",
+          "raw_value": "L2200185",
+          "check": "unmatched_batch_no",
+          "level": "missing_evidence",
+          "detail": "Absent from supplied master; investigate coverage, not automatic rejection."
+        },
+        {
+          "source_row": 29,
+          "field": "original_invoice_ref",
+          "raw_value": "INV/W01/2302/002323",
+          "check": "invoice_not_found",
+          "level": "missing_evidence",
+          "detail": "No reference match in extract; not proof no invoice exists."
+        },
+        {
+          "source_row": 29,
+          "field": "qty_claimed",
+          "raw_value": "41",
+          "check": "no_observed_prior_supply",
+          "level": "missing_evidence",
+          "detail": "No positive matched supply before claim in extract. Historical coverage/identifiers need verification; do not infer zero real supply."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1001",
+        "candidate_invoice": "INV/W01/2302/002323",
+        "invoice_exists": false,
+        "matched_invoice_lines": 0,
+        "observed_prior_paid_plus_free": "0",
+        "invoice_date_deltas_days": [],
+        "claim_to_credit_days": 35,
+        "pending_age_at_2026_09_30": null
+      },
+      "sku_master": {
+        "source_row": 2,
+        "record": {
+          "sku_code": "PFL1001",
+          "product_description": "Azithromycin 500 mg tablets",
+          "pack": "Strip of 3",
+          "therapy_area": "Anti-infectives",
+          "shelf_life_months": "24",
+          "storage": "Below 30C",
+          "nlem_scheduled": "Y",
+          "pts_inr": "71.4",
+          "mrp_inr": "99.9"
+        }
+      },
+      "batch_master": null,
+      "invoice_lines_matching_identity": [],
+      "invoice_reference_lines": [],
+      "prior_supply_lines": [],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "Reference absent from extract. An older invoice can predate April 2024; request archived supply rather than assume fabrication."
+      ]
+    },
+    {
+      "source_row": 40,
+      "selection_reasons": [
+        "First credited example of missing_claim_value"
+      ],
+      "claim": {
+        "claim_no": "CLM-2407-03956",
+        "claim_date": "03-07-2024",
+        "stockist_code": "STK0082",
+        "cnf_code": "CF-W01",
+        "sku_code": "PFL1401",
+        "batch_no": "L2240179",
+        "expiry_date_as_claimed": "31-08-2024",
+        "qty_claimed": "400",
+        "claim_value_inr": "",
+        "claim_type": "Near expiry",
+        "original_invoice_ref": "INV/W01/2302/007608",
+        "status": "Credited",
+        "verified_by": "A.Kulkarni",
+        "credit_note_no": "CN/W01/2409/90405",
+        "credit_note_date": "11-09-2024",
+        "credit_value_inr": "39480.0",
+        "remarks": "Verified"
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 40,
+          "field": "claim_value_inr",
+          "raw_value": "",
+          "check": "missing_claim_value",
+          "level": "missing_evidence",
+          "detail": "Keep unknown; do not silently fill from credit value."
+        },
+        {
+          "source_row": 40,
+          "field": "batch_no",
+          "raw_value": "L2240179",
+          "check": "unmatched_batch_no",
+          "level": "missing_evidence",
+          "detail": "Absent from supplied master; investigate coverage, not automatic rejection."
+        },
+        {
+          "source_row": 40,
+          "field": "original_invoice_ref",
+          "raw_value": "INV/W01/2302/007608",
+          "check": "invoice_not_found",
+          "level": "missing_evidence",
+          "detail": "No reference match in extract; not proof no invoice exists."
+        },
+        {
+          "source_row": 40,
+          "field": "qty_claimed",
+          "raw_value": "400",
+          "check": "no_observed_prior_supply",
+          "level": "missing_evidence",
+          "detail": "No positive matched supply before claim in extract. Historical coverage/identifiers need verification; do not infer zero real supply."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1401",
+        "candidate_invoice": "INV/W01/2302/007608",
+        "invoice_exists": false,
+        "matched_invoice_lines": 0,
+        "observed_prior_paid_plus_free": "0",
+        "invoice_date_deltas_days": [],
+        "claim_to_credit_days": 70,
+        "pending_age_at_2026_09_30": null
+      },
+      "sku_master": {
+        "source_row": 24,
+        "record": {
+          "sku_code": "PFL1401",
+          "product_description": "Pantoprazole 40 mg tablets",
+          "pack": "Strip of 15",
+          "therapy_area": "Gastro",
+          "shelf_life_months": "24",
+          "storage": "Below 30C",
+          "nlem_scheduled": "Y",
+          "pts_inr": "98.7",
+          "mrp_inr": "138.2"
+        }
+      },
+      "batch_master": null,
+      "invoice_lines_matching_identity": [],
+      "invoice_reference_lines": [],
+      "prior_supply_lines": [],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "Reference absent from extract. An older invoice can predate April 2024; request archived supply rather than assume fabrication."
+      ]
+    },
+    {
+      "source_row": 359,
+      "selection_reasons": [
+        "Exact-reference-backed invoice punctuation candidate"
+      ],
+      "claim": {
+        "claim_no": "CLM-2409-04037",
+        "claim_date": "20-Sep-2024",
+        "stockist_code": "STK0058",
+        "cnf_code": "CF-E01",
+        "sku_code": "PFL1402",
+        "batch_no": "B2440238",
+        "expiry_date_as_claimed": "31-01-2026",
+        "qty_claimed": "20",
+        "claim_value_inr": "2724.0",
+        "claim_type": "Short supply",
+        "original_invoice_ref": "INV-E01/2409/014615",
+        "status": "Credited",
+        "verified_by": "P.Ghosh",
+        "credit_note_no": "CN/E01/2410/20667",
+        "credit_note_date": "23-10-2024",
+        "credit_value_inr": "2724.0",
+        "remarks": "Physical verification done"
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 359,
+          "field": "original_invoice_ref",
+          "raw_value": "INV-E01/2409/014615",
+          "check": "invoice_not_found",
+          "level": "missing_evidence",
+          "detail": "No reference match in extract; not proof no invoice exists."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1402",
+        "candidate_invoice": "INV/E01/2409/014615",
+        "invoice_exists": true,
+        "matched_invoice_lines": 1,
+        "observed_prior_paid_plus_free": "1018",
+        "invoice_date_deltas_days": [
+          9
+        ],
+        "claim_to_credit_days": 33,
+        "pending_age_at_2026_09_30": null,
+        "days_claim_minus_master_expiry": -498
+      },
+      "sku_master": {
+        "source_row": 25,
+        "record": {
+          "sku_code": "PFL1402",
+          "product_description": "Rabeprazole 20 mg + Domperidone 30 mg SR capsules",
+          "pack": "Strip of 10",
+          "therapy_area": "Gastro",
+          "shelf_life_months": "24",
+          "storage": "Below 25C",
+          "nlem_scheduled": "N",
+          "pts_inr": "136.2",
+          "mrp_inr": "190.7"
+        }
+      },
+      "batch_master": {
+        "source_row": 427,
+        "record": {
+          "batch_no": "B2440238",
+          "sku_code": "PFL1402",
+          "mfg_site": "GOA-01",
+          "mfg_date": "08-02-2024",
+          "expiry_date": "2026-01-31",
+          "batch_qty_packs": "104940"
+        }
+      },
+      "invoice_lines_matching_identity": [
+        {
+          "source_row": 15047,
+          "record": {
+            "invoice_no": "INV/E01/2409/014615",
+            "invoice_date": "11-09-2024",
+            "cnf_code": "CF-E01",
+            "stockist_code": "STK0058",
+            "sku_code": "PFL1402",
+            "batch_no": "B2440238",
+            "ordered_qty": "349",
+            "invoiced_qty": "349",
+            "free_qty": "0",
+            "pts_inr": "136.2",
+            "net_value_inr": "47533.8",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "invoice_reference_lines": [
+        {
+          "source_row": 15047,
+          "record": {
+            "invoice_no": "INV/E01/2409/014615",
+            "invoice_date": "11-09-2024",
+            "cnf_code": "CF-E01",
+            "stockist_code": "STK0058",
+            "sku_code": "PFL1402",
+            "batch_no": "B2440238",
+            "ordered_qty": "349",
+            "invoiced_qty": "349",
+            "free_qty": "0",
+            "pts_inr": "136.2",
+            "net_value_inr": "47533.8",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "prior_supply_lines": [
+        {
+          "source_row": 9405,
+          "record": {
+            "invoice_no": "INV/E01/2407/009274",
+            "invoice_date": "2024-07-08",
+            "cnf_code": "CF-E01",
+            "stockist_code": "STK0058",
+            "sku_code": "PFL1402",
+            "batch_no": "B2440238",
+            "ordered_qty": "373",
+            "invoiced_qty": "373",
+            "free_qty": "0",
+            "pts_inr": "136.2",
+            "net_value_inr": "50802.6",
+            "scheme_code": "-"
+          }
+        },
+        {
+          "source_row": 13466,
+          "record": {
+            "invoice_no": "INV/E01/2408/011749",
+            "invoice_date": "23-08-2024",
+            "cnf_code": "CF-E01",
+            "stockist_code": "STK0058",
+            "sku_code": "PFL1402",
+            "batch_no": "B2440238",
+            "ordered_qty": "296",
+            "invoiced_qty": "296",
+            "free_qty": "0",
+            "pts_inr": "136.2",
+            "net_value_inr": "40315.2",
+            "scheme_code": "-"
+          }
+        },
+        {
+          "source_row": 15047,
+          "record": {
+            "invoice_no": "INV/E01/2409/014615",
+            "invoice_date": "11-09-2024",
+            "cnf_code": "CF-E01",
+            "stockist_code": "STK0058",
+            "sku_code": "PFL1402",
+            "batch_no": "B2440238",
+            "ordered_qty": "349",
+            "invoiced_qty": "349",
+            "free_qty": "0",
+            "pts_inr": "136.2",
+            "net_value_inr": "47533.8",
+            "scheme_code": ""
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "First-pass missing invoice is explained by an existing-reference punctuation candidate; still check identity, dates and supplied quantity."
+      ]
+    },
+    {
+      "source_row": 3,
+      "selection_reasons": [
+        "Missing invoice before v4.2 introduction"
+      ],
+      "claim": {
+        "claim_no": "CLM-2404-04181",
+        "claim_date": "22-04-2024",
+        "stockist_code": "STK0038",
+        "cnf_code": "CF-N02",
+        "sku_code": "PFL1104",
+        "batch_no": "K2310408",
+        "expiry_date_as_claimed": "30-09-2025",
+        "qty_claimed": "44",
+        "claim_value_inr": "4558.4",
+        "claim_type": "Short supply",
+        "original_invoice_ref": "",
+        "status": "Credited",
+        "verified_by": "S.Tiwari",
+        "credit_note_no": "CN/N02/2406/96898",
+        "credit_note_date": "01-06-2024",
+        "credit_value_inr": "4558.4",
+        "remarks": "Invoice copy not attached, accepted on stockist ledger"
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 3,
+          "field": "original_invoice_ref",
+          "raw_value": "",
+          "check": "missing_invoice_evidence_route",
+          "level": "missing_evidence",
+          "detail": "Need batch purchase ledger and written Area Manager approval; no automatic rejection."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1104",
+        "candidate_invoice": "",
+        "invoice_exists": false,
+        "matched_invoice_lines": 0,
+        "observed_prior_paid_plus_free": "400",
+        "invoice_date_deltas_days": [],
+        "claim_to_credit_days": 40,
+        "pending_age_at_2026_09_30": null,
+        "days_claim_minus_master_expiry": -526
+      },
+      "sku_master": {
+        "source_row": 13,
+        "record": {
+          "sku_code": "PFL1104",
+          "product_description": "Ferrous ascorbate + Folic acid tablets",
+          "pack": "Strip of 10",
+          "therapy_area": "Vitamins and nutrition",
+          "shelf_life_months": "24",
+          "storage": "Below 30C",
+          "nlem_scheduled": "N",
+          "pts_inr": "103.6",
+          "mrp_inr": "145.0"
+        }
+      },
+      "batch_master": {
+        "source_row": 203,
+        "record": {
+          "batch_no": "K2310408",
+          "sku_code": "PFL1104",
+          "mfg_site": "GOA-01",
+          "mfg_date": "27-10-2023",
+          "expiry_date": "30-09-2025",
+          "batch_qty_packs": "108930"
+        }
+      },
+      "invoice_lines_matching_identity": [],
+      "invoice_reference_lines": [],
+      "prior_supply_lines": [
+        {
+          "source_row": 1184,
+          "record": {
+            "invoice_no": "INV/N02/2404/000491",
+            "invoice_date": "15-04-2024",
+            "cnf_code": "CF-N02",
+            "stockist_code": "STK0038",
+            "sku_code": "PFL1104",
+            "batch_no": "K2310408",
+            "ordered_qty": "400",
+            "invoiced_qty": "400",
+            "free_qty": "0",
+            "pts_inr": "103.6",
+            "net_value_inr": "41,440.00",
+            "scheme_code": "NA"
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "Need batch purchase ledger and claim-specific written Area Manager approval. Pre-April-2025 cases also need version interpretation. No automatic approval or rejection."
+      ]
+    },
+    {
+      "source_row": 1284,
+      "selection_reasons": [
+        "Missing invoice after v4.2 introduction"
+      ],
+      "claim": {
+        "claim_no": "CLM-2504-04134",
+        "claim_date": "03-04-2025",
+        "stockist_code": "STK0117",
+        "cnf_code": "CF-S01",
+        "sku_code": "PFL1301",
+        "batch_no": "M2430147",
+        "expiry_date_as_claimed": "30-11-2026",
+        "qty_claimed": "61",
+        "claim_value_inr": "9613.6",
+        "claim_type": "Breakage in transit",
+        "original_invoice_ref": "",
+        "status": "Credited",
+        "verified_by": "K.Raman",
+        "credit_note_no": "CN/S01/2505/76507",
+        "credit_note_date": "10-05-2025",
+        "credit_value_inr": "9,613.60",
+        "remarks": "Party says invoice misplaced"
+      },
+      "first_pass_flags": [
+        {
+          "source_row": 1284,
+          "field": "original_invoice_ref",
+          "raw_value": "",
+          "check": "missing_invoice_evidence_route",
+          "level": "missing_evidence",
+          "detail": "Need batch purchase ledger and written Area Manager approval; no automatic rejection."
+        }
+      ],
+      "derived": {
+        "candidate_sku": "PFL1301",
+        "candidate_invoice": "",
+        "invoice_exists": false,
+        "matched_invoice_lines": 0,
+        "observed_prior_paid_plus_free": "1008",
+        "invoice_date_deltas_days": [],
+        "claim_to_credit_days": 37,
+        "pending_age_at_2026_09_30": null,
+        "days_claim_minus_master_expiry": -606
+      },
+      "sku_master": {
+        "source_row": 20,
+        "record": {
+          "sku_code": "PFL1301",
+          "product_description": "Montelukast 10 mg + Levocetirizine 5 mg tablets",
+          "pack": "Strip of 10",
+          "therapy_area": "Respiratory",
+          "shelf_life_months": "24",
+          "storage": "Below 25C",
+          "nlem_scheduled": "N",
+          "pts_inr": "157.6",
+          "mrp_inr": "220.6"
+        }
+      },
+      "batch_master": {
+        "source_row": 339,
+        "record": {
+          "batch_no": "M2430147",
+          "sku_code": "PFL1301",
+          "mfg_site": "GOA-01",
+          "mfg_date": "13-12-2024",
+          "expiry_date": "30-11-2026",
+          "batch_qty_packs": "149750"
+        }
+      },
+      "invoice_lines_matching_identity": [],
+      "invoice_reference_lines": [],
+      "prior_supply_lines": [
+        {
+          "source_row": 36015,
+          "record": {
+            "invoice_no": "INV/S01/2503/033127",
+            "invoice_date": "29-03-2025",
+            "cnf_code": "CF-S01",
+            "stockist_code": "STK0117",
+            "sku_code": "PFL1301",
+            "batch_no": "M2430147",
+            "ordered_qty": "1008",
+            "invoiced_qty": "840",
+            "free_qty": "168",
+            "pts_inr": "157.6",
+            "net_value_inr": "132384.0",
+            "scheme_code": "QS-FY25Q4-A"
+          }
+        }
+      ],
+      "earlier_or_same_day_stockist_batch_claims": [],
+      "interpretation": [
+        "Need batch purchase ledger and claim-specific written Area Manager approval. Pre-April-2025 cases also need version interpretation. No automatic approval or rejection."
+      ]
+    }
+  ]
+}

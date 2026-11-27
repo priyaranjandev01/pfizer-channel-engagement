@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+node_modules/
+dist/
+*.tsbuildinfo
+.venv/
+.pytest_cache/
+ui-reference/**/node_modules/
+.ui-preview/
+.vercel/

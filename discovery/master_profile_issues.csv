@@ -1,0 +1,168 @@
+﻿source_file,source_row,field,raw_value,check,level,detail
+batch_master.csv,25,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,49,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,141,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,150,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,225,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,303,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,330,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,362,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,493,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,508,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,513,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,600,mfg_site,,blank,context,Missing value; retain as unknown.
+batch_master.csv,616,mfg_site,,blank,context,Missing value; retain as unknown.
+stockist_master.csv,2,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,3,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,4,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,5,city,,blank,context,Missing value; retain as unknown.
+stockist_master.csv,5,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,6,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,7,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,8,city,,blank,context,Missing value; retain as unknown.
+stockist_master.csv,8,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,9,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,10,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,11,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,12,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,13,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,14,city,,blank,context,Missing value; retain as unknown.
+stockist_master.csv,14,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,15,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,16,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,17,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,18,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,19,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,20,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,21,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,22,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,23,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,24,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,25,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,26,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,27,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,28,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,29,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,30,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,31,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,32,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,33,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,34,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,35,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,36,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,37,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,38,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,39,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,40,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,41,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,42,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,43,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,44,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,45,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,46,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,47,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,48,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,49,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,50,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,51,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,52,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,53,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,54,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,55,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,56,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,57,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,58,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,59,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,60,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,61,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,62,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,63,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,64,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,65,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,66,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,67,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,68,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,69,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,70,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,71,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,72,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,73,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,74,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,75,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,76,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,77,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,78,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,79,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,80,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,81,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,82,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,83,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,84,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,85,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,86,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,87,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,88,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,89,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,90,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,91,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,92,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,93,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,94,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,95,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,96,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,97,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,98,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,99,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,100,city,,blank,context,Missing value; retain as unknown.
+stockist_master.csv,100,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,101,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,102,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,103,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,104,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,105,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,106,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,107,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,108,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,109,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,110,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,111,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,112,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,113,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,114,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,115,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,116,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,117,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,118,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,119,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,120,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,121,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,122,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,123,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,124,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,125,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,126,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,127,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,128,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,129,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,130,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,131,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,132,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,133,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,134,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,135,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,136,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,137,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,138,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,139,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,140,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,141,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,142,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,143,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,144,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,145,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,146,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,147,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,148,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,149,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,150,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.
+stockist_master.csv,151,appointed_on,,blank,context,Legacy appointment dates may not have migrated; do not impute.

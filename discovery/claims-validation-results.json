@@ -1,0 +1,116 @@
+{
+  "run_at_utc": "2026-11-25T19:24:21.472862+00:00",
+  "scope": "API acceptance with simulated hosted extraction; real validated evidence and rules. Not a live LLM or browser test.",
+  "cases": [
+    {
+      "case": "Complete new claim",
+      "result": "PASS",
+      "observed": {
+        "status": "needs_information",
+        "value_inr": "44118.9",
+        "checks": 11,
+        "evidence_gap": "Signed documents, receipt date, physical verification and Finance approval still require evidence."
+      }
+    },
+    {
+      "case": "Missing invoice",
+      "result": "PASS",
+      "observed": {
+        "status": "needs_information",
+        "invoice_check": "Obtain the batch purchase ledger and written Area Manager approval.",
+        "evidence_gap": "Dated batch ledger and written claim-linked Area Manager approval are not supplied."
+      }
+    },
+    {
+      "case": "Missing batch",
+      "result": "PASS",
+      "observed": {
+        "form_http": 422,
+        "extracted_batch": null,
+        "evidence_gap": "Obtain batch identity; a purchase-month candidate does not establish the contents of sealed cartons."
+      }
+    },
+    {
+      "case": "Known status and review",
+      "result": "PASS",
+      "observed": {
+        "claim_no": "CLM-2608-02345",
+        "recorded_status": "Pending",
+        "source_row": 4243,
+        "review_checks": 10
+      }
+    },
+    {
+      "case": "Unknown status",
+      "result": "PASS",
+      "observed": {
+        "found": false,
+        "record_http": 404,
+        "limitation": "Not found in the supplied extract does not prove no submission exists."
+      }
+    },
+    {
+      "case": "Ambiguous stockist name",
+      "result": "PASS",
+      "observed": {
+        "stockist_candidates": [
+          "STK0028",
+          "STK0143"
+        ],
+        "candidate_claim": "CLM-2607-02943",
+        "confirmation_required": true
+      }
+    },
+    {
+      "case": "Credited resubmission",
+      "result": "PASS",
+      "observed": {
+        "recorded_status": "Credited",
+        "credit_note": "CN/S02/2609/84578",
+        "issued_date": "2026-09-05",
+        "evidence_gap": "Confirm credit-note delivery and reconciliation; issuance does not establish receipt."
+      }
+    },
+    {
+      "case": "Multiple and mixed requests",
+      "result": "PASS",
+      "observed": {
+        "items": 5,
+        "quantities": [
+          142,
+          134,
+          42
+        ],
+        "types": [
+          "new_claim",
+          "new_claim",
+          "new_claim",
+          "status_enquiry",
+          "other"
+        ]
+      }
+    }
+  ],
+  "source_csvs_unchanged": true,
+  "csv_sha256": {
+    "data-pack\\data\\batch_master.csv": "c86d188c63a9fe581eb50a6c7e31cdfb4dc26753aaf6129031e3f3761f3c7deb",
+    "data-pack\\data\\claim_emails.csv": "2bb5b1067df99c8f9debc8e2e6eeb947550f3112ed45334f6607b1e5a40eaa63",
+    "data-pack\\data\\cnf_stock_snapshot.csv": "fa768a018c3a4cee3a907768424d3a075a412bb52f560e1a87b31cff5ad4d1b0",
+    "data-pack\\data\\expiry_claims.csv": "640f714e03a786e9ce26071189f20041dcfe5a4d655ffadcc2c13bb592e2f2bd",
+    "data-pack\\data\\primary_sales.csv": "fce56c5829392dbecb959350c5e76bfe9c0f4b732195ea0ea4a39a51c8c196d7",
+    "data-pack\\data\\sku_master.csv": "4dd30ed89870bd897fbee88f2df39d62fd5be19b31d8b69f1f9efd48a2436bee",
+    "data-pack\\data\\stockist_master.csv": "ed2a78068d53da03ac8e9eb6bfe5547652926f436a7ce497ec9ac4f423f33011",
+    "discovery\\cleaned\\batch_master.csv": "08d3e5751356b590370a77eb9ccc960c9ce1e9c4ee29fc30802528800512dcb6",
+    "discovery\\cleaned\\change_log.csv": "5743671f4832087bdf37e344d9169193d7b4b77808caf7c180ec8c37e8ceb5b0",
+    "discovery\\cleaned\\claim_emails.csv": "d84e3a1f6c3945c7757fdd71e2cd1d0b87cfc0520a57250c17ae959596a98772",
+    "discovery\\cleaned\\claims_recheck_issues.csv": "7daea04e2a8e92a15cbf15de00273489516d3d56e43ee3a717c2054402b36fc5",
+    "discovery\\cleaned\\cnf_stock_snapshot.csv": "6f67b1561595cf5ea9b5ce9f7ef1f59636445cf08d6443a419162c9bcbbfa200",
+    "discovery\\cleaned\\expiry_claims.csv": "5b17038f07dc5b326e9d45b563ee9bd18ea100a7662a75eb96df9f4e536a6144",
+    "discovery\\cleaned\\parse_review.csv": "cee7f1b9f4de3fde39f76b311c5cf7cc2060c3759da1522f9d66cb591c988be2",
+    "discovery\\cleaned\\primary_sales.csv": "e96f37dbbbf874fbe42c6d2291d9a46fa9d0c3f59c101774d0bf873d02172ac3",
+    "discovery\\cleaned\\sales_order_candidates.csv": "aef94de96d18f4f6646c3d2a9e67fc6131790c1a23429a557b90e0c055da6e38",
+    "discovery\\cleaned\\sku_master.csv": "4baf9ef44eafcf353274b51a81c42728922b277d5817e6a78b2f5c75ae95a5b3",
+    "discovery\\cleaned\\stock_sku_candidates.csv": "a43d19552d7101c261b27a5298f1f49a5cd0af115a28bbdb7f7faf3deaa23585",
+    "discovery\\cleaned\\stockist_master.csv": "0748a402e6654db9e7948cc2b626073e6e1d64648b9725d87b8e3eedb9aebc5d"
+  }
+}

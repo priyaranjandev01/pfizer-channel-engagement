@@ -1,0 +1,158 @@
+"""Inspect candidate order groups and document proposed (not applied) cleaning.
+
+Run: python discovery/inspect_sales_splits.py
+Uses standard library and the existing profile helpers. No source changes.
+"""
+import argparse
+from collections import Counter, defaultdict
+import csv
+import json
+from pathlib import Path
+
+from profile_masters import ROOT, code, digest, number_value
+from profile_primary_sales import read_rows, FIELDS, sales_date
+
+GROUP_FIELDS = ['invoice_no', 'cnf_code', 'stockist_code', 'sku_code']
+
+
+def inspect(path):
+    before = digest(path)
+    fields, raw = read_rows(path)
+    if fields != FIELDS:
+        raise ValueError('Unexpected source columns')
+    groups, seen, duplicates = defaultdict(list), {}, []
+    for n, row in enumerate(raw, 2):
+        sig = tuple(row[f] for f in fields)
+        if sig in seen:
+            duplicates.append({'source_row': n, 'matches_source_row': seen[sig]})
+            continue
+        seen[sig] = n
+        key = tuple(code(row[f]) for f in GROUP_FIELDS)
+        groups[key].append((n, row))
+    records, stats, examples = [], Counter(), defaultdict(list)
+    for key, rows in groups.items():
+        quantities = [number_value(r['ordered_qty']) for _, r in rows if r['ordered_qty'].strip()]
+        distinct = sorted(set(quantities))
+        if not quantities:
+            pattern = 'missing_order'
+        elif len(distinct) > 1:
+            pattern = 'conflicting_orders'
+        elif len(rows) == 1:
+            pattern = 'single_row'
+        elif len(quantities) == 1:
+            pattern = 'one_order_then_blanks'
+        elif len(quantities) == len(rows):
+            pattern = 'repeated_equal_order_all_rows'
+        else:
+            pattern = 'repeated_equal_order_plus_blanks'
+        stats[pattern] += 1
+        dates = {sales_date(r['invoice_date'])[0].isoformat() for _, r in rows}
+        schemes = {'' if code(r['scheme_code']) in {'', '-', 'NA'} else code(r['scheme_code']) for _, r in rows}
+        prices = {number_value(r['pts_inr']) for _, r in rows}
+        context_ok = len(dates) == len(schemes) == len(prices) == 1
+        paid = sum(number_value(r['invoiced_qty']) for _, r in rows)
+        free = sum(number_value(r['free_qty']) for _, r in rows)
+        order = distinct[0] if len(distinct) == 1 else None
+        reasons = []
+        if not context_ok:
+            reasons.append('conflicting_date_scheme_or_price')
+        if order is None or order <= 0:
+            reasons.append('missing_conflicting_or_nonpositive_order')
+        if paid < 0 or free < 0:
+            reasons.append('negative_supply')
+        if order is not None and paid + free > order:
+            reasons.append('paid_plus_free_exceeds_candidate_order')
+        if len(rows) > 1 and rows[0][1]['ordered_qty'].strip() == '':
+            reasons.append('first_row_order_blank')
+        record = {**dict(zip(GROUP_FIELDS, key)), 'source_rows': [n for n, _ in rows],
+                  'pattern': pattern, 'row_count': len(rows), 'populated_orders': len(quantities),
+                  'distinct_orders': [str(q) for q in distinct],
+                  'candidate_order_once': str(order) if order is not None else None,
+                  'naive_order_sum': str(sum(quantities)), 'paid_packs': str(paid), 'free_packs': str(free),
+                  'paid_plus_free': str(paid + free), 'dates': sorted(dates),
+                  'schemes': sorted(schemes), 'prices': [str(p) for p in sorted(prices)],
+                  'batches': sorted({code(r['batch_no']) for _, r in rows}),
+                  'review_reasons': reasons,
+                  'status': 'needs_review' if reasons else 'candidate_rule_supported_not_applied'}
+        records.append(record)
+        if len(examples[pattern]) < 3:
+            examples[pattern].append(record)
+        stats['groups_with_free_packs'] += int(free > 0)
+        stats['free_pack_groups_paid_equals_order'] += int(free > 0 and order is not None and paid == order)
+        stats['free_pack_groups_paid_plus_free_equals_order'] += int(free > 0 and order is not None and paid + free == order)
+        stats['groups_paid_equals_candidate_order'] += int(order is not None and paid == order)
+        stats['groups_paid_plus_free_equals_candidate_order'] += int(order is not None and paid + free == order)
+        stats['groups_needing_review'] += int(bool(reasons))
+    if digest(path) != before:
+        raise RuntimeError('Source changed during analysis')
+    return {'source_sha256': before, 'raw_rows': len(raw), 'diagnostic_rows': len(seen),
+            'candidate_groups': len(records), 'group_key': GROUP_FIELDS,
+            'counts': dict(stats), 'examples': dict(examples),
+            'duplicate_candidates': duplicates, 'groups': records}
+
+
+def notes(report):
+    lines = ['# Sales split inspection and proposed cleaning rules', '',
+             'Source: `data-pack/data/primary_sales.csv`. Generated by `inspect_sales_splits.py`.',
+             'This is a diagnostic proposal, not a cleaned dataset or approved business definition.', '',
+             '## Method', '',
+             '- Preserve source rows. Exclude exact repeats only for the provisional diagnostic view; the duplicate mapping is retained in JSON.',
+             '- Candidate order group: invoice + C&F + stockist + SKU. A missing order-line ID limits certainty; more than one real order line could exist in a group.',
+             '- Compare dates, scheme markers and line prices within groups. Blank/NA/dash scheme markers are equivalent for this check only.',
+             '- Keep paid/free quantities and batch rows separate. A repeated ordered quantity does not imply duplicate supplied quantities.', '',
+             '## Group counts', '']
+    lines += [f'- `{k}`: {v}.' for k, v in report['counts'].items()]
+    lines += ['', '## Representative source groups', '']
+    for pattern, records in report['examples'].items():
+        lines += ['### ' + pattern, '']
+        for r in records:
+            lines += [f'- `{r["invoice_no"]}`, `{r["sku_code"]}`, source rows {r["source_rows"]}: '
+                      f'orders {r["distinct_orders"]}, populated on {r["populated_orders"]} rows; '
+                      f'naive order sum {r["naive_order_sum"]}; candidate order once {r["candidate_order_once"]}; '
+                      f'paid {r["paid_packs"]}, free {r["free_packs"]}. '
+                      f'Review reasons: {r["review_reasons"] or "none under these checks"}.']
+        lines.append('')
+    lines += ['## Proposed rules (not applied)', '',
+              '1. **Preserve raw evidence.** Store original row number, raw values, source hash, transformation and reason. Never overwrite original CSVs.',
+              '2. **Standardize formats.** Parse the three supported date formats; trim/uppercase identifiers. Preserve blank ordered quantities as missing, not zero. Normalize blank/NA/dash scheme markers to a single no-scheme representation in a future derived view.',
+              '3. **Handle duplicates transparently.** Exact and normalized-equal rows are candidates, not proven repeated business events. Retain a duplicate map. This audit provisionally excludes only exact repeats, retaining normalized-equal candidates; review these before final totals.',
+              '4. **One order value plus blank continuations.** When context agrees, carry the single order quantity to the group-level order record once. Keep all batch-level supply rows and sum their paid/free quantities separately.',
+              '5. **Repeated equal order values, with or without blanks.** When context agrees and only one distinct nonblank order exists, propose counting it once per candidate group. Do not drop supply rows merely because they repeat the order value. Confirm this convention with the client before treating the denominator as final.',
+              '6. **Conflicting or missing orders/context.** Do not choose max/min, fill from supply, or silently discard the group. Quarantine from definitive fill-rate reporting while preserving its supplied value for appropriately scoped reconciliation.',
+              '7. **Blank batch with zero supply.** Retain unfulfilled lines. Missing batch with positive supply is a separate review issue.',
+              '8. **Free packs and fill rate.** Compare paid-only and paid-plus-free supply with the candidate requested quantity. Equality is diagnostic evidence, not an agreed metric definition. Reconcile the intended measure with Finance; do not infer demand or scheme entitlement from arithmetic alone.',
+              '9. **Separate output grains.** A later cleaned supply-line view supports batch/claim checks; a separate candidate order view supports fill rate. Never replace batch detail with group totals.', '',
+              '## Connections to discovery', '',
+              '- Company overview page 3 says ordered quantity is on the first row only for split lines. Repeated nonblank values in the source need explicit handling rather than blind reliance on that statement.',
+              '- C&F SOP section 2.4 cancels unavailable balance; retain zero-supply rows and do not assume reorders are independent lost demand.',
+              '- Trade policy section 5.5 includes free packs in supplied quantities for claim ceilings. Preserve actual supply rows even if ordered values repeat.',
+              '- QBR quantity fill rate needs a confirmed denominator and treatment of FOC. Do not use an inflated row-summed order total.',
+              '- Exact repeat removal, group key and FOC semantics remain assumptions until confirmed or independently reconciled. No loss, breach or final fill-rate claim is made here.', '',
+              '## Run and verify', '', '```powershell', 'python discovery/inspect_sales_splits.py', '```', '',
+              'Standard library only; keep the existing profiling scripts in this folder. JSON contains every candidate group and duplicate mapping. '
+              'CSV contains the multi-row and review groups for inspection. Reports are regenerated; original input is unchanged.', '']
+    return '\n'.join(lines)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--source', type=Path, default=ROOT/'data-pack/data/primary_sales.csv')
+    p.add_argument('--output-dir', type=Path, default=ROOT/'discovery')
+    args = p.parse_args()
+    report = inspect(args.source)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    (args.output_dir/'sales_split_inspection.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
+    (args.output_dir/'sales_split_cleaning_rules.md').write_text(notes(report), encoding='utf-8')
+    fields = list(report['groups'][0]) if report['groups'] else GROUP_FIELDS
+    with (args.output_dir/'sales_split_review.csv').open('w', encoding='utf-8-sig', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=fields); w.writeheader()
+        for row in report['groups']:
+            if row['row_count'] > 1 or row['review_reasons']:
+                w.writerow({k: json.dumps(v) if isinstance(v, list) else v for k,v in row.items()})
+    print('Groups:', report['candidate_groups'])
+    print('Counts:', report['counts'])
+    print('Source unchanged; proposed rules saved to', args.output_dir.resolve())
+
+
+if __name__ == '__main__':
+    main()

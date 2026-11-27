@@ -1,0 +1,2388 @@
+{
+  "scope": "Three masters only; no transaction cleaning or policy approval",
+  "source_row_definition": "Header is row 1; source_row is logical CSV record number, not physical text line.",
+  "normalization": "Diagnostic only: trim whitespace; uppercase identifier fields. No source changes.",
+  "files": {
+    "sku_master": {
+      "source_path": "sku_master.csv",
+      "sha256": "4dd30ed89870bd897fbee88f2df39d62fd5be19b31d8b69f1f9efd48a2436bee",
+      "rows": 36,
+      "primary_key": "sku_code",
+      "columns": {
+        "sku_code": "Product identifier and join key",
+        "product_description": "Generic product description",
+        "pack": "Pack definition; quantities in other files need compatible units",
+        "therapy_area": "Therapy grouping",
+        "shelf_life_months": "Labelled shelf life in months",
+        "storage": "Labelled storage condition",
+        "nlem_scheduled": "Scheduled flag Y/N; not independent regulatory verification",
+        "pts_inr": "Price to stockist, INR per pack; project valuation input",
+        "mrp_inr": "Maximum retail price, INR per pack; current master value"
+      },
+      "blank_counts": {
+        "sku_code": 0,
+        "product_description": 0,
+        "pack": 0,
+        "therapy_area": 0,
+        "shelf_life_months": 0,
+        "storage": 0,
+        "nlem_scheduled": 0,
+        "pts_inr": 0,
+        "mrp_inr": 0
+      },
+      "distinct_nonblank_primary_keys_after_normalization": 36,
+      "duplicate_primary_key_groups": {},
+      "exact_duplicate_extra_rows": 0,
+      "date_ranges": {},
+      "numeric_ranges": {
+        "shelf_life_months": {
+          "min": "18",
+          "max": "36",
+          "valid_numeric_rows": 36
+        },
+        "pts_inr": {
+          "min": "9.8",
+          "max": "187.1",
+          "valid_numeric_rows": 36
+        },
+        "mrp_inr": {
+          "min": "13.7",
+          "max": "261.9",
+          "valid_numeric_rows": 36
+        }
+      },
+      "distributions": {
+        "therapy_area": {
+          "Anti-infectives": 8,
+          "Cardio-metabolic": 7,
+          "Central nervous system": 3,
+          "Gastro": 4,
+          "Pain and inflammation": 5,
+          "Respiratory": 4,
+          "Vitamins and nutrition": 5
+        },
+        "pack": {
+          "Bottle": 4,
+          "Pack of 5": 1,
+          "Strip of 1": 2,
+          "Strip of 10": 15,
+          "Strip of 15": 10,
+          "Strip of 3": 1,
+          "Strip of 4": 1,
+          "Strip of 6": 1,
+          "Tube": 1
+        },
+        "storage": {
+          "Below 25C": 14,
+          "Below 30C": 22
+        },
+        "nlem_scheduled": {
+          "N": 17,
+          "Y": 19
+        }
+      }
+    },
+    "batch_master": {
+      "source_path": "batch_master.csv",
+      "sha256": "c86d188c63a9fe581eb50a6c7e31cdfb4dc26753aaf6129031e3f3761f3c7deb",
+      "rows": 663,
+      "primary_key": "batch_no",
+      "columns": {
+        "batch_no": "Batch identifier and join key",
+        "sku_code": "Foreign key to SKU master",
+        "mfg_site": "Manufacturing-site identifier; may be missing",
+        "mfg_date": "Manufacturing date",
+        "expiry_date": "Month-end expiry date",
+        "batch_qty_packs": "Manufactured batch quantity in packs; not current inventory"
+      },
+      "blank_counts": {
+        "batch_no": 0,
+        "sku_code": 0,
+        "mfg_site": 13,
+        "mfg_date": 0,
+        "expiry_date": 0,
+        "batch_qty_packs": 0
+      },
+      "distinct_nonblank_primary_keys_after_normalization": 663,
+      "duplicate_primary_key_groups": {},
+      "exact_duplicate_extra_rows": 0,
+      "date_ranges": {
+        "mfg_date": {
+          "min": "2023-10-01",
+          "max": "2026-09-06",
+          "format_counts": {
+            "%d-%m-%Y": 599,
+            "%Y-%m-%d": 64
+          }
+        },
+        "expiry_date": {
+          "min": "2025-03-31",
+          "max": "2029-08-31",
+          "format_counts": {
+            "%d-%m-%Y": 595,
+            "%Y-%m-%d": 68
+          }
+        }
+      },
+      "numeric_ranges": {
+        "batch_qty_packs": {
+          "min": "13130",
+          "max": "503260",
+          "valid_numeric_rows": 663
+        }
+      },
+      "distributions": {
+        "mfg_site": {
+          "GOA-01": 650,
+          "[blank]": 13
+        }
+      }
+    },
+    "stockist_master": {
+      "source_path": "stockist_master.csv",
+      "sha256": "ed2a78068d53da03ac8e9eb6bfe5547652926f436a7ce497ec9ac4f423f33011",
+      "rows": 156,
+      "primary_key": "stockist_code",
+      "columns": {
+        "stockist_code": "Stockist identifier and join key",
+        "stockist_name": "Display name; not a reliable unique join key",
+        "cnf_code": "Assigned C&F identifier in current master",
+        "city": "City",
+        "state": "State",
+        "appointed_on": "Appointment date; legacy dates may not have migrated",
+        "drug_licence_no": "Recorded licence reference; does not prove validity or both licences",
+        "gstin": "Recorded GST identifier; not independently validated"
+      },
+      "blank_counts": {
+        "stockist_code": 0,
+        "stockist_name": 0,
+        "cnf_code": 0,
+        "city": 4,
+        "state": 0,
+        "appointed_on": 150,
+        "drug_licence_no": 0,
+        "gstin": 0
+      },
+      "distinct_nonblank_primary_keys_after_normalization": 156,
+      "duplicate_primary_key_groups": {},
+      "exact_duplicate_extra_rows": 0,
+      "date_ranges": {
+        "appointed_on": {
+          "min": "2025-11-01",
+          "max": "2026-02-09",
+          "format_counts": {
+            "%d-%m-%Y": 6
+          }
+        }
+      },
+      "numeric_ranges": {},
+      "distributions": {
+        "cnf_code": {
+          "CF-E01": 25,
+          "CF-N01": 25,
+          "CF-N02": 31,
+          "CF-S01": 25,
+          "CF-S02": 25,
+          "CF-W01": 25
+        },
+        "state": {
+          "Andhra Pradesh": 15,
+          "Assam": 3,
+          "Bihar": 3,
+          "Chandigarh": 3,
+          "Delhi": 4,
+          "Goa": 4,
+          "Haryana": 12,
+          "Maharashtra": 21,
+          "Odisha": 3,
+          "Puducherry": 5,
+          "Punjab": 3,
+          "Rajasthan": 3,
+          "Tamil Nadu": 20,
+          "Telangana": 10,
+          "Uttar Pradesh": 31,
+          "West Bengal": 16
+        }
+      }
+    }
+  },
+  "issues": [
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 25,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 49,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 141,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 150,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 225,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 303,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 330,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 362,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 493,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 508,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 513,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 600,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "batch_master.csv",
+      "source_row": 616,
+      "field": "mfg_site",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 2,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 3,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 4,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 5,
+      "field": "city",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 5,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 6,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 7,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 8,
+      "field": "city",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 8,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 9,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 10,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 11,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 12,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 13,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 14,
+      "field": "city",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 14,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 15,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 16,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 17,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 18,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 19,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 20,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 21,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 22,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 23,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 24,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 25,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 26,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 27,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 28,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 29,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 30,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 31,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 32,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 33,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 34,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 35,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 36,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 37,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 38,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 39,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 40,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 41,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 42,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 43,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 44,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 45,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 46,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 47,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 48,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 49,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 50,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 51,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 52,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 53,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 54,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 55,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 56,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 57,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 58,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 59,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 60,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 61,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 62,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 63,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 64,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 65,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 66,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 67,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 68,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 69,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 70,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 71,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 72,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 73,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 74,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 75,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 76,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 77,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 78,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 79,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 80,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 81,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 82,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 83,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 84,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 85,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 86,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 87,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 88,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 89,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 90,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 91,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 92,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 93,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 94,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 95,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 96,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 97,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 98,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 99,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 100,
+      "field": "city",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Missing value; retain as unknown."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 100,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 101,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 102,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 103,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 104,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 105,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 106,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 107,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 108,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 109,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 110,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 111,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 112,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 113,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 114,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 115,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 116,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 117,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 118,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 119,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 120,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 121,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 122,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 123,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 124,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 125,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 126,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 127,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 128,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 129,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 130,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 131,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 132,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 133,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 134,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 135,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 136,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 137,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 138,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 139,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 140,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 141,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 142,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 143,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 144,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 145,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 146,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 147,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 148,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 149,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 150,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    },
+    {
+      "source_file": "stockist_master.csv",
+      "source_row": 151,
+      "field": "appointed_on",
+      "raw_value": "",
+      "check": "blank",
+      "level": "context",
+      "detail": "Legacy appointment dates may not have migrated; do not impute."
+    }
+  ],
+  "relationships": {
+    "batch_rows_without_sku_match": [],
+    "sku_codes_without_batches": [],
+    "repeated_stockist_names": {
+      "OM PHARMA DISTRIBUTORS": [
+        {
+          "source_row": 2,
+          "stockist_code": "STK0001"
+        },
+        {
+          "source_row": 117,
+          "stockist_code": "STK0116"
+        },
+        {
+          "source_row": 152,
+          "stockist_code": "STK0151"
+        }
+      ],
+      "ROYAL PHARMA TRADERS": [
+        {
+          "source_row": 3,
+          "stockist_code": "STK0002"
+        },
+        {
+          "source_row": 118,
+          "stockist_code": "STK0117"
+        },
+        {
+          "source_row": 153,
+          "stockist_code": "STK0152"
+        }
+      ],
+      "KRISHNA DISTRIBUTORS": [
+        {
+          "source_row": 4,
+          "stockist_code": "STK0003"
+        },
+        {
+          "source_row": 119,
+          "stockist_code": "STK0118"
+        },
+        {
+          "source_row": 154,
+          "stockist_code": "STK0153"
+        }
+      ],
+      "UNIQUE HEALTHCARE": [
+        {
+          "source_row": 5,
+          "stockist_code": "STK0004"
+        },
+        {
+          "source_row": 120,
+          "stockist_code": "STK0119"
+        },
+        {
+          "source_row": 155,
+          "stockist_code": "STK0154"
+        }
+      ],
+      "SAI DRUG HOUSE": [
+        {
+          "source_row": 6,
+          "stockist_code": "STK0005"
+        },
+        {
+          "source_row": 121,
+          "stockist_code": "STK0120"
+        },
+        {
+          "source_row": 156,
+          "stockist_code": "STK0155"
+        }
+      ],
+      "SRI PHARMA DISTRIBUTORS": [
+        {
+          "source_row": 7,
+          "stockist_code": "STK0006"
+        },
+        {
+          "source_row": 122,
+          "stockist_code": "STK0121"
+        },
+        {
+          "source_row": 157,
+          "stockist_code": "STK0156"
+        }
+      ],
+      "GANESH PHARMA TRADERS": [
+        {
+          "source_row": 8,
+          "stockist_code": "STK0007"
+        },
+        {
+          "source_row": 123,
+          "stockist_code": "STK0122"
+        }
+      ],
+      "ANNAPURNA DISTRIBUTORS": [
+        {
+          "source_row": 9,
+          "stockist_code": "STK0008"
+        },
+        {
+          "source_row": 124,
+          "stockist_code": "STK0123"
+        }
+      ],
+      "APEX HEALTHCARE": [
+        {
+          "source_row": 10,
+          "stockist_code": "STK0009"
+        },
+        {
+          "source_row": 125,
+          "stockist_code": "STK0124"
+        }
+      ],
+      "OM DRUG HOUSE": [
+        {
+          "source_row": 11,
+          "stockist_code": "STK0010"
+        },
+        {
+          "source_row": 126,
+          "stockist_code": "STK0125"
+        }
+      ],
+      "GANESH PHARMA DISTRIBUTORS": [
+        {
+          "source_row": 17,
+          "stockist_code": "STK0016"
+        },
+        {
+          "source_row": 52,
+          "stockist_code": "STK0051"
+        }
+      ],
+      "ANNAPURNA PHARMA TRADERS": [
+        {
+          "source_row": 18,
+          "stockist_code": "STK0017"
+        },
+        {
+          "source_row": 53,
+          "stockist_code": "STK0052"
+        }
+      ],
+      "APEX DISTRIBUTORS": [
+        {
+          "source_row": 19,
+          "stockist_code": "STK0018"
+        },
+        {
+          "source_row": 54,
+          "stockist_code": "STK0053"
+        }
+      ],
+      "OM HEALTHCARE": [
+        {
+          "source_row": 20,
+          "stockist_code": "STK0019"
+        },
+        {
+          "source_row": 55,
+          "stockist_code": "STK0054"
+        }
+      ],
+      "ROYAL DRUG HOUSE": [
+        {
+          "source_row": 21,
+          "stockist_code": "STK0020"
+        },
+        {
+          "source_row": 56,
+          "stockist_code": "STK0055"
+        }
+      ],
+      "KRISHNA PHARMA DISTRIBUTORS": [
+        {
+          "source_row": 22,
+          "stockist_code": "STK0021"
+        },
+        {
+          "source_row": 57,
+          "stockist_code": "STK0056"
+        }
+      ],
+      "UNIQUE PHARMA TRADERS": [
+        {
+          "source_row": 23,
+          "stockist_code": "STK0022"
+        },
+        {
+          "source_row": 58,
+          "stockist_code": "STK0057"
+        }
+      ],
+      "SAI DISTRIBUTORS": [
+        {
+          "source_row": 24,
+          "stockist_code": "STK0023"
+        },
+        {
+          "source_row": 59,
+          "stockist_code": "STK0058"
+        }
+      ],
+      "SRI HEALTHCARE": [
+        {
+          "source_row": 25,
+          "stockist_code": "STK0024"
+        },
+        {
+          "source_row": 60,
+          "stockist_code": "STK0059"
+        }
+      ],
+      "GANESH DRUG HOUSE": [
+        {
+          "source_row": 26,
+          "stockist_code": "STK0025"
+        },
+        {
+          "source_row": 61,
+          "stockist_code": "STK0060"
+        }
+      ],
+      "MAA MEDISALES": [
+        {
+          "source_row": 27,
+          "stockist_code": "STK0026"
+        },
+        {
+          "source_row": 142,
+          "stockist_code": "STK0141"
+        }
+      ],
+      "LAKSHMI PHARMA": [
+        {
+          "source_row": 28,
+          "stockist_code": "STK0027"
+        },
+        {
+          "source_row": 143,
+          "stockist_code": "STK0142"
+        }
+      ],
+      "MATRIX MEDICOS": [
+        {
+          "source_row": 29,
+          "stockist_code": "STK0028"
+        },
+        {
+          "source_row": 144,
+          "stockist_code": "STK0143"
+        }
+      ],
+      "SHREE MEDICAL AGENCIES": [
+        {
+          "source_row": 30,
+          "stockist_code": "STK0029"
+        },
+        {
+          "source_row": 145,
+          "stockist_code": "STK0144"
+        }
+      ],
+      "JAI ENTERPRISES": [
+        {
+          "source_row": 31,
+          "stockist_code": "STK0030"
+        },
+        {
+          "source_row": 146,
+          "stockist_code": "STK0145"
+        }
+      ],
+      "CITY MEDISALES": [
+        {
+          "source_row": 32,
+          "stockist_code": "STK0031"
+        },
+        {
+          "source_row": 147,
+          "stockist_code": "STK0146"
+        }
+      ],
+      "BALAJI PHARMA": [
+        {
+          "source_row": 33,
+          "stockist_code": "STK0032"
+        },
+        {
+          "source_row": 148,
+          "stockist_code": "STK0147"
+        }
+      ],
+      "PRIME MEDICOS": [
+        {
+          "source_row": 34,
+          "stockist_code": "STK0033"
+        },
+        {
+          "source_row": 149,
+          "stockist_code": "STK0148"
+        }
+      ],
+      "NEW MEDICAL AGENCIES": [
+        {
+          "source_row": 35,
+          "stockist_code": "STK0034"
+        },
+        {
+          "source_row": 150,
+          "stockist_code": "STK0149"
+        }
+      ],
+      "MAA ENTERPRISES": [
+        {
+          "source_row": 36,
+          "stockist_code": "STK0035"
+        },
+        {
+          "source_row": 151,
+          "stockist_code": "STK0150"
+        }
+      ],
+      "BALAJI MEDISALES": [
+        {
+          "source_row": 42,
+          "stockist_code": "STK0041"
+        },
+        {
+          "source_row": 77,
+          "stockist_code": "STK0076"
+        }
+      ],
+      "PRIME PHARMA": [
+        {
+          "source_row": 43,
+          "stockist_code": "STK0042"
+        },
+        {
+          "source_row": 78,
+          "stockist_code": "STK0077"
+        }
+      ],
+      "NEW MEDICOS": [
+        {
+          "source_row": 44,
+          "stockist_code": "STK0043"
+        },
+        {
+          "source_row": 79,
+          "stockist_code": "STK0078"
+        }
+      ],
+      "MAA MEDICAL AGENCIES": [
+        {
+          "source_row": 45,
+          "stockist_code": "STK0044"
+        },
+        {
+          "source_row": 80,
+          "stockist_code": "STK0079"
+        }
+      ],
+      "LAKSHMI ENTERPRISES": [
+        {
+          "source_row": 46,
+          "stockist_code": "STK0045"
+        },
+        {
+          "source_row": 81,
+          "stockist_code": "STK0080"
+        }
+      ],
+      "MATRIX MEDISALES": [
+        {
+          "source_row": 47,
+          "stockist_code": "STK0046"
+        },
+        {
+          "source_row": 82,
+          "stockist_code": "STK0081"
+        }
+      ],
+      "SHREE PHARMA": [
+        {
+          "source_row": 48,
+          "stockist_code": "STK0047"
+        },
+        {
+          "source_row": 83,
+          "stockist_code": "STK0082"
+        }
+      ],
+      "JAI MEDICOS": [
+        {
+          "source_row": 49,
+          "stockist_code": "STK0048"
+        },
+        {
+          "source_row": 84,
+          "stockist_code": "STK0083"
+        }
+      ],
+      "CITY MEDICAL AGENCIES": [
+        {
+          "source_row": 50,
+          "stockist_code": "STK0049"
+        },
+        {
+          "source_row": 85,
+          "stockist_code": "STK0084"
+        }
+      ],
+      "BALAJI ENTERPRISES": [
+        {
+          "source_row": 51,
+          "stockist_code": "STK0050"
+        },
+        {
+          "source_row": 86,
+          "stockist_code": "STK0085"
+        }
+      ],
+      "UNIQUE PHARMA DISTRIBUTORS": [
+        {
+          "source_row": 67,
+          "stockist_code": "STK0066"
+        },
+        {
+          "source_row": 102,
+          "stockist_code": "STK0101"
+        }
+      ],
+      "SAI PHARMA TRADERS": [
+        {
+          "source_row": 68,
+          "stockist_code": "STK0067"
+        },
+        {
+          "source_row": 103,
+          "stockist_code": "STK0102"
+        }
+      ],
+      "SRI DISTRIBUTORS": [
+        {
+          "source_row": 69,
+          "stockist_code": "STK0068"
+        },
+        {
+          "source_row": 104,
+          "stockist_code": "STK0103"
+        }
+      ],
+      "GANESH HEALTHCARE": [
+        {
+          "source_row": 70,
+          "stockist_code": "STK0069"
+        },
+        {
+          "source_row": 105,
+          "stockist_code": "STK0104"
+        }
+      ],
+      "ANNAPURNA DRUG HOUSE": [
+        {
+          "source_row": 71,
+          "stockist_code": "STK0070"
+        },
+        {
+          "source_row": 106,
+          "stockist_code": "STK0105"
+        }
+      ],
+      "APEX PHARMA DISTRIBUTORS": [
+        {
+          "source_row": 72,
+          "stockist_code": "STK0071"
+        },
+        {
+          "source_row": 107,
+          "stockist_code": "STK0106"
+        }
+      ],
+      "OM PHARMA TRADERS": [
+        {
+          "source_row": 73,
+          "stockist_code": "STK0072"
+        },
+        {
+          "source_row": 108,
+          "stockist_code": "STK0107"
+        }
+      ],
+      "ROYAL DISTRIBUTORS": [
+        {
+          "source_row": 74,
+          "stockist_code": "STK0073"
+        },
+        {
+          "source_row": 109,
+          "stockist_code": "STK0108"
+        }
+      ],
+      "KRISHNA HEALTHCARE": [
+        {
+          "source_row": 75,
+          "stockist_code": "STK0074"
+        },
+        {
+          "source_row": 110,
+          "stockist_code": "STK0109"
+        }
+      ],
+      "UNIQUE DRUG HOUSE": [
+        {
+          "source_row": 76,
+          "stockist_code": "STK0075"
+        },
+        {
+          "source_row": 111,
+          "stockist_code": "STK0110"
+        }
+      ],
+      "SHREE MEDISALES": [
+        {
+          "source_row": 92,
+          "stockist_code": "STK0091"
+        },
+        {
+          "source_row": 127,
+          "stockist_code": "STK0126"
+        }
+      ],
+      "JAI PHARMA": [
+        {
+          "source_row": 93,
+          "stockist_code": "STK0092"
+        },
+        {
+          "source_row": 128,
+          "stockist_code": "STK0127"
+        }
+      ],
+      "CITY MEDICOS": [
+        {
+          "source_row": 94,
+          "stockist_code": "STK0093"
+        },
+        {
+          "source_row": 129,
+          "stockist_code": "STK0128"
+        }
+      ],
+      "BALAJI MEDICAL AGENCIES": [
+        {
+          "source_row": 95,
+          "stockist_code": "STK0094"
+        },
+        {
+          "source_row": 130,
+          "stockist_code": "STK0129"
+        }
+      ],
+      "PRIME ENTERPRISES": [
+        {
+          "source_row": 96,
+          "stockist_code": "STK0095"
+        },
+        {
+          "source_row": 131,
+          "stockist_code": "STK0130"
+        }
+      ],
+      "NEW MEDISALES": [
+        {
+          "source_row": 97,
+          "stockist_code": "STK0096"
+        },
+        {
+          "source_row": 132,
+          "stockist_code": "STK0131"
+        }
+      ],
+      "MAA PHARMA": [
+        {
+          "source_row": 98,
+          "stockist_code": "STK0097"
+        },
+        {
+          "source_row": 133,
+          "stockist_code": "STK0132"
+        }
+      ],
+      "LAKSHMI MEDICOS": [
+        {
+          "source_row": 99,
+          "stockist_code": "STK0098"
+        },
+        {
+          "source_row": 134,
+          "stockist_code": "STK0133"
+        }
+      ],
+      "MATRIX MEDICAL AGENCIES": [
+        {
+          "source_row": 100,
+          "stockist_code": "STK0099"
+        },
+        {
+          "source_row": 135,
+          "stockist_code": "STK0134"
+        }
+      ],
+      "SHREE ENTERPRISES": [
+        {
+          "source_row": 101,
+          "stockist_code": "STK0100"
+        },
+        {
+          "source_row": 136,
+          "stockist_code": "STK0135"
+        }
+      ]
+    },
+    "dated_appointments": [
+      {
+        "source_row": 152,
+        "stockist_code": "STK0151",
+        "cnf_code": "CF-N02",
+        "appointed_on": "01-11-2025"
+      },
+      {
+        "source_row": 153,
+        "stockist_code": "STK0152",
+        "cnf_code": "CF-N02",
+        "appointed_on": "21-11-2025"
+      },
+      {
+        "source_row": 154,
+        "stockist_code": "STK0153",
+        "cnf_code": "CF-N02",
+        "appointed_on": "11-12-2025"
+      },
+      {
+        "source_row": 155,
+        "stockist_code": "STK0154",
+        "cnf_code": "CF-N02",
+        "appointed_on": "31-12-2025"
+      },
+      {
+        "source_row": 156,
+        "stockist_code": "STK0155",
+        "cnf_code": "CF-N02",
+        "appointed_on": "20-01-2026"
+      },
+      {
+        "source_row": 157,
+        "stockist_code": "STK0156",
+        "cnf_code": "CF-N02",
+        "appointed_on": "09-02-2026"
+      }
+    ]
+  },
+  "issue_counts_by_check": {
+    "blank": 167
+  },
+  "issue_counts_by_level": {
+    "context": 167
+  }
+}
