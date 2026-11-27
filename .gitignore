@@ -7,6 +7,5 @@ dist/
 *.tsbuildinfo
 .venv/
 .pytest_cache/
-ui-reference/**/node_modules/
 .ui-preview/
 .vercel/

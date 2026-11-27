@@ -5,7 +5,6 @@
 **/.env.*
 .ui-preview/
 .vercel/
-ui-reference/
 data-pack/
 frontend/node_modules/
 frontend/dist/

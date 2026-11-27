@@ -1,7 +1,7 @@
 # Sankalp frontend
 
 React + Vite + TypeScript + Tailwind. The visual language is adapted from the user's
-Lovable export under `ui-reference/Lovable_UI`, which remains unchanged. Only needed
+original Lovable design reference. The application is self-contained here. Only needed
 dependencies are included; no Lovable gateway, browser audit engine or demo metrics were copied.
 
 ```powershell

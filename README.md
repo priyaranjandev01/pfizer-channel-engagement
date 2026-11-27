@@ -6,7 +6,6 @@
 - `backend/`: FastAPI/LangGraph controller, shared evidence and Python claim screens.
 - `discovery/`: document notes, reproducible analysis scripts and derived evidence.
 - `data-pack/`: unchanged original company inputs.
-- `ui-reference/Lovable_UI/`: unchanged design reference, not the application to run.
 
 Run the UI:
 

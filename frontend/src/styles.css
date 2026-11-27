@@ -1,4 +1,4 @@
-/* Visual language adapted from ui-reference/Lovable_UI: ink, paper, serif headings,
+/* Visual language adapted from the original design reference: ink, paper, serif headings,
    restrained operational colors and inspectable evidence. No demo audit rules copied. */
 @import 'tailwindcss';
 @theme { --font-sans: 'Segoe UI', 'Aptos', sans-serif; --font-display: Georgia, 'Times New Roman', serif; }
