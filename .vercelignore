@@ -19,6 +19,7 @@ backend/public/
 *.pdf
 discovery/*
 !discovery/cleaned/
+!discovery/fefo_check.json
 discovery/cleaned/orders.csv
 discovery/cleaned/change_log.csv
 discovery/cleaned/claims_recheck_issues.csv

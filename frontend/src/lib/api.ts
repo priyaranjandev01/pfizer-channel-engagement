@@ -224,6 +224,17 @@ export async function getSavings(signal:AbortSignal):Promise<SavingsResult>{
 }
 
 export type ChatMessage={role:'user'|'assistant';content:string};
+export type FefoCase={sales_source_row:number;invoice_no:string;invoice_date:string;cnf_code:string;city:string;sku_code:string;product:string;sold_batch:string;sold_expiry:string;sold_paid_plus_free_packs:string;earlier_batch:string;earlier_expiry:string;previous_snapshot:string;following_snapshot:string;before_packs:string;after_packs:string;observed_prior_outward_packs:string;scenario_remainder_packs:string;remaining_shelf_life_days:number;why_flagged:string;next_steps:string[];source_records:SourceRecord[]};
+export type FefoResult={model_calls:number;period:{from:string;to:string};summary:{signal_pairs:number;distinct_sales_rows:number;distinct_invoice_sku:number;affected_locations:number;all_signal_pairs:number;aging_only_pairs:number;excluded_repeated_grain_pairs:number};options:{locations:{code:string;city:string}[];skus:{code:string;product:string}[];months:string[]};page:number;page_size:number;cases:FefoCase[];limits:string[];policy_reference:string;data_snapshot:unknown};
+export async function getFefo(filters:{cnf_code:string;sku_code:string;batch_no:string;month:string;page:number},signal:AbortSignal):Promise<FefoResult>{
+ const query=new URLSearchParams(Object.entries(filters).map(([key,value])=>[key,String(value)]));
+ let response:Response;
+ try{response=await fetch(`${base}/api/stock/fefo?${query}`,{signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});}
+ catch(error){if(signal.aborted)throw error;throw new ApiError('Historical FEFO review could not be reached. Check the backend and try again.');}
+ const body=await response.json().catch(()=>null);
+ if(!response.ok||!body?.summary||!Array.isArray(body?.cases))throw new ApiError(body?.error||'Historical FEFO evidence is unavailable.');
+ return body;
+}
 export type ChatResult={state:'ready'|'needs_clarification'|'unavailable'|'limit_reached';answer:string;
  structured?:{response_type:string;summary:string;lookup_completed:boolean;coverage:'records_returned'|'partial'|'no_records_checked';explanation_source:'model'|'python';missing_information:string[];
  sections:{kind:string;title:string;evidence_ids:string[];text:string;columns:string[];rows:Record<string,unknown>[]}[]};

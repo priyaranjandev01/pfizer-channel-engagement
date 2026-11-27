@@ -3,6 +3,7 @@ import { LoaderCircle, ArrowRight } from 'lucide-react';
 import { day, number } from '../lib/format';
 import { getStockAllocation, type StockResult, type StockGroup, type StockExposure, type StockSuggestion } from '../lib/api';
 import { Header, Panel, Badge, Source, Notice, type Evidence } from '../components/ui';
+import FefoReview from '../components/FefoReview';
 
 const count=(value:string|null)=>value===null?'Unresolved':number(value);
 const money=(value:string|null)=>value===null?'Not established':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(value));
@@ -94,5 +95,6 @@ export default function Stock({onOpen}:{onOpen:(e:Evidence)=>void}) {
       </Panel>
       <details className="evidence-details"><summary>Planning assumptions, coverage and policy references</summary>{review.assumptions.map(value=><p key={value}>{value}</p>)}<p>{review.policy_reference}</p><Source label="Review dataset hashes, parameters and complete stock evidence" content={result} onOpen={onOpen}/></details>
     </>}
+    <FefoReview onOpen={onOpen}/>
   </>;
 }

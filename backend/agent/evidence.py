@@ -36,6 +36,7 @@ class EvidenceStore:
     def __init__(self, directory: Path):
         self._directory = directory
         self._stock_cache = None
+        self._fefo_cache = None
         self._tables = {}
         self._indexes = {}
         self._supply = defaultdict(list)
@@ -336,6 +337,82 @@ class EvidenceStore:
                     "batch_records":[r.model_copy(deep=True) for r in self._tables["batch_master"]]},
                 "data_snapshot":snapshot, "available_dates":dates,"snapshot_date":selected,
                 "locations":{code:sorted(cities) for code,cities in locations.items()}}
+
+    def fefo_review(self, cnf_code: str = '', sku_code: str = '', batch_no: str = '',
+                    month: str = '', page: int = 1, page_size: int = 25) -> dict:
+        """Present the existing reproducible FEFO screen; never rerun it per request.
+
+        All four report input hashes must match the validated bundle. This is a
+        historical signal view, not the current stock/transfer eligibility screen.
+        """
+        stock = self.stock_evidence()
+        if self._fefo_cache is None:
+            try:
+                raw = (self._directory.parent / 'fefo_check.json').read_bytes()
+                report = json.loads(raw)
+                for name in ('primary_sales', 'cnf_stock_snapshot', 'batch_master', 'sku_master'):
+                    if report['cleaned_source_sha256'][name] != self._manifest['files'][name]['cleaned_sha256']:
+                        raise ValueError('FEFO report inputs changed')
+                if any(not isinstance(report[k], list) for k in ('signals','aging_only','excluded_repeated_grain_pairs')) or not isinstance(report['screened_source_rows_by_cnf'], dict):
+                    raise ValueError('Missing screening rows')
+                self._fefo_cache = (report, hashlib.sha256(raw).hexdigest())
+            except (OSError, ValueError, KeyError, TypeError) as err:
+                raise EvidenceUnavailable('Historical FEFO evidence is missing or stale. Regenerate discovery/check_fefo.py against the validated bundle.') from err
+        report, report_hash = self._fefo_cache
+        cnf_code, sku_code, batch_no = map(identifier, (cnf_code, sku_code, batch_no))
+        all_rows = report['signals']
+        rows = [r for r in all_rows if (not cnf_code or r['cnf_code'] == cnf_code)
+                and (not sku_code or r['sku_code'] == sku_code)
+                and (not batch_no or batch_no in (r['sold_batch'], r['earlier_batch']))
+                and (not month or r['invoice_date'].startswith(month))]
+        rows = sorted(rows, key=lambda r:(r['invoice_date'], r['sales_source_row'], r['earlier_batch']))
+        total = len(rows)
+        page = min(max(1, page), max(1, (total + page_size - 1) // page_size))
+        cities = {code:', '.join(names) for code,names in stock['locations'].items()}
+        products = {r.values['sku_code']:r.values.get('product_description','')
+                    for r in self._tables['sku_master'] if r.provisional_analysis_included}
+        sales = {r.source_row:r for r in self._tables['primary_sales']}
+        inventory = {r.source_row:r for r in self._stock_cache[0]}
+        cases = []
+        try:
+            for row in rows[(page-1)*page_size:page*page_size]:
+                supply = sales[row['sales_source_row']]
+                before, after = (inventory[row[k]] for k in ('before_stock_source_row','after_stock_source_row'))
+                if any(supply.values[k] != row[k] for k in ('invoice_no','invoice_date','cnf_code','sku_code')) or supply.values['batch_no'] != row['sold_batch']:
+                    raise ValueError('FEFO supply reference mismatch')
+                for snapshot, date_key, qty_key in ((before,'previous_snapshot','before_packs'),(after,'following_snapshot','after_packs')):
+                    if any(snapshot.values[k] != row[k] for k in ('cnf_code','sku_code')) or snapshot.values['batch_no'] != row['earlier_batch'] or snapshot.values['snapshot_date'] != row[date_key] or snapshot.values['qty_on_hand_packs'] != row[qty_key]:
+                        raise ValueError('FEFO snapshot reference mismatch')
+                masters = [r for code in (row['sold_batch'],row['earlier_batch'])
+                           for r in self._indexes['batch_master'].get(code, [])]
+                masters += self._indexes['sku_master'].get(row['sku_code'], [])
+                cases.append({**row, 'city':cities.get(row['cnf_code'],row['cnf_code']),
+                    'product':products.get(row['sku_code'],row['sku_code']),
+                    'source_records':[r.model_dump(mode='json') for r in (supply,before,after,*masters)],
+                    'why_flagged':'A later-expiring batch was supplied while an earlier-expiring batch had positive stock in both adjacent snapshots, with a positive remainder after observed outward supply and conservative shelf-life screens.',
+                    'next_steps':['Check WMS pick/proposal timestamps and actual dispatch availability.',
+                        'Check warehouse holds, quarantine, unobserved movements and stock reconciliation.',
+                        'Confirm any supervisor override or written batch-specific exception.']})
+        except (KeyError, ValueError, TypeError) as err:
+            raise EvidenceUnavailable('Historical FEFO case references do not match the validated source records.') from err
+        return {'model_calls':0, 'period':{'from':'2026-04-01','to':'2026-09-30'},
+            'summary':{'signal_pairs':total,'distinct_sales_rows':len({r['sales_source_row'] for r in rows}),
+                'distinct_invoice_sku':len({(r['invoice_no'],r['sku_code']) for r in rows}),
+                'affected_locations':len({r['cnf_code'] for r in rows}),
+                'all_signal_pairs':len(all_rows),'aging_only_pairs':len(report['aging_only']),
+                'excluded_repeated_grain_pairs':len(report['excluded_repeated_grain_pairs'])},
+            'filters':{'cnf_code':cnf_code,'sku_code':sku_code,'batch_no':batch_no,'month':month},
+            'options':{'locations':[{'code':code,'city':cities.get(code,code)} for code in sorted(report['screened_source_rows_by_cnf'])],
+                'skus':[{'code':code,'product':products.get(code,code)} for code in sorted({r['sku_code'] for r in all_rows})],
+                'months':sorted({r['invoice_date'][:7] for r in all_rows})},
+            'page':page,'page_size':page_size,'cases':cases,
+            'policy_reference':'C&F agreement clause 6.3 and Schedule 2.3; trade policy §7.1.',
+            'limits':['Each signal pair is one supplied row versus one earlier batch; pairs may overlap.',
+                'Monthly snapshots cannot prove actual availability at the picking time or a contractual breach.',
+                'Earlier stock passes a conservative 60-day and 60% remaining shelf-life screen; the exact total-life denominator still needs agreement.',
+                'Aging-only and ambiguous repeated-grain pairs are excluded from the potential-exception table.',
+                'No FIFO conclusion is possible without receipt/GRN history. No loss, savings or approval is inferred.'],
+            'data_snapshot':{**stock['data_snapshot'],'fefo_report_sha256':report_hash}}
 
     def find_claims_by_stockist_name(self, stockist_name: str, batch_no: str) -> dict:
         """Exact display-name candidates only. Never authenticate or select a stockist."""

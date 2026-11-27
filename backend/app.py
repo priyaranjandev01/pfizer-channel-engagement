@@ -6,7 +6,7 @@ On Vercel:     the files in public/ are served from the CDN; /api/* reaches this
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Response, Query
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
@@ -80,6 +80,16 @@ def savings():
         return get_savings_opportunities.invoke({})
     except EvidenceUnavailable as err:
         return JSONResponse({"error":str(err)},status_code=503)
+
+
+@app.get('/api/stock/fefo')
+def fefo_review(cnf_code: str = '', sku_code: str = '', batch_no: str = '',
+                month: str = Query('', pattern=r'^(|\d{4}-(0[1-9]|1[0-2]))$'),
+                page: int = Query(1, ge=1), page_size: int = Query(25, ge=1, le=100)):
+    try:
+        return get_evidence_store().fefo_review(cnf_code,sku_code,batch_no,month,page,page_size)
+    except EvidenceUnavailable as err:
+        return JSONResponse({'error':str(err)},status_code=503)
 
 
 @app.post("/api/chat",response_model=ChatResponse)
