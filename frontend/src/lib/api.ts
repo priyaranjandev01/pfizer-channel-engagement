@@ -232,6 +232,7 @@ export async function getFefo(filters:{cnf_code:string;sku_code:string;batch_no:
  try{response=await fetch(`${base}/api/stock/fefo?${query}`,{signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});}
  catch(error){if(signal.aborted)throw error;throw new ApiError('Historical FEFO review could not be reached. Check the backend and try again.');}
  const body=await response.json().catch(()=>null);
+ if(response.status===404)throw new ApiError('The running backend has not loaded FEFO review yet. Restart the backend, then select Try again.');
  if(!response.ok||!body?.summary||!Array.isArray(body?.cases))throw new ApiError(body?.error||'Historical FEFO evidence is unavailable.');
  return body;
 }
