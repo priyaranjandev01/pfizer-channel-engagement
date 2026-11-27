@@ -1,0 +1,3 @@
+# These CSVs are verified byte-for-byte against discovery/cleaned/manifest.json.
+# Preserve their original bytes across Windows, GitHub and Linux deployments.
+discovery/cleaned/*.csv -text

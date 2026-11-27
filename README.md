@@ -54,6 +54,8 @@ Deploy React on Vercel and FastAPI on Render, using the same private GitHub repo
 `render.yaml` defines the Python service. `frontend/vercel.json` defines the UI and
 PWA headers. The repository-root `api.py` preserves access to `discovery/cleaned`
 and `discovery/fefo_check.json`. Do not set Render's root directory to `backend`.
+The cleaned CSVs have byte-exact manifest checksums. `.gitattributes` preserves
+their line endings across Windows and Linux; do not normalize these files in Git.
 
 1. In Render, create a Blueprint from the private repository, branch `main`.
    It reads `render.yaml`. Enter `OPENROUTER_API_KEY` when prompted, using the value
