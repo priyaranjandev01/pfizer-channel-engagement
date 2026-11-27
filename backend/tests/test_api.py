@@ -4,6 +4,8 @@ from langchain_core.messages import AIMessage
 
 import agent.graph as g
 from app import app
+from app import configure_cors
+from fastapi import FastAPI
 
 
 class FakeLLM:
@@ -34,3 +36,20 @@ def test_ask_runs_the_tool_loop(monkeypatch):
 
 def test_health():
     assert TestClient(app).get("/api/health").json()["ok"] is True
+
+
+def test_deployed_frontend_cors_allows_exact_origin_and_json_post(monkeypatch):
+    monkeypatch.setenv('ALLOWED_ORIGINS',' https://sankalp.example/ , http://localhost:5173 ')
+    application=FastAPI();configure_cors(application)
+    @application.get('/health')
+    def health():return {'ok':True}
+    client=TestClient(application)
+    response=client.get('/health',headers={'Origin':'https://sankalp.example'})
+    assert response.headers['access-control-allow-origin']=='https://sankalp.example'
+    preflight=client.options('/api/chat',headers={'Origin':'https://sankalp.example',
+        'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'})
+    assert preflight.status_code==200
+    assert 'access-control-allow-credentials' not in preflight.headers
+    rejected=client.options('/api/chat',headers={'Origin':'https://unconfigured.example',
+        'Access-Control-Request-Method':'POST'})
+    assert rejected.status_code==400 and 'access-control-allow-origin' not in rejected.headers

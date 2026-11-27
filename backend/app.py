@@ -1,12 +1,13 @@
-"""FastAPI entrypoint. Vercel finds the FastAPI instance named `app` in app.py.
+"""FastAPI backend for local development and the Render web service.
 
 Run locally:   uvicorn app:app --reload        then open http://127.0.0.1:8000
-On Vercel:     the files in public/ are served from the CDN; /api/* reaches this app.
+Production frontend: React on Vercel; the repository-root api.py exports this app.
 """
 import os
 from pathlib import Path
 
 from fastapi import FastAPI, Response, Query
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
 
@@ -17,6 +18,17 @@ from agent.chat import ChatRequest, ChatResponse, run_chat
 
 app = FastAPI(title="Project Sankalp pilot")
 ROOT = Path(__file__).resolve().parent
+
+
+def configure_cors(application: FastAPI):
+    """Allow only configured frontend origins; provider keys stay on the backend."""
+    origins = [value.strip().rstrip('/') for value in os.getenv(
+        'ALLOWED_ORIGINS', 'http://127.0.0.1:5173,http://localhost:5173').split(',') if value.strip()]
+    application.add_middleware(CORSMiddleware, allow_origins=origins,
+        allow_credentials=False, allow_methods=['GET','POST'], allow_headers=['Content-Type'])
+
+
+configure_cors(app)
 
 
 class Ask(BaseModel):

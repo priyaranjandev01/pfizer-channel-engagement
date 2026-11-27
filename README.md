@@ -50,18 +50,39 @@ Service-worker registration is production-only; use `npm run build` followed by
 `npm run preview` inside `frontend` to check it locally. Run `npm run test:pwa`
 for the offline/cache policy checks.
 
-Vercel deploys from the repository root using `vercel.json`. The React build and
-the FastAPI entrypoint `api.py` share the same origin; `/api/*` routes to Python.
-The validated `discovery/cleaned` bundle is packaged with the API. `.vercelignore`
-excludes local secrets, recordings, original PDFs, development dependencies and
-unused analysis exports. Configure `OPENROUTER_API_KEY` as a server-side Vercel
-environment variable before deploying. Do not use a `VITE_` prefix for provider keys.
-`CHAT_MODEL` and `EXTRACTION_MODEL` optionally override the configured defaults.
+Deploy React on Vercel and FastAPI on Render, using the same private GitHub repo.
+`render.yaml` defines the Python service. `frontend/vercel.json` defines the UI and
+PWA headers. The repository-root `api.py` preserves access to `discovery/cleaned`
+and `discovery/fefo_check.json`. Do not set Render's root directory to `backend`.
 
-From the repository root, sign in using `npx vercel login`, then link/deploy using
-`npx vercel`. Promote the tested deployment using `npx vercel --prod`. Keep the
-repository private. Deployment verification should check `/api/health`, each
-workflow, installation and update behaviour, and the generic offline page.
+1. In Render, create a Blueprint from the private repository, branch `main`.
+   It reads `render.yaml`. Enter `OPENROUTER_API_KEY` when prompted, using the value
+   from your local `.env` privately. The Blueprint selects a free service.
+2. Alternatively create a Python Web Service manually: leave Root Directory blank;
+   Build Command `pip install -r requirements.txt`; Start Command
+   `uvicorn api:app --host 0.0.0.0 --port $PORT`; Health Check `/api/health`.
+   Set `PYTHON_VERSION=3.12.12`, the provider key, and optionally `CHAT_MODEL` /
+   `EXTRACTION_MODEL` to `openai/gpt-4o-mini`.
+3. Wait for Render to finish, then open its actual service URL plus `/api/health`.
+   Expect `ok: true` and `model_key_set: true`. Record the service origin without
+   a trailing `/api`, for example `https://YOUR-SERVICE.onrender.com`.
+4. In Vercel, Add New Project and import the same GitHub repository. Choose Vite,
+   Root Directory `frontend`, Build Command `npm run build`, Output Directory `dist`.
+   Before deploying, set `VITE_API_BASE_URL` to the actual Render origin for the
+   Production environment (and Preview if you plan to use previews). No provider
+   key belongs on Vercel or in a `VITE_` variable.
+5. Deploy Vercel. Copy its stable production origin. In Render's Environment settings,
+   set `ALLOWED_ORIGINS` to that exact origin, e.g. `https://YOUR-APP.vercel.app`,
+   without a path. Additional origins are comma-separated. Save and redeploy Render.
+   CORS controls allowed browser origins; it is not an authentication system.
+6. Open Vercel and test Overview, claim status, audit, Mailbox, batches, schemes,
+   savings, Stock and FEFO. Install the PWA where supported. Offline navigation must
+   show only the reconnect page. The free backend may need time to wake after idle.
+
+Future pushes to the linked `main` branch can redeploy through each provider's Git
+integration. If `VITE_API_BASE_URL` changes, redeploy the frontend: Vite embeds it
+at build time. Preview addresses require their own explicit CORS origins. Keep the
+repository private and local `.env` files out of Git. No database is required.
 
 ## Original learner-pack guide
 

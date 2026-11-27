@@ -1,4 +1,4 @@
-"""Vercel ASGI entrypoint; reuse the local FastAPI application unchanged."""
+"""Repository-root ASGI entrypoint for Render; preserves evidence bundle paths."""
 import sys
 from pathlib import Path
 

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: sankalp-api
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - backend/**
+        - discovery/cleaned/**
+        - discovery/fefo_check.json
+        - api.py
+        - requirements.txt
+        - render.yaml
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: CHAT_MODEL
+        value: openai/gpt-4o-mini
+      - key: EXTRACTION_MODEL
+        value: openai/gpt-4o-mini

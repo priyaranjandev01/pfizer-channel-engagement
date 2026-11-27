@@ -3,3 +3,4 @@ langgraph==1.2.20
 langchain-core==1.7.6
 langchain-openai==1.7.4
 python-dotenv==1.2.3
+uvicorn==0.54.0
