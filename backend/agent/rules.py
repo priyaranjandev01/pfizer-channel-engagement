@@ -578,14 +578,28 @@ def review_stock_snapshot(bundle: dict, options) -> dict:
             if days is not None and days <= options.near_expiry_days:
                 group["near_expiry"] = True
                 pts = number(sku_row.values.get("pts_inr")) if sku_row else None
-                value = qty*pts if quantity_usable and identity_ok and pts is not None else None
+                # A repeated sibling batch blocks the SKU total, not an otherwise
+                # unique batch's exposure. Transfers still require a usable group.
+                batch_repeated = batches_seen.count(batch_no) > 1
+                row_quantity_usable = bool(batch_no and not batch_repeated and sku_row and len(bundle["locations"].get(cnf, [])) == 1)
+                row_note = ("Repeated rows for this location/SKU/batch; clarify before summing or valuing."
+                            if batch_repeated else "Unique batch row; quantity can be assessed independently.")
+                if not row_quantity_usable and not batch_repeated:
+                    row_note = "Batch, SKU or location identity needs clarification before valuation."
+                if not identity_ok:
+                    row_note += " Batch identity, manufacturing date or expiry does not pass the master checks."
+                if pts is None:
+                    row_note += " Master PTS is unavailable."
+                value = qty*pts if row_quantity_usable and identity_ok and pts is not None else None
                 output["near_expiry"].append({"cnf_code":cnf,"city":group["city"],"sku_code":sku,"batch_no":batch_no,
-                    "expiry_date":expiry.isoformat(),"days_to_expiry":days,"packs_observed":str(qty),"quantity_usable":quantity_usable,
+                    "expiry_date":expiry.isoformat(),"days_to_expiry":days,"packs_observed":str(qty),"quantity_usable":row_quantity_usable,
+                    "group_quantity_usable":quantity_usable,"batch_repeated":batch_repeated,
+                    "related_batch_source_rows":[r.source_row for r in rows if r.values.get("batch_no", "") == batch_no],
                     "master_pts_exposure_inr":str(value) if value is not None else None,
                     "screen":"expired" if days < 0 else "under_60_days" if days < 60 else "near_expiry",
                     "inventory_source_row":row.source_row,"batch_source_row":master.source_row if master else None,
                     "sku_source_row":sku_row.source_row if sku_row else None,
-                    "note":"Resolve stock grain/identity before valuing uncertain rows; this is exposure, not a loss or savings estimate."})
+                    "note":row_note})
             if quantity_usable and identity_ok:
                 remaining = (expiry-planning_date).days
                 lifetime = (expiry-mfg).days

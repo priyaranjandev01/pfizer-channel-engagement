@@ -273,3 +273,4 @@ html:has(.overview-drawer[open]) { overflow: hidden; }
 .overview-drawer-footer>div { display:flex; align-items:center; gap:12px; }
 .overview-view-details { margin-top:auto; align-self:flex-start; }
 @media(max-width:640px) { .overview-drawer-filters { grid-template-columns:1fr; } .overview-drawer-footer { flex-wrap:wrap; } .overview-drawer-header,.overview-drawer-footer { padding:18px; } .overview-drawer-note { padding:0 18px; } .overview-drawer-filters { padding:0 18px 16px; } .overview-drawer-table { margin:0 18px; } }
+.expiry-row-status { margin:8px 0 4px; }

@@ -135,7 +135,7 @@ export type StockGroup = {
   stockout:boolean; excess:boolean; near_expiry:boolean; scenario_excess_packs:string|null; status:string; issues:string[];
 };
 export type StockExposure = {cnf_code:string;city:string;sku_code:string;batch_no:string;expiry_date:string;days_to_expiry:number;
-  packs_observed:string;quantity_usable:boolean;master_pts_exposure_inr:string|null;screen:string;inventory_source_row:number;batch_source_row:number|null;sku_source_row:number|null;note:string};
+  packs_observed:string;quantity_usable:boolean;group_quantity_usable:boolean;batch_repeated:boolean;related_batch_source_rows:number[];master_pts_exposure_inr:string|null;screen:string;inventory_source_row:number;batch_source_row:number|null;sku_source_row:number|null;note:string};
 export type StockSuggestion = {from_cnf:string;from_city:string;to_cnf:string;to_city:string;via:string;sku_code:string;product:string;batch_no:string;
   expiry_date:string;scenario_packs:string;remaining_days_at_cdc_plan:number;remaining_shelf_life_pct:string;donor_source_rows:number[];recipient_source_rows:number[];
   batch_source_row:number;calculation:Record<string,string>;status:string};

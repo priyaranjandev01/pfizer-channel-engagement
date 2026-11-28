@@ -91,6 +91,29 @@ def test_zero_or_inconsistent_outward_does_not_generate_cover_or_plan():
     assert all(group['cover_months'] is None for group in result['groups']) and not result['suggestions']
 
 
+def test_unique_expiry_batch_is_valued_when_sibling_batch_is_repeated():
+    expiry=(AS_OF+timedelta(days=40)).isoformat()
+    data=bundle([inventory(2,'CF1','B1',300,expiry=expiry),inventory(3,'CF1','B1',200,expiry=expiry),
+                 inventory(4,'CF1','B2',234,expiry=expiry),inventory(5,'CF2','',0)])
+    for master in data['evidence']['batch_records']:
+        master.values.update(mfg_date='2025-01-01',expiry_date=expiry)
+    result=run(data)
+    unique=next(row for row in result['near_expiry'] if row['batch_no']=='B2')
+    repeated=[row for row in result['near_expiry'] if row['batch_no']=='B1']
+    assert unique['quantity_usable'] and not unique['group_quantity_usable'] and not unique['batch_repeated']
+    assert unique['master_pts_exposure_inr']=='2340' and unique['related_batch_source_rows']==[4]
+    assert all(row['batch_repeated'] and not row['quantity_usable'] and row['master_pts_exposure_inr'] is None for row in repeated)
+    assert all(row['related_batch_source_rows']==[2,3] for row in repeated)
+    assert result['summary']['near_expiry_known_value_inr']=='2340'
+    assert result['summary']['near_expiry_unvalued_rows']==2
+    group=next(g for g in result['groups'] if g['cnf_code']=='CF1')
+    assert group['quantity_packs'] is None and group['cover_months'] is None and not result['suggestions']
+    # Independent quantity does not bypass the batch master checks.
+    data['evidence']['batch_records'][1].values['expiry_date']='2028-09-30'
+    invalid=next(row for row in run(data)['near_expiry'] if row['batch_no']=='B2')
+    assert invalid['master_pts_exposure_inr'] is None
+
+
 def test_actual_stock_api_counts_and_proposal_bounds(monkeypatch):
     monkeypatch.setattr(graph_module,'get_llm',lambda:pytest.fail('Stock review must not call a model'))
     body=TestClient(app).post('/api/workflows/review',json={'mode':'stock','input_kind':'form','fields':{'snapshot_date':'2026-09-30'}}).json()
