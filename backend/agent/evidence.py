@@ -205,7 +205,10 @@ class EvidenceStore:
             claimed = parsed_date(row.values.get("claim_date"))
             if claimed is None or cutoff is None: unknown.append(row)
             elif (cutoff-claimed).days>30: aged.append(row)
-        oldest = sorted(pending,key=lambda r:(r.values.get("claim_date") if parsed_date(r.values.get("claim_date")) else "9999",r.source_row))[:25]
+        ordered = sorted(pending,key=lambda r:(r.values.get("claim_date") if parsed_date(r.values.get("claim_date")) else "9999",r.source_row))
+        oldest = ordered[:25]
+        valuation = claim_value_summary(pending,self._tables.get("sku_master",[]))
+        values_by_row = {entry["source_row"]:entry for entry in valuation["entries"]}
         return {"included_entries":len(included),"raw_entries":len(self._tables["expiry_claims"]),
             "excluded_repeat_entries":len(self._tables["expiry_claims"])-len(included),
             "ambiguous_or_missing_id_entries":sum(len(rows) for key,rows in by_id.items() if not key or len(rows)>1),
@@ -213,7 +216,10 @@ class EvidenceStore:
             "pending_entries":len(pending),"pending_age_cutoff":cutoff.isoformat() if cutoff else None,
             "pending_over_30_entries":len(aged),"pending_unknown_age_entries":len(unknown),
             "pending_over_30_source_rows":[r.source_row for r in aged],
-            "pending_valuation":claim_value_summary(pending,self._tables.get("sku_master",[])),
+            "pending_valuation":valuation,
+            "pending_records":[{"record":r.model_copy(deep=True),
+                "age_days":(cutoff-parsed_date(r.values.get("claim_date"))).days if cutoff and parsed_date(r.values.get("claim_date")) else None,
+                "valuation":values_by_row.get(r.source_row)} for r in ordered],
             "over_30_valuation":claim_value_summary(aged,self._tables.get("sku_master",[])),
             "oldest_pending_records":[r.model_copy(deep=True) for r in oldest],
             "data_snapshot":json.loads(json.dumps(self._snapshot)),

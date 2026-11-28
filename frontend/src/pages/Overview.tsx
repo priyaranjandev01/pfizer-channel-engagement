@@ -3,14 +3,16 @@ import { ArrowRight, Warehouse, Clock3, PackageSearch, RefreshCw, LoaderCircle }
 import { getOverview, type OverviewResult } from '../lib/api';
 import { day, number, inr } from '../lib/format';
 import { Header, Panel, Source, Badge, Notice, type Evidence } from '../components/ui';
+import OverviewDetails, { type SignalKind } from '../components/OverviewDetails';
 import type { Page } from '../components/Shell';
 
 export default function Overview({ onOpen, navigate }: { onOpen: (e: Evidence) => void; navigate: (p: Page) => void }) {
  const [result,setResult]=useState<OverviewResult|null>(null);const [pending,setPending]=useState(false);const [error,setError]=useState('');
  const [periodKind,setPeriodKind]=useState<'quarter'|'year'|'all'>('all');
  const [periodId,setPeriodId]=useState('');
+ const [detail,setDetail]=useState<SignalKind|null>(null);
  const active=useRef<AbortController|null>(null);
- async function load(){active.current?.abort();const c=new AbortController();active.current=c;setPending(true);setResult(null);setError('');
+ async function load(){active.current?.abort();const c=new AbortController();active.current=c;setPending(true);setDetail(null);setResult(null);setError('');
   try{const response=await getOverview(c.signal);if(!c.signal.aborted)setResult(response);}
   catch(err){if(!c.signal.aborted)setError(err instanceof Error?err.message:'Overview could not be loaded.');}
   finally{if(active.current===c){active.current=null;setPending(false);}}}
@@ -39,10 +41,10 @@ export default function Overview({ onOpen, navigate }: { onOpen: (e: Evidence) =
  const plotY=(value:number)=>chartBottom-value/maxRate*(chartBottom-chartTop);
  const plotPath=rates.map((q,i)=>q.rate_pct===null?'':`${i===0||rates[i-1].rate_pct===null?'M':'L'}${plotX(i)},${plotY(Number(q.rate_pct))}`).join(' ');
  const cards=stock&&claims?[
-  {label:'STOCKOUT SKU / LOCATION GROUPS',value:number(stock.summary.stockout_groups),note:'Explicit zero quantities; missing coverage is separate.',tone:'red',icon:Warehouse,source:'Same stockout screen and source rows',content:stockEvidence('stockout')},
-  {label:'HIGH COVER · OUTWARD PROXY',value:number(stock.summary.excess_groups),note:`Above ${stock.parameters.excess_cover_months} months; excess remains provisional.`,tone:'amber',icon:PackageSearch,source:'Same stock-cover calculation',content:stockEvidence('excess')},
-  {label:'UNRESOLVED STOCK QUANTITY GROUPS',value:number(stock.summary.uncertain_quantity_groups),note:'Resolve repeated batch rows or missing identity before relying on stock totals.',tone:'amber',icon:PackageSearch,source:'Inspect unresolved stock evidence',content:stockEvidence('uncertain')},
-  {label:'RECORDED PENDING ENTRIES',value:number(claims.pending_entries),note:`${claims.pending_over_30_entries} older than 30 days at the claim-date cutoff.`,tone:'ink',icon:Clock3,source:'Same claims register used by status lookup',content:{...claims,oldest_pending_records:undefined}},
+  {kind:'stockout' as SignalKind,label:'STOCKOUT SKU / LOCATION GROUPS',value:number(stock.summary.stockout_groups),note:'Explicit zero quantities; missing coverage is separate.',tone:'red',icon:Warehouse,source:'Same stockout screen and source rows',content:stockEvidence('stockout')},
+  {kind:'excess' as SignalKind,label:'HIGH COVER · OUTWARD PROXY',value:number(stock.summary.excess_groups),note:`Above ${stock.parameters.excess_cover_months} months; excess remains provisional.`,tone:'amber',icon:PackageSearch,source:'Same stock-cover calculation',content:stockEvidence('excess')},
+  {kind:'uncertain' as SignalKind,label:'UNRESOLVED STOCK QUANTITY GROUPS',value:number(stock.summary.uncertain_quantity_groups),note:'Resolve repeated batch rows or missing identity before relying on stock totals.',tone:'amber',icon:PackageSearch,source:'Inspect unresolved stock evidence',content:stockEvidence('uncertain')},
+  {kind:'pending' as SignalKind,label:'RECORDED PENDING ENTRIES',value:number(claims.pending_entries),note:`${claims.pending_over_30_entries} older than 30 days at the claim-date cutoff.`,tone:'ink',icon:Clock3,source:'Same claims register used by status lookup',content:{...claims,oldest_pending_records:undefined}},
  ]:[];
  return <div className="overview-page"><Header eyebrow="Steering group · shared workflow evidence" title="See the risk. Follow the evidence.">A shared view of availability, recorded claims and registered schemes. Figures come from the connected backend workflows and retain their evidence limits.</Header>
  <div className="section-heading"><h2>At a glance</h2><button className="secondary-button" onClick={()=>void load()} disabled={pending}>{pending?<LoaderCircle size={15} className="spin"/>:<RefreshCw size={15}/>} {pending?'Loading…':'Refresh overview'}</button></div>
@@ -58,7 +60,7 @@ export default function Overview({ onOpen, navigate }: { onOpen: (e: Evidence) =
  <div className="metric-grid overview-money">{moneyCards.map(c=><article className={`metric-card ${c.tone}`} key={c.label}><div className="metric-label">{c.label}</div><div className="metric-number">{c.value}</div><p>{c.note}</p><Source label={c.source} content={c.content} onOpen={onOpen}/></article>)}</div>
  <p className="small muted overview-caption">The reporting selection changes the first two money cards. Pending claims still cover all included pending entries through {day(claims.pending_age_cutoff||'')}; stock and the full quarterly trend below retain their own dates. Values overlap and must not be added together. Confirmed recovery or savings is not established by these extracts.</p>
  <div className="section-heading"><h2>Operational signals</h2><Badge>Same workflow calculations</Badge></div>
- <div className="metric-grid">{cards.map(c=><article className={`metric-card ${c.tone}`} key={c.label}><div className="metric-label">{c.label}<c.icon size={17}/></div><div className="metric-number">{c.value}</div><p>{c.note}</p><Source label={c.source} content={c.content} onOpen={onOpen}/></article>)}</div>
+ <div className="metric-grid">{cards.map(c=><article className={`metric-card ${c.tone}`} key={c.label}><div className="metric-label">{c.label}<c.icon size={17}/></div><div className="metric-number">{c.value}</div><p>{c.note}</p><button className="secondary-button overview-view-details" onClick={()=>setDetail(c.kind)}>View {c.value} {c.kind==='pending'?'claims':'groups'} <ArrowRight size={14}/></button></article>)}</div>
  <p className="small muted overview-caption">Stock figures use the latest available snapshot and the same default {stock.parameters.excess_cover_months}-month cover trigger as Stock & Allocation. Detailed expiry exposure remains available on that screen with its selected review window.</p>
  <Panel className="overview-return-chart"><div className="panel-top"><div><span className="eyebrow">Returns trend</span><h2>NE / expiry claim rate</h2></div><Badge>{rates.at(-1)?.rate_pct!=null?`${Number(rates.at(-1)!.rate_pct).toFixed(2)}% · ${rates.at(-1)!.quarter}`:'Latest rate not established'}</Badge></div>
  <p className="muted">Logged near-expiry and expired claim value as a share of paid primary sales, both valued at case-master PTS. This is separate from stock expiry exposure.</p>
@@ -86,5 +88,6 @@ export default function Overview({ onOpen, navigate }: { onOpen: (e: Evidence) =
  ].map(([id,n,title,desc])=><button className="action-card" key={id} onClick={()=>navigate(id as Page)}><span className="action-number">{n}</span><h3>{title}</h3><p>{desc}</p><ArrowRight size={19}/></button>)}</div>
  <details className="evidence-details"><summary>Shared evidence, parameters and coverage</summary><p className="small muted">The overview does not aggregate approval decisions or estimate savings. Stock and claim dates are labelled separately. Refresh repeats local calculations against the packaged extracts; it does not synchronize an ERP.</p><Source label="Inspect shared datasets, assumptions and parameters" content={{stock_data_snapshot:result.stock.data_snapshot,stock_parameters:stock.parameters,stock_assumptions:stock.assumptions,claim_data_snapshot:claims.data_snapshot,claim_assumptions:claims.assumptions,scheme_source:schemes.policy_source}} onOpen={onOpen}/></details>
  </>}
+ {detail&&result&&<OverviewDetails key={detail} kind={detail} result={result} close={()=>setDetail(null)} onOpen={onOpen}/>}
  </div>;
 }

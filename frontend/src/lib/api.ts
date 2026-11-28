@@ -195,6 +195,7 @@ export type OverviewResult={model_calls:number;stock:Pick<StockResult,'stock_rev
   claims:{included_entries:number;raw_entries:number;excluded_repeat_entries:number;ambiguous_or_missing_id_entries:number;
     statuses:{status:string;count:number;source_file:string;source_rows:number[]}[];
     pending_entries:number;pending_age_cutoff:string|null;pending_over_30_entries:number;pending_unknown_age_entries:number;
+    pending_records:{record:SourceRecord;age_days:number|null;valuation:{calculations:Record<string,string>;sources:SourceRecord[]}|null}[];
     pending_over_30_source_rows:number[];pending_valuation:ClaimValueSummary;over_30_valuation:ClaimValueSummary;oldest_pending_records:SourceRecord[];data_snapshot:ReviewResult['data_snapshot'];assumptions:string[]};
   schemes:{registered_count:number;valid_on_stock_date:SchemeTerms[];policy_source:Record<string,string>;note:string};
 };
@@ -204,6 +205,7 @@ export async function getOverview(signal:AbortSignal):Promise<OverviewResult>{
   catch(error){if(signal.aborted)throw error;throw new ApiError('Overview is unavailable. Check that the backend is running, then refresh.');}
   const body=await response.json().catch(()=>null);
   if(response.ok&&!Array.isArray(body?.reporting_periods))throw new ApiError('The running backend has not loaded reporting periods yet. Deploy or restart the latest backend, then refresh Overview.');
+  if(response.ok&&!Array.isArray(body?.claims?.pending_records))throw new ApiError('Restart or deploy the latest backend to load the complete pending-claims list, then refresh Overview.');
   if(!response.ok||!body?.stock?.stock_review||!Array.isArray(body?.claims?.statuses)||!body?.schemes||!Array.isArray(body?.return_rate?.quarters)){
     throw new ApiError(body?.error||'Overview could not be loaded from the validated evidence. No cached figures are shown.');
   }

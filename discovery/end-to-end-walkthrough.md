@@ -84,6 +84,7 @@ Actions:
 - Check the displayed periods and snapshot dates before interpreting money.
 - Money in focus defaults to All available data (April 2024–September 2026). Select Quarter → FY27Q2 to reproduce the latest-quarter baseline below. Also try Financial year → FY26 and FY27 (partial year).
 - Open evidence on one financial card and one stockout metric.
+- Use View groups / View claims on each Operational signals card. A side panel shows the full list with search, location or age filters, 25 rows per page and row-level evidence. Closing it keeps the reporting selection. Pending ages and reconstructed values come from Python; filters do not change the dashboard totals.
 - Compare a location count with Stock & Allocation using the same default settings.
 - Inspect the quarterly logged-claim ratio and its numerator/denominator.
 

@@ -34,11 +34,16 @@ def test_claim_summary_matches_same_records_and_status_tool():
     assert claims['pending_entries']==360 and claims['pending_over_30_entries']==129
     assert claims['pending_age_cutoff']=='2026-09-30'
     assert len(claims['oldest_pending_records'])==25
+    assert len(claims['pending_records'])==claims['pending_entries']
+    assert sum(item['age_days']>30 for item in claims['pending_records'])==claims['pending_over_30_entries']
+    assert sum(Decimal(item['valuation']['calculations']['reconstructed_claim_value_inr']) for item in claims['pending_records'])==Decimal(claims['pending_valuation']['known_value_inr'])
+    assert [item['record'] for item in claims['pending_records'][:25]]==claims['oldest_pending_records']
     for row in claims['oldest_pending_records'][:2]:
         lookup=lookup_claim_status.invoke({'claim_no':row.values['claim_no']})
         assert row.model_dump() in lookup['records']
         assert row.values['status']=='Pending'
     claims['oldest_pending_records'][0].values['status']='modified'
+    claims['pending_records'][0]['record'].values['status']='modified'
     assert get_evidence_store().claim_register_summary()['oldest_pending_records'][0].values['status']=='Pending'
 
 
@@ -52,6 +57,8 @@ def test_claim_age_boundaries_invalid_dates_and_excluded_repeats():
     assert result['pending_entries']==3 and result['pending_over_30_entries']==1
     assert result['pending_over_30_source_rows']==[3]
     assert result['pending_unknown_age_entries']==1 and result['excluded_repeat_entries']==1
+    assert {item['record'].source_row:item['age_days'] for item in result['pending_records']}=={2:30,3:31,4:None}
+    assert all(item['valuation'] is None for item in result['pending_records'])
     store._tables['expiry_claims']=[]
     empty=store.claim_register_summary()
     assert empty['pending_age_cutoff'] is None and empty['pending_entries']==0
