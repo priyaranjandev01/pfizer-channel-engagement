@@ -187,7 +187,9 @@ export async function reviewScheme(order:SchemeOrder,signal:AbortSignal):Promise
 }
 
 export type ClaimValueSummary={known_value_inr:string|null;valued_entries:number;unvalued_source_rows:number[];entries:unknown[];basis:string};
+export type ReportingPeriod={id:string;kind:'quarter'|'year'|'all';label:string;start_date:string;end_date:string;is_partial:boolean;quarter_codes:string[];paid_primary_value_inr:string|null;claim_value_inr:string|null;rate_pct:string|null;unvalued_sales_count:number;unvalued_claim_count:number;undated_sales_count:number;undated_claim_count:number};
 export type OverviewResult={model_calls:number;stock:Pick<StockResult,'stock_review'|'evidence'|'data_snapshot'|'warnings'>;
+  reporting_periods:ReportingPeriod[];
 
   return_rate:{quarters:{quarter:string;start_date:string;claim_value_inr:string;paid_primary_value_inr:string;rate_pct:string|null;claim_source_rows:number[];sales_source_rows:number[];unvalued_claim_rows:number[];unvalued_sales_rows:number[]}[];formula:string;assumptions:string[];undated_source_rows:{claims:number[];sales:number[]};data_snapshot:ReviewResult['data_snapshot']};
   claims:{included_entries:number;raw_entries:number;excluded_repeat_entries:number;ambiguous_or_missing_id_entries:number;
@@ -201,6 +203,7 @@ export async function getOverview(signal:AbortSignal):Promise<OverviewResult>{
   try{response=await fetch(`${base}/api/overview`,{signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])});}
   catch(error){if(signal.aborted)throw error;throw new ApiError('Overview is unavailable. Check that the backend is running, then refresh.');}
   const body=await response.json().catch(()=>null);
+  if(response.ok&&!Array.isArray(body?.reporting_periods))throw new ApiError('The running backend has not loaded reporting periods yet. Deploy or restart the latest backend, then refresh Overview.');
   if(!response.ok||!body?.stock?.stock_review||!Array.isArray(body?.claims?.statuses)||!body?.schemes||!Array.isArray(body?.return_rate?.quarters)){
     throw new ApiError(body?.error||'Overview could not be loaded from the validated evidence. No cached figures are shown.');
   }

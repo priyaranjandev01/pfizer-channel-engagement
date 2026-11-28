@@ -29,6 +29,11 @@ human-confirmed Python audits. No credit is issued or record changed.
 Run `npm run build` for the frontend production check. See `frontend/README.md`
 and `backend/README.md` for details. The original `starter/` directory was renamed `backend/`.
 
+Overview's first two money cards support quarter, financial-year and all-available-data
+reporting, defaulting to all data. Python supplies Decimal totals and weighted ratios;
+partial years are labelled and never annualised. Pending claims and stock retain
+their separately labelled cutoffs. Source inspection includes the selected quarters.
+
 ## Installable app and deployment
 
 Stock & Allocation includes a separate historical FEFO review for April–September

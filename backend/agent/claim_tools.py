@@ -85,7 +85,9 @@ def get_overview() -> dict:
     catalog = store.scheme_catalog()
     snapshot_date = stock["stock_review"]["snapshot_date"]
     trend = store.return_rate_trend()
+    from agent.rules import overview_reporting_periods
     return {"model_calls":0,"stock":stock,"claims":store.claim_register_summary(),"return_rate":trend,
+        "reporting_periods":overview_reporting_periods(trend),
         "schemes":{"registered_count":len(catalog["schemes"]),
             "valid_on_stock_date":[s for s in catalog["schemes"] if s["valid_from"]<=snapshot_date<=s["valid_to"]],
             "policy_source":catalog["policy_source"],

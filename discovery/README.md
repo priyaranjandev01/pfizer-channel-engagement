@@ -1,5 +1,12 @@
 # Discovery
 
+## Current app revision and presentation practice
+
+- [Current end-to-end walkthrough, eight-screen validation and 10–15 minute presentation rehearsal](end-to-end-walkthrough.md)
+
+This guide describes the implemented code as of 27 November 2026 and separates
+technical checks from the user-led UI acceptance walkthrough still to complete.
+
 This step precedes business-data cleaning and reconciliation.
 
 ## Claims implementation acceptance baseline

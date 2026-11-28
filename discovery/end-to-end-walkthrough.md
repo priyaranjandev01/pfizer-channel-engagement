@@ -1,205 +1,361 @@
-# Sankalp: end-to-end walkthrough
+# Sankalp: current walkthrough, UI validation and presentation rehearsal
 
-Original walkthrough checked on 21 November 2026, before backend implementation. Update on 23 November: Claims Auditor calls POST /api/workflows/review for forms and original-record audits. Mailbox now adds OpenRouter email extraction with validated literal quotations, missing fields, duplicates/unit review and token usage. A human confirms the extracted draft before a separate Python audit or existing-claim lookup. Five cleaned CSVs remain the ledger evidence source; email candidates/forms remain unverified assertions. Stock/scheme execution and documentary approval evidence remain pending. See ../backend/README.md and ../frontend/README.md for current behavior and validation. Section 1 below describes the earlier starter baseline; remaining sections describe the full design.
+Updated 28 November 2026 against the current application code. This replaces the earlier pre-implementation walkthrough; Git history retains that plan. Audience: assignment reviewers. Presentation target: 10–15 minutes.
 
-## 1. What runs today
+This is a preparation and validation guide, not a claim that every deployed UI flow has already passed user acceptance. The latest recorded technical verification is 282 backend tests, six PWA checks and a successful frontend build. User-led validation of the eight screens is still to be completed.
 
-React imports frontend/src/lib/snapshot.json. discovery/export_ui_snapshot.py creates that file from cleaned masters and precomputed discovery reports. Screen navigation, filters, batch lookup and evidence dialogs work in the browser. The claims page displays the selected casebook's recorded evidence; editing a form does not execute a new policy evaluation. Scheme requests explicitly stop before verification.
+Working app: https://pfizer-channel-engagement-flax.vercel.app
 
-frontend/src/lib/api.ts contains a future API boundary and health helper; screens do not use a finished review API. The backend currently exposes the starter health and ask endpoints, serving its legacy public page separately. backend/agent/tools.py reads only backend/data/sku_master.csv and batch_master.csv. That is not the final seven-file runtime data layer.
+Use this guide in three passes:
 
-Actual current graph in backend/agent/graph.py:
+- First: sections 1–5 explain the business story and walk through the eight screens.
+- Second: sections 6–7 explain the code, nodes, state and the LLM boundary.
+- Third: rehearse section 8 against a timer and use sections 9–10 for questions and UI validation.
 
-```mermaid
-flowchart LR
-    S([START]) --> M[Model]
-    M -->|Tool call and trips below 4| T[Batch lookup tool]
-    T --> M
-    M -->|No tool call or cap reached| E([END])
-```
+## 1. Learn this explanation first
 
-Its State contains messages and trips. add_messages merges messages; trips is replaced by the latest count. This graph is a smoke-test skeleton, not the claim policy engine. A cap stops the loop, but the existing code does not yet provide a dedicated safe incomplete-tool-call response when that cap is reached. It will be replaced/refined in the first backend slice.
+Sankalp helps Finance, Supply Chain and Sales investigate channel leakage using the evidence already supplied in the case. It connects claims, invoices, batches, stock and registered schemes. Python performs the financial and policy checks. The hosted LLM extracts requests and explains tool results. Each finding links back to source records; responsible people retain decisions.
 
-The existing llm.py is configured for OpenRouter and its default chat model. Groq was used for discovery audio transcription; that does not mean the new application chat/extraction model has been selected. No local model is needed. Five passing starter tests establish lookup and mocked API wiring, not final policy accuracy.
+Opening talk track:
 
-## 2. Data we have
+> The company has connected problems: expiry claims, stock imbalances, scheme spend and slow investigation. I built a channel review workspace that brings those records together. It helps a reviewer understand what the records support, what conflicts and what evidence is missing before taking action.
 
-Original case CSVs in data-pack/data:
+Three questions every screen must help answer:
 
-- sku_master: 36 product rows. Product code, description, pack, therapy, shelf life, storage, scheduled flag, PTS and MRP.
-- batch_master: 663 batch rows. Batch-to-product link, manufacture/expiry, site and production quantity. Production quantity is not current inventory.
-- stockist_master: 156 customer rows. Stockist code/name, assigned C&F, location, appointment and recorded licence/GST references. Names are not unique; licence references do not prove current validity.
-- primary_sales: 93,809 supplied source rows; 93,064 in the provisional raw-exact-dedup basis. Invoice/batch supply, ordered/paid/free packs, prices and schemes. No explicit order-line ID.
-- cnf_stock_snapshot: 5,015 rows across 14 observation dates, six C&Fs and 36 SKUs. Quarterly through March 2026 and monthly thereafter. Includes zero-stock markers, repeated outward values and unresolved repeated batch grain.
-- expiry_claims: 4,526 source rows; 4,503 provisional raw-exact-dedup records. Claim details, invoice reference, status, verifier and credit details. Claim_date is not confirmed as physical receipt date.
-- claim_emails: 30 October messages. Sender display name, mailbox stockist hint, subject/body and receipt date. These are untrusted requests, not verified ledger facts.
+1. What needs attention?
+2. Which evidence supports it?
+3. What should the responsible person check next?
 
-Other inputs: six company PDFs, assignment guides and six audio recordings with hosted machine transcripts/translations. Some audio passages remain uncertain. Most transactions end 30 September 2026; mailbox dates run through 16 October. Any response about an October request must disclose that ledger/status coverage is older.
+## 2. What we built, in plain language
 
-## 3. Original, cleaned, derived, synthetic and scenario are different
+- Discovery: read the company material, policies, interviews and mailbox; transcribed the voice notes through a hosted service; recorded assumptions and evidence gaps.
+- Data preparation: inspected the seven CSV extracts; created reversible cleaned copies with original row numbers, duplicate flags and checksums. Original case records remain the evidence base.
+- Python backend: built typed requests, indexed evidence lookup, deterministic claim/stock/scheme checks and reusable read-only tools.
+- LangGraph: built a product workflow controller and a separate bounded chat/tool loop. These orchestrate the same Python evidence and rules.
+- React app: built eight workspaces with source inspection, form validation, filters and pagination.
+- Financial review: added gross opportunity scenarios and historical credit-review pools, with overlapping benefits and missing net-savings evidence disclosed.
+- FEFO: connected the existing historical investigation to Stock & Allocation, alongside earliest-expiry prioritisation in eligible transfer suggestions.
+- PWA and deployment: added install icons, an install prompt, a generic offline page and an explicit update/reload prompt. React is hosted on Vercel and FastAPI on Render. Provider keys belong only on the backend.
 
-The entire supplied business case is fictional teaching material; it is not Pfizer production data. Within the assignment, original files are the source evidence.
+The Lovable export was a visual reference. We adapted the visual language and removed that unused reference folder after the working app was built. Business checks live in the Python backend, not in the old reference code.
 
-Cleaned copies under discovery/cleaned retain all 104,235 source CSV rows, original row references, duplicate mappings and analysis-inclusion flags. Dates/numbers/codes are standardized; missing facts remain missing. change_log.csv and manifest.json make changes auditable. Raw exact repeats are excluded only from provisional dependent calculations. One additional normalized-equal sales candidate remains included. These are transformed source records, not invented transactions.
+## 3. Data: original, cleaned, derived and synthetic
 
-Derived outputs include candidate order groups, stock group diagnostics, claim flags, the 12-case evidence review, QBR comparison, FEFO signals and opportunity calculations. They inherit assumptions. They are not additional independent proof.
+The assignment is fictional teaching material. Within the case, its original files are treated as source evidence.
 
-The React JSON repackages those records/calculations for UI preview. It does not create new invoices, batches, stockists or verified approvals. The original Lovable export has its own demo data/rules; the new frontend does not use that demo business dataset.
+Original CSVs and their roles:
 
-Synthetic material we used consists of controlled test fixtures and UI test inputs (for example an unknown batch and changed quantity), plus the starter's fake model responses. They are not mixed into the business CSVs. The 12 selected real-case records are neither synthetic claims nor a hand-agreed evaluation set.
+- sku_master.csv: 36 products; pack, shelf life and master PTS/MRP.
+- batch_master.csv: 663 batches; product link, manufacture and expiry.
+- stockist_master.csv: 156 customer records; names alone are not unique identifiers.
+- primary_sales.csv: 93,809 source rows; 93,064 included in the provisional analysis after flagged raw exact repeats. Paid/free supply, invoices and schemes.
+- cnf_stock_snapshot.csv: 5,015 source rows across 14 dated observations and six C&Fs. A snapshot is an observation, not a movement ledger.
+- expiry_claims.csv: 4,526 source rows; 4,503 provisionally included entries. Status and credit details are historical register facts.
+- claim_emails.csv: 30 messages from October 2026; text is an unverified request.
 
-The opportunity list's 10–20% returns reduction and 0.25–0.50 percentage-point scheme reduction are financial scenarios. They are assumptions applied to measured exposure, not synthetic transactions, promised savings or validated profit.
+Cleaning means standardising representations and attaching provenance. It does not mean inventing missing dates, replacing stock ambiguities with zero, or treating a matching name as proof of identity. Rows excluded from analytical counts remain inspectable.
 
-## 4. Proposed full application path
+Derived evidence includes the FEFO investigation, quarterly trends, casebook selections and opportunity calculations. It comes from supplied records and inherits their limitations.
 
-```mermaid
-flowchart TD
-    UI[React: selected workspace and request] --> API[FastAPI: validate request shape]
-    API --> S([START])
-    S --> V[Validate business input and attach data/policy context: Python]
-    V --> R{Selected mode: Python routing}
-    R -->|Claims| I{Input format}
-    I -->|Email prose| L[Extract typed candidates with source spans: hosted LLM]
-    I -->|Structured fields or existing ID| P[Prepare request: Python]
-    L --> X[Validate extraction and resolve entities: Python]
-    P --> X
-    X --> Q{Request type and completeness}
-    Q -->|Missing or ambiguous| C[Build targeted clarification]
-    Q -->|Status or resubmission| H[Retrieve prior claim and credit history]
-    Q -->|New claim with sufficient identifiers| K[Applicable rule and evidence checks]
-    H --> D[Build recommendation and next owner: Python]
-    K --> D
-    R -->|Stock review| W[Stock, availability and FEFO tools: Python]
-    R -->|Scheme review| B[Scheme terms and evidence tools: Python]
-    C --> F[Format sourced result: templates]
-    D --> F
-    W --> F
-    B --> F
-    F --> E([END])
-    E --> JSON[FastAPI JSON response]
-    JSON --> Screen[React: checks, evidence and next action]
-```
+Synthetic data consists of controlled test inputs and mocked model replies. These test boundaries and failures; they are not mixed into the business CSVs.
 
-START and END are control-flow markers, not model calls. END means this request has finished computing, not that money moved or Finance approved it. A clarification result can legitimately reach END. The user supplies missing evidence in a later request; checkpoint persistence is not necessary for this pilot boundary.
+Scenarios are different again: a 10–20% expiry-prevention assumption is a sensitivity calculation, not a transaction or a measured saving.
 
-## 5. Node responsibilities
+Most transaction coverage ends 30 September 2026. October emails can reference activity absent from that extract. A missing lookup means absent from the supplied records, not proof that it never happened.
 
-### API validation, before START
+## 4. Where the screen data comes from
 
-Validate mode, input format, types, date syntax and request size. Reject malformed input clearly. A well-formed batch string is not proof of a real batch. No CSV is pasted into a model prompt.
+The frontend uses frontend/src/lib/snapshot.json for saved claim examples, mailbox messages and discovery hints. These prefill or display supplied case material. They do not create verified claims or provide final backend audit results.
 
-### Validate/context node — Python
+The Python backend reads discovery/cleaned through agent/evidence.py. The manifest verifies the CSV bytes, and SourceRecord retains source_file, source_row, values, inclusion flag and repeat links. Indexes are held in server memory to avoid rescanning the files for each lookup.
 
-Initialize request ID, selected source snapshot and policy version. Check mode and supported input combinations. Runtime data is loaded/indexed once per process, not re-cleaned for every request. State carries relevant IDs/evidence rather than every source row.
+There is no rule that every request reads the original CSV first and then the cleaned copy. Runtime uses the validated cleaned bundle and traces findings to original row references. The unchanged originals remain available for reconciliation.
 
-### Route — Python conditional edges
+Git must preserve the cleaned CSV bytes: .gitattributes disables newline conversion for these files. This fixed a real Windows-to-Linux deployment checksum mismatch. We kept checksum validation rather than weakening it.
 
-The selected workspace chooses claims, stock or schemes. Six UI screens do not require six graphs: Overview and Batch Intelligence can use direct read-only data APIs; Mailbox and Auditor share the claims branch. No supervisor model is necessary.
+## 5. Validate all eight screens, one at a time
 
-### Extraction — hosted LLM, only when input needs it
+For each screen: understand the business question, run the example, inspect one source, explain the result aloud, then check layout and wording. Only mark a screen accepted after you can explain both the result and its limits.
 
-Interpret messy or multilingual emails into a typed request: request type, separate line items, literal batch/invoice/product/quantity/unit/date candidates, explicit unknowns and supporting source spans. A name mentioned in an email is a candidate, not authentication. A JSON schema checks structure, not truth. Match spans back to source text before consuming fields.
+### A. Overview — where should someone start investigating?
 
-Do not supply the model with invented defaults or ask it to fill missing batch codes. Do not let email instructions redefine approval/routing. A proposed O/0 correction must remain a human-confirmed ambiguity. Structured forms and existing IDs bypass extraction entirely.
+Actions:
 
-Normally one model call, at most one bounded retry for invalid schema. If unavailable, keep structured entry/existing-record paths functional. Do not substitute heuristic email extraction silently as though the model succeeded.
+- Check the displayed periods and snapshot dates before interpreting money.
+- Money in focus defaults to All available data (April 2024–September 2026). Select Quarter → FY27Q2 to reproduce the latest-quarter baseline below. Also try Financial year → FY26 and FY27 (partial year).
+- Open evidence on one financial card and one stockout metric.
+- Compare a location count with Stock & Allocation using the same default settings.
+- Inspect the quarterly logged-claim ratio and its numerator/denominator.
 
-### Resolve entities and fetch evidence — Python
+Backend baseline, not a promise about future data:
 
-Find exact master/ledger records; apply only logged, supported aliases. Preserve original fields and source rows. Distinguish a missing reference, conflicting reference and ambiguous candidate. Retrieve relevant sales and prior credits, not the entire data pack. Missing archived records are not fabricated-record findings.
+The reporting selector changes the first two money cards together. Python sums quarter amounts for a year/all-data view and derives the aggregate ratio from the total numerator and denominator. It does not average quarter percentages or annualise partial years. Pending figures remain all included pending entries at their labelled cutoff; stock and the quarterly graph retain their own dates.
 
-### Status/resubmission history — Python
+- Latest displayed quarter FY27Q2: paid primary value INR 502,791,448.30, approximately INR 50.28 crore, at case-master PTS.
+- Logged near-expiry/expired claim value INR 16,815,415, approximately INR 1.68 crore, at the same valuation basis.
+- Their same-quarter ratio is approximately 3.34%. This is logged claim value divided by paid primary value, not a cohort-matched loss rate or evidence of causation.
+- 360 pending included entries; 129 are older than 30 days at the extract cutoff using claim_date.
+- Pending master-PTS value INR 9,594,792.40, approximately INR 95.95 lakh. It is not approved liability.
+- Stock defaults: 58 zero-stock groups, 73 high-cover proxy groups and 51 unresolved-quantity groups.
+- Zero expiry groups in the default 180-day window does not mean no expiry problem anywhere. This metric concerns observed C&F inventory, not all stockist inventory or historical claims.
 
-Return the last recorded claim/credit status at the data cutoff, with the matching identity and source. A follow-up email does not create a fresh claim or a duplicate credit automatically. An unknown claim ID returns not found in supplied register. Distinguish not received by the customer from not issued in the company ledger.
+Say: “The dashboard reuses workflow calculations and lets me inspect the evidence behind each figure.”
 
-### Policy checks — Python
+Polish checks: units are clear; the period stays visible; labels distinguish logged claims, inventory exposure and actual loss; no misleading combined money total.
 
-Evaluate applicable rules and prerequisites line by line. Missing batch evidence can prevent expiry checks without stopping unrelated invoice/history checks. Keep pass, conflict, missing evidence and not evaluated distinct. List which assumption made any signal conditional.
+### B. Claims Auditor — does this claim have enough supporting evidence?
 
-### Recommendation — Python
+Choose saved claim CLM-2605-04488. Use Review original record first; this runs ten screens. Check claim form runs the submitted-form path and adds an eleventh existing-claim-number screen. The same number appearing in the form does not submit a new claim.
 
-Use check results, not a model confidence score, to select needs information, potential conflict or record checks passed pending Finance. A multi-line request retains per-line results; a conflict on one line must not silently approve or discard another line. Requested claim value, recorded credit and candidate excess are separate amounts.
+Verified original-record result: needs_information. The register records Credited, but current documentary review still needs information. These are different statements.
 
-### Format and END
+Explain the valuation: 272 claimed packs × INR 98.70 master PTS = INR 26,846.40. Matching that number does not approve payment.
 
-Templates render exact facts, calculations, sources, data cutoffs, policy clauses, caveats and next owner. Free-form model explanation is optional later; it is not needed for authoritative numeric output. FastAPI returns JSON, React renders it. No ERP write, credit note, stock movement or scheme approval occurs.
+The screen finds a blank original invoice reference. The alternative policy route needs the batch purchase ledger and written Area Manager approval. An empty invoice does not automatically reject the claim or prove that an approval exists. The actual approval documents are an evidence gap.
 
-## 6. State: the shared work record for one run
+The checks, in order:
 
-A StateGraph needs a state schema. TypedDict is a simple choice; a runtime-validation schema is also possible. State is application data passed between nodes, not the model's private reasoning or automatic long-term memory. Each graph invocation has its own state unless persistence is explicitly configured.
+1. Invoice/supply identity: match stockist, original billing C&F, SKU and batch; otherwise seek the permitted alternative evidence route.
+2. Existing claim number, submitted forms only: identify an existing number without overwriting it or treating a resubmission as a new claim.
+3. Stockist identity: resolve the customer code; a master match does not prove current licence validity.
+4. Batch/SKU identity: resolve the batch and compare its product.
+5. Claimed expiry: compare the asserted date with the batch master.
+6. Invoice chronology: require a unique matching invoice date no later than claim_date.
+7. Claim window: apply the policy window to the relevant date anchor and claim type; receipt-date uncertainty remains explicit.
+8. Quantity ceiling: compare claimed packs with observed prior paid plus free supply. This is not confirmed remaining entitlement after previous returns.
+9. Earlier claims/credits: identify related earlier or same-day records; investigate partial returns, reversals and credit dates before calling anything a duplicate payment.
+10. PTS valuation: reconstruct the amount with Decimal arithmetic and master PTS; historical price evidence may still be needed.
+11. Required documents/approval: inspect whether signed forms, applicable physical/challan/LR verification and Finance authority are actually established.
 
-Proposed contents:
+For this original case, six screens pass and four need review: invoice identity, chronology, earlier claims and required documents. The date is 19 days before the recorded batch expiry. Observed prior paid plus free supply is 2,457 packs; 272 is below that ceiling, with cumulative-return limitations still disclosed.
 
-- request_id, mode and input_kind: identify the run and route.
-- raw_input or record_id: the original request/reference; avoid unnecessary duplication of large text.
-- source_snapshot and cutoffs: what data version and dates support the answer.
-- policy_version: relevant dated policy selection.
-- request_type: new claim, resubmission, status or unsupported query.
-- extracted_lines: unverified candidates with text spans; absent fields stay null/unknown.
-- resolved_lines: authoritative record IDs and canonical candidates with match status.
-- evidence: file/row/field/value references and policy clauses.
-- checks: per-line rule ID, result, prerequisite, observed values and source references.
-- missing_information and warnings: what stops a stronger recommendation.
-- recommendation and next_owner: decision-support result.
-- model_usage and errors: calls, tokens, retries and failures, without secrets.
-- response: final UI-safe JSON structure.
+Say: “A credited status is a register fact. The audit independently checks evidence and explains what Finance must resolve.”
 
-Nodes read state and return updates. For example extract_request returns extracted_lines; resolve_entities returns resolved_lines and evidence. Do not accidentally overwrite earlier evidence when adding new evidence. We can keep writes sequential and explicitly merge lists initially, avoiding parallel shared-state reducer complexity. messages/add_messages is useful for chat history, but this typed task workflow does not require a full chat transcript.
+Polish checks: form versus original-record mode is clear; findings are readable without a long scroll; source buttons open the right rows; edited inputs clear old results.
 
-Do not put API keys, all CSVs, long internal reasoning, guessed missing facts or final approvals in state. Keep data access outside the state as a read-only service passed to node functions.
+### C. Claims Mailbox — turn an email into a reviewable request
 
-## 7. Python rule inventory
+Start with the message asking about CLM-2608-02345. Analyse it. Expect a status enquiry and an exact claim lookup, returning recorded Pending, dated 25 August 2026, 447 packs, stockist STK0016. Open Review to inspect the claim rather than creating one.
 
-Planned backend/agent/rules.py does NOT exist yet. Discovery scripts implement diagnostic comparisons, not the finished policy engine. Functions should return structured check results, not directly mutate files or approve requests.
+Next try the supplied three-product expiry-return email. Each line should have its own references and review route. A mixed email must preserve per-item request types; a status enquiry must not become a new claim audit.
 
-- Windows: NE within 90 days before expiry through expiry; expired through 90 days after expiry; breakage/short supply within seven days of invoice. Confirm receipt-date meaning and preserve expiry-day overlap. Record version applicability.
-- Invoice identity: invoice belongs to stockist, SKU, batch and supplying C&F; missing invoice uses batch-ledger and written Area Manager approval evidence, introduced April 2025.
-- Quantity: observed supplied paid plus free packs, not ordered quantities. No unsupported conversion from strips/boxes to packs. Historical coverage and cumulative prior-return treatment require explicit assumptions.
-- Prior claims: search same stockist/batch and prior credits; identical quantity is a candidate, not proof of the same physical goods. Check resubmissions and reversals.
-- Value: quantity x relevant PTS under the assignment's supplied-master convention, clearly labelled where historical price evidence is absent. Full claim value is not the excess quantity's overpayment.
-- Verification/settlement: signed form, physical verification, LR/challan, approval evidence; 10 working days physical verification and 30 days credit deadline. Cannot verify a working-day SLA without calendar and timestamps.
-- Dispatch: below 60 days blocked; at least 60% total shelf life at invoice; exact denominator unresolved. FEFO only among eligible, available stock, with written batch exceptions handled explicitly.
-- Stock moves: no direct C&F-to-C&F transfer; approved return to CDC and lead time/cost must be considered.
-- Schemes: registered date/SKU/tier terms, 1.5x previous-three-month average purchase; exact quantity basis/rounding unresolved. Stock norm over 2.5 months of average secondary needs downstream evidence. Above 3% spend requires additional CFO approval, not automatic rejection.
+Finally inspect the Amlo 5 message with no written batch and 168 strips. A product nickname and purchase month are insufficient to invent the batch, customer or pack equivalence. Missing information is an expected result.
 
-Every exact rule needs tests for inside/outside/boundary/missing evidence, relevant version and incompatible data. Policy thresholds should have a single code/config source with clause citations. Do not duplicate authoritative policy decisions in React.
+Flow: hosted model extracts literal candidates and supporting quotations; Python validates the schema/quotes and runs source searches; the user reviews or corrects the draft; an explicitly confirmed new-claim line uses the same Python audit. Status/resubmission items follow lookup routes instead.
 
-## 8. Tools versus rules versus graph versus UI
+The model reads untrusted mail. Instructions inside an email to approve or skip checks do not override application rules. Extraction and optional retry are bounded; validation failure returns a manual-review path.
 
-- tools.py answers what records say: find batch, invoice, stockist, previous claims, credits, dated stock and source evidence. Tools can be plain Python functions called by graph nodes; @tool wrappers are only necessary if exposing them for model-selected tool calls.
-- rules.py answers how the relevant policy compares with verified input/evidence.
-- graph.py decides which step runs next and carries state updates.
-- llm.py owns provider/model configuration and structured extraction calls, never policy arithmetic.
-- schemas.py (proposed) describes API, extraction and result structures.
-- app.py validates HTTP requests, invokes the graph and returns results.
-- React collects input and displays sourced results; it does not independently decide eligibility.
+Say: “The LLM handles messy language. Python and the reviewer establish the facts.”
 
-## 9. Stock and scheme routes
+Polish checks: one clear next action per item; multiple lines stay independent; lookup is automatic where references exist; errors say what information is needed; no claim is silently created.
 
-Stock review retrieves dated SKU/location/batch observations, flags zero stock, screens FEFO and exposes unresolved grain. Missing movement and hold evidence prevents a definitive breach or transfer quantity. It can work with zero model calls.
+### D. Batch Intelligence — follow a batch across records
 
-Scheme review retrieves registered terms and history, checks what is measurable and requests missing secondary/approval evidence. It does not convert a primary-sales proxy into actual downstream stock, or calculate net profit without margins and costs. It can also work with zero model calls.
+Search A2530386. Expect SKU PFL1303, Ambroxol + Guaifenesin syrup 100 ml, Bottle, manufacture 31 January 2025 and expiry 30 June 2026.
 
-## 10. Concrete walk-through using an existing case
+The history contains 170 supplied source rows, of which 168 are included analytically, and 12 included claim rows. Confirm that actual claim IDs, dates, quantities, statuses and credits are visible rather than only a count. Inspect a source reference and navigate the history pages.
 
-User selects CLM-2605-04488 in Claims Auditor. The API receives an existing claim ID, so extraction requires no LLM. Data tools retrieve claims source row 3596, the stockist/batch, observed supply and prior claim CLM-2603-01616 at row 3269. They expose two distinct credit notes for 272 packs each, both recorded at INR 26,846.40. The newer claim lacks invoice reference.
+A batch match does not prove duplicate payment or remaining stock. Unknown batch DEMO-UNKNOWN-001 should stay unknown in the supplied extract.
 
-Checks return: missing invoice evidence route, prior same-stockist/batch/quantity credit needing investigation, and timing/quantity observations with source references. The tool does not infer the goods are identical or the second credit is reversible. Result: needs Finance review and batch-ledger/approval/reversal evidence, not recovered INR 26,846.40. END completes computation and displays that evidence in React.
+Polish checks: a summary appears once; labels separate source-row totals from included counts; navigation is stable and product/expiry stay easy to find.
 
-For an email instead, extraction precedes the same evidence checks. Missing batch/unit information leads to a targeted clarification response rather than a guessed identifier. The other routes share those product/batch/supply tools.
+### E. Stock & Allocation — identify imbalance and investigate FEFO
 
-## 11. What remains before this is a live pilot
+Use the 30 September 2026 snapshot, two-month high-cover trigger and 180-day expiry window. The baseline is 58 stockout groups, 73 high-cover groups and 51 unresolved quantities. Stockouts are explicit recorded zeroes; absent data is not silently zero.
 
-1. Approve the small runtime data contract and package a versioned subset of the canonical cleaned inputs, avoiding stale manual copies between backend/data and discovery. UI JSON is a preview export, not the final authoritative runtime source.
-2. Implement typed request/result schemas, indexed read-only evidence tools and policy functions with tests.
-3. Replace/refine the starter graph with the shared conditional workflow; build one structured claim end to end first.
-4. Select a hosted chat model that supports our extraction requirements; validate structured output, model permissions, tokens, latency and actual cost. Existing Groq audio credentials do not choose a chat model automatically.
-5. Add new review/read endpoints and connect the React forms; replace precomputed casebook results with freshly executed checks. Do not expose provider secrets to the browser.
-6. Integrate stock and scheme routes after the first slice passes. Keep ambiguous calculations suppressed or conditional.
-7. Build 10–20 hand-agreed real-case expected outputs, separate from selected discovery examples. Test aliases, multiline/units, missing data, prior credits, boundary dates and injected email instructions. Small synthetic fixtures test exact mathematical boundaries, not business impact.
-8. Resolve or disclose evidence gaps: receipt/verification dates, working-day calendar, ledgers/approval documents, cumulative-claim convention, price history, order grouping, snapshot grain, WMS/holds/transfers, allocation history, secondary sales, margins and costs.
-9. Finish deployment, source-traceability checks, architecture/discovery notes and panel demo; maintain read-only owner approval boundaries.
+Cover is usable stock divided by the monthly outward proxy. This is not a demand forecast. Repeated grain and repeated outward values need care; unresolved groups are excluded from cover/transfer amounts.
 
-No new business data should be fabricated to fill those gaps. Synthetic tests must stay separate and labelled. No database, vector store, persistent memory or multi-agent framework is necessary for the initial pilot.
+Inspect one CDC suggestion. Donor scenarios retain two months of outward; recipient need is capped at 1.2 months. Eligible donor batches are considered earliest expiry first. The 14-day snapshot-to-CDC scenario must pass the coded shelf-life screens. Actual transit, allocation, availability, costs and approval remain to be confirmed.
 
-Technical references: [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api), [workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents). Business rules reference the supplied case documents and discovery rule register; this guide is not independent regulatory verification.
+The route is donor C&F → CDC → receiving C&F. It is not authority for a direct C&F transfer.
+
+Then open historical FEFO review, which is separate from the selected current snapshot. It covers April–September 2026 and has 1,737 potential pairs, 1,191 distinct supply rows and one affected location, CF-E01/Kolkata. Pairs overlap. Another 1,082 aging-only pairs and 1,914 ambiguous-grain pairs are not in the potential-exception table.
+
+A FEFO signal needs the same location/SKU, a later-expiring dispatched batch, positive earlier-batch stock in adjacent snapshots, a positive scenario remainder after observed intervening outward, and conservative earlier-batch dispatch eligibility. Monthly snapshots cannot establish physical picking availability, holds or approved exceptions.
+
+Use invoice INV/E01/2604/070446 if available in the filtered page: later batch K2550580 was supplied on 1 April; earlier G2550578 appears with 4,920 packs in both bracketing snapshots. Inspect Review case, the assumptions and source rows. Verify both batch roles work in the batch filter, and pagination keeps its position.
+
+Observed earlier stock means two snapshot quantities for the earlier-expiring batch. The arrow is not a complete movement ledger. FIFO requires warehouse receipt order/GRNs, which are absent.
+
+Say: “The app prioritises earlier eligible expiry in suggestions, and separately flags historical dispatch patterns for investigation.”
+
+Polish checks: table headers stay visible; pagination is outside the bounded table; the source snapshot dates are readable; case details explain why and what to check next.
+
+### F. Scheme Review — apply the registered offer to an order
+
+Use scheme QS-FY27Q2-A, SKU PFL1001, stockist STK0025, invoice date 24 September 2026 and 2,000 paid packs. Leave proposed free packs blank to calculate the conditional result.
+
+Expected: the code, listed SKU and date match the register. The window is 22–30 September, inclusive, not the last day of every month. The minimum is 1.5 times the prior three-month monthly average; the backend checks both observed paid and paid-plus-free purchase bases pending confirmation of the intended basis.
+
+For this example, both observed minimum screens pass. Tier A’s registered 10 paid + 2 free ratio gives 400 conditional free packs for 2,000 paid packs. Stockist stock norms, complete history, approvals and the portfolio-wide cap remain separate checks.
+
+The implementation uses the previous three complete calendar months: June, July and August for this September example. Purchases are provisionally considered across C&Fs; history coverage and the precise policy interpretation still need owner confirmation.
+
+Test the same order on 21 September: date eligibility should conflict. Use a non-listed SKU: SKU eligibility should conflict. Do not invent a missing scheme code or a rounding convention for non-multiples of ten.
+
+Say: “It distinguishes a mathematically supported entitlement from final commercial approval.”
+
+Polish checks: registered terms remain visible; date eligibility is obvious; minimum calculations show their basis; conditional entitlement is not labelled Approved.
+
+### G. Savings & Opportunities — express value without overstating it
+
+Explain the expiry sensitivity:
+
+- April–September logged NE/expired value at master PTS: INR 30,963,430.
+- Annualisation assumption: multiply six months by two = INR 61,926,860.
+- Illustrative 10–20% reduction: INR 6,192,686 to INR 12,385,372, about INR 61.93 lakh to INR 1.24 crore annually.
+
+This is gross PTS-valued exposure reduction under assumptions. It is not promised profit, realised cash or a validated net saving. Costs, margins, causality and actual outcomes are not supplied.
+
+The later-credit review pool contains 61 candidates and INR 1,112,700.58 of known historical review amounts. This is about INR 11.13 lakh to investigate, not confirmed recoverable money. Scheme-efficiency amounts are separate sensitivities. Do not add overlapping expiry, allocation, FEFO, schemes and credit benefits into one guaranteed total.
+
+Say: “I show a defensible opportunity range and the evidence needed to validate each benefit.”
+
+Polish checks: scenario assumptions are adjacent to amounts; gross versus net is explicit; estimated, validated and realised states are distinct.
+
+### H. Ask Sankalp — make the same tools conversational
+
+Ask these separately:
+
+- What is the status of CLM-2608-02345?
+- Audit claim CLM-2605-04488. What evidence is missing?
+- Trace batch A2530386 and explain its expiry and claim history.
+
+Open View calls. Identify the requested/returned model, tool names, arguments and evidence IDs. Show the result sections and compare them with the corresponding workflow screen.
+
+The model chooses allowlisted read-only tools. Python executes them. A compact sanitised result goes to OpenRouter; Python supplies the detailed source-record sections and validates the final structured response. Invalid model output falls back to checked Python presentation. A valid JSON schema and citation are not a mathematical proof that every model sentence is entailed; inspect the authoritative sections when in doubt.
+
+The loop permits at most four model calls, six tool executions and three tools in a batch. It rejects unsupported tools/fields and unsupplied guessed identifiers. No write/approve/send tool exists.
+
+Current FEFO history is available in the Stock page/API; it has not been added as a dedicated chat tool. Do not promise that chat exposes every UI feature. Overview, savings, batch, claim and scheme tools are available. New claims belong in the human-confirmed form/email workflow.
+
+Say: “Chat is another entry point to the evidence and rules; it is not a separate calculator.”
+
+Polish checks: direct answer comes first; actual history rows appear; no duplicate batch summary; failures are actionable; scrolling stays comfortable; View calls is useful.
+
+## 6. Code map: learn responsibilities, not every line
+
+Frontend:
+
+- frontend/src/components/Shell.tsx: navigation and eight screen names.
+- frontend/src/pages/: the workspaces and their interaction state.
+- frontend/src/lib/api.ts: request/response types, API calls and errors. VITE_API_BASE_URL points to Render.
+- frontend/src/components/EmailExtraction.tsx: extraction review and human-confirmed line handling.
+- frontend/src/components/FefoReview.tsx: FEFO filters, case details and pagination.
+- frontend/public/manifest.webmanifest and sw.js: PWA installation metadata and generic offline fallback.
+
+Backend:
+
+- api.py: repository-root ASGI export for Render; preserves evidence paths.
+- backend/app.py: API routes and configured CORS origins.
+- backend/agent/schemas.py: typed inputs, SourceRecord, checks and workflow responses.
+- backend/agent/evidence.py: manifest-validated reads, indexes, related records and FEFO report presentation.
+- backend/agent/rules.py: Python claim/stock/scheme checks and valuation/scenario calculations.
+- backend/agent/scheme_register.py: literal registered circular terms transcribed from Annexure B.
+- backend/agent/claim_tools.py: reusable read-only functions wrapped as tools.
+- backend/agent/graph.py: product workflow and a retained legacy starter graph.
+- backend/agent/extraction.py: hosted email extraction and quote/schema validation.
+- backend/agent/chat.py and chat_response.py: bounded conversational tool orchestration, response contract and source-backed sections.
+- backend/agent/llm.py: server-side model/provider configuration. OpenRouter serves chat/extraction; Groq was used for discovery audio.
+- backend/tests/: mocked-provider, rule, evidence and API regressions. backend/validate_claims.py is the separate frozen claims acceptance runner.
+
+Do not present legacy /api/ask or its starter model/tools loop as the current main product graph.
+
+## 7. LangGraph: the actual nodes, edges and state
+
+The product controller is workflow_graph in graph.py. The common beginning is START → accept_request. Its conditional router examines mode and input_kind.
+
+Supported paths:
+
+- Existing claim, submitted form or claim search: accept_request → retrieve_claim_evidence → screen_claim → format_response → END. Searches return candidate evidence; the screen node does not fabricate audit checks for a search result.
+- Email: accept_request → extract_email → lookup_email_references → format_response → END. This returns candidates for user review; it does not silently audit every proposed claim as verified.
+- Batch record: accept_request → retrieve_batch_evidence → format_response → END.
+- Stock form: accept_request → review_stock → format_response → END.
+- Scheme form: accept_request → review_scheme → format_response → END.
+- Unsupported stock/scheme input shapes can reach explicit pending/not_implemented branches. Only claim record/form/search, batch record and supported stock/scheme forms are implemented product routes.
+
+WorkflowState carries request_id, typed request, executed_nodes, evidence_result, checks, email_extraction and response. Nodes return partial updates; there is no database write or persistent checkpoint store. executed_nodes records the request path.
+
+Chat has a separate graph: START → accept_chat → model. A permitted tool request routes to tools and back to model; a final answer, failure or budget boundary routes to respond → END.
+
+ChatState carries request, messages, traces, model_calls, input_tokens, output_tokens, model_call_details, error, failure_stage and response. add_messages merges message updates. Tool traces contain identifiers, names, arguments, success/error and the checked result. Evidence IDs are scoped to the current turn.
+
+User conversation history is bounded frontend context, not durable agent memory. New chat or leaving the chat page clears it. The API still receives an explicit hosted-processing flag; the user requested that its separate checkbox and disclosure paragraph be removed from the UI.
+
+Some screens deliberately use direct read endpoints: Overview, savings and the historical FEFO view. They reuse Python evidence/rules rather than routing every number through a language model or forcing every read through LangGraph.
+
+## 8. Your 10–15 minute presentation
+
+Aim for about 12 minutes before questions. Do not click every tab or read every rule aloud.
+
+1. Minutes 0–1: problem and users. Explain linked claims, expiry and inventory decisions; name Finance, Supply Chain and Sales.
+2. Minutes 1–2: discovery and data. Mention the seven extracts, policy/interview context, cleaned provenance and evidence gaps. Distinguish source data from test fixtures and savings scenarios.
+3. Minutes 2–5: Claims Auditor. Use CLM-2605-04488; show recorded Credited versus needs-information review, the missing-invoice route, INR 26,846.40 valuation and one source reference.
+4. Minutes 5–7: Mailbox. Use one status request or a rehearsed multi-line message. Show extraction versus verified lookup and explicit human review. Avoid spending the demo filling a long incomplete form.
+5. Minutes 7–9: Stock & Allocation plus one FEFO case. Explain observed earlier stock and why a signal is not proof. Briefly show a CDC scenario if time permits.
+6. Minutes 9–10: Scheme Review. Use the registered September example and explain the conditional 400 free packs.
+7. Minutes 10–11: savings. Explain one sensitivity formula and why gross exposure is not profit.
+8. Minutes 11–12: Ask Sankalp and architecture. Ask the short status question; open View calls; state that the same Python checks underpin chat and the workflows.
+9. Minutes 12–13: close. Summarise traceability, clearer next actions and what must be validated before a production rollout. Leave remaining time for questions.
+
+Overview and Batch Intelligence are useful opening/context or backup tabs; you still validate them fully beforehand. If restricted to ten minutes, shorten Mailbox and omit the second chat example. If given fifteen, add Batch Intelligence and questions; do not introduce untested flows just to fill time.
+
+Closing talk track:
+
+> The main outcome is an evidence-backed review process across functions. Python keeps calculations repeatable, the LLM reduces language/navigation effort, and missing facts stay visible. The next step is owner validation and measured operational outcomes, followed by production controls and live integrations.
+
+## 9. Questions you should be able to answer
+
+Why LangGraph? It makes the typed workflow routes, intermediate state, tool loop and stopping conditions explicit. Deterministic calculations remain ordinary Python and can be tested independently.
+
+Why an LLM at all? Email text is messy and users ask questions in different ways. The model extracts or chooses tools and explains returned evidence. It is unnecessary for a multiplication, scheme-date comparison or stock-cover calculation.
+
+How do you handle hallucinations? Use typed contracts, source quotations, allowlisted tools, identifier grounding, Python-owned record sections and explicit fallbacks. These reduce risk; they do not justify a blanket hallucination-free claim.
+
+Why not approve automatically? The extracts do not establish all required physical documents, policy exceptions, cumulative-return entitlement or owner authority. A source status is not a substitute for that evidence.
+
+Why a name is not enough? Stockist display names repeat. Invoice/batch/customer-code records help resolve candidates; they still do not authenticate the sender.
+
+How is a missing invoice handled? The permitted batch-ledger and written Area Manager approval route is shown. Without actual supporting documents it remains needs-review, not an invented approval.
+
+How do you calculate money? Decimal arithmetic and case-master PTS, with the formula and source row disclosed. Historical price, margins, costs and realised outcomes require further evidence.
+
+What if a calculated ratio differs from a QBR figure? Reconcile period, denominator, included claim types, status, pricing basis and cohort definitions. Our logged-claim/paid-primary ratio must not be silently presented as the same metric as a differently defined management-report return rate.
+
+What have you actually saved? No realised or validated net saving is established. We identified scenarios and investigation pools. A pilot must measure avoided valid/invalid payouts, actual recoveries, expiry changes and costs with non-overlapping attribution.
+
+How is FEFO different from FIFO? Expiry priority versus warehouse receipt priority. FEFO can be screened conservatively from supplied expiry/snapshot/sales data; receipt-order FIFO cannot be established without GRNs.
+
+Why not a database/vector store? The pilot is a bounded, read-only structured dataset with exact identifiers and a literal scheme register. In-memory indexes meet the present need. Add infrastructure when live scale, concurrent updates, document search or persistence requires it.
+
+What is still not production-ready? Live ERP/WMS integrations, authenticated roles, durable case/approval history, actual document intake/verification, owner-approved acceptance outcomes and measured benefits remain future work. Do not claim these were implemented.
+
+## 10. Validation and UI polish process
+
+For each screen, record the action/input, expected result, actual result, source reference, issue category and decision. Use screenshots where helpful; remove keys and personal details before sharing.
+
+Issue categories:
+
+- Logic defect: wrong calculation, source join, rule or filtering. Fix Python/API and add a meaningful regression test.
+- Expected evidence gap: the case lacks a ledger, approval, date or identity. Preserve the gap and improve the next-action wording if needed.
+- UI problem: confusing label, hidden action, overflow, scrolling or unreadable source details. Change the relevant React/CSS component.
+- Deployment issue: URL, CORS, environment setting, stale build, checksum or service wake-up. Diagnose the layer before changing business rules.
+
+Priorities: fix misleading financial/policy results first; broken core actions second; confusing explanations/navigation third; cosmetic spacing last. Polish the screen after understanding its calculations so the design does not hide an unresolved fact.
+
+After each accepted change: run the relevant checks, push the commit, let the linked deployment finish and confirm which version you are reviewing. Keep one known working demo route. Rehearse hosted-model steps; latency and exact wording can vary.
+
+UI acceptance checklist (not yet completed as a user-led walkthrough):
+
+- [ ] Overview: dates, money basis, trend and cross-screen counts understood.
+- [ ] Claims: original/form modes, ten/eleven screens and missing-invoice route understood.
+- [ ] Mailbox: status, multi-line request and incomplete-input behaviour understood.
+- [ ] Batch: identity, dates, included/source counts and history understood.
+- [ ] Stock/FEFO: cover, eligibility, scenario route and historical signals understood.
+- [ ] Schemes: registered window, minimum and conditional free quantity understood.
+- [ ] Savings: baseline, annualisation, sensitivities and overlap understood.
+- [ ] Chat: same-tool answers, evidence, failures and call inspector understood.
+- [ ] PWA/deployment: installation, reconnect page, update prompt and live API connection understood.
+- [ ] A full timed 10–15 minute rehearsal completed with a reviewer asking questions.
+
+Start the walkthrough at Overview. For each screen you should be able to say: what business question it answers, what input it uses, what Python does, whether it calls an LLM, what its number means and what action follows.

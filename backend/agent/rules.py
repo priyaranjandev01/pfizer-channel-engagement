@@ -367,6 +367,55 @@ def quarterly_return_rates(claims, sales, skus):
             "Claim and invoice quarters are separate cohorts, not linked sales-to-eventual-return cohorts. Quarters describe available extract coverage."]}
 
 
+def overview_reporting_periods(trend):
+    """Aggregate existing quarter valuations with Decimal, retaining date coverage.
+
+    No annualisation and no averaging percentages. Unknown valuation/date evidence
+    remains unknown instead of silently creating a complete-looking total.
+    """
+    from calendar import monthrange
+    quarters = trend['quarters']
+    if not quarters: return []
+    ranges = trend.get('data_snapshot', {}).get('date_ranges', {})
+    relevant = [ranges.get(key, {}) for key in ('primary_sales.invoice_date','expiry_claims.claim_date')]
+    starts = [parsed_date(r.get('min')) for r in relevant if parsed_date(r.get('min'))]
+    ends = [parsed_date(r.get('max')) for r in relevant if parsed_date(r.get('max'))]
+    def quarter_end(q):
+        start = date.fromisoformat(q['start_date'])
+        end_month = start.month + 2
+        return date(start.year, end_month, monthrange(start.year, end_month)[1])
+    available_start = min(starts) if starts else date.fromisoformat(quarters[0]['start_date'])
+    available_end = max(ends) if ends else quarter_end(quarters[-1])
+    periods = []
+    def add(kind, code, label, selected, nominal_start, nominal_end):
+        start, end = max(nominal_start, available_start), min(nominal_end, available_end)
+        partial = kind != 'all' and (start > nominal_start or end < nominal_end or kind == 'year' and len(selected) < 4)
+        invalid_sales = sum(len(q['unvalued_sales_rows']) for q in selected)
+        invalid_claims = sum(len(q['unvalued_claim_rows']) for q in selected)
+        undated = trend['undated_source_rows']
+        sales = None if invalid_sales or undated['sales'] else sum((Decimal(q['paid_primary_value_inr']) for q in selected), Decimal(0))
+        claims = None if invalid_claims or undated['claims'] else sum((Decimal(q['claim_value_inr']) for q in selected), Decimal(0))
+        rate = claims / sales * 100 if claims is not None and sales is not None and sales > 0 else None
+        periods.append({'id':code,'kind':kind,'label':label + (' · partial year' if partial and kind == 'year' else ' · partial quarter' if partial else ''),
+            'start_date':start.isoformat(),'end_date':end.isoformat(),'is_partial':partial,
+            'quarter_codes':[q['quarter'] for q in selected],
+            'paid_primary_value_inr':str(sales) if sales is not None else None,
+            'claim_value_inr':str(claims) if claims is not None else None,
+            'rate_pct':str(rate) if rate is not None else None,
+            'unvalued_sales_count':invalid_sales,'unvalued_claim_count':invalid_claims,
+            'undated_sales_count':len(undated['sales']),'undated_claim_count':len(undated['claims'])})
+    for q in quarters:
+        add('quarter',q['quarter'],q['quarter'],[q],date.fromisoformat(q['start_date']),quarter_end(q))
+    years = {}
+    for q in quarters: years.setdefault(q['quarter'].split('Q')[0], []).append(q)
+    for fiscal, selected in years.items():
+        first = date.fromisoformat(selected[0]['start_date'])
+        start_year = first.year if first.month >= 4 else first.year - 1
+        add('year',fiscal,fiscal,selected,date(start_year,4,1),date(start_year+1,3,31))
+    add('all','all','All available data',quarters,available_start,available_end)
+    return periods
+
+
 def review_scheme_order(bundle, form):
     """Screen registered terms; ambiguous mechanics never become approval."""
     from datetime import timedelta

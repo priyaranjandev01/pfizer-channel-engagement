@@ -232,6 +232,7 @@
 .app-install button{padding:7px 10px;border-radius:6px;color:var(--teal);font-weight:600;white-space:nowrap}.app-install button:hover{background:#e4f2ee}
 @media(max-width:640px){.app-install{right:16px;bottom:16px;gap:8px;font-size:12px;flex-wrap:wrap}}
 .fefo-case-details{scroll-margin-top:20px}.fefo-case-details>p{font-size:13px;line-height:1.75;margin:12px 0}.fefo-case-details>h3{font-size:19px;margin-top:18px}.fefo-case-details li{font-size:13px;line-height:1.7;margin:7px 0}
+.overview-period{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 18px;margin:0 0 18px;background:var(--paper);border:1px solid var(--border);border-radius:12px}.overview-period .field{margin:0;min-width:180px}.overview-period-dates{display:flex;flex-direction:column;gap:6px;font-size:13px}.overview-period-dates strong{font-weight:500}@media(max-width:640px){.overview-period{align-items:stretch}.overview-period .field,.overview-period-dates{width:100%;min-width:0}}
 .chat-coverage{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;white-space:normal}
 .chat-result-section{min-width:0;white-space:normal;border-top:1px solid var(--border);padding:14px 0;margin-top:10px}
 .chat-result-section>summary{cursor:pointer;font-weight:600;font-size:15px}.chat-result-section>summary span{font-size:11px;color:var(--muted);margin-left:8px}
