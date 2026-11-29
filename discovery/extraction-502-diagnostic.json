@@ -1,0 +1,40 @@
+{
+  "request_id": "a5c7b80d-a79d-4bc0-bd05-955c789add3e",
+  "mode": "claims",
+  "status": "extraction_invalid",
+  "message": "Email extraction could not be validated. Use manual entry; no policy audit has run.",
+  "next_owner": "Finance",
+  "model_calls": 2,
+  "executed_nodes": [
+    "accept_request",
+    "extract_email",
+    "lookup_email_references",
+    "format_response"
+  ],
+  "evidence": {},
+  "data_snapshot": {},
+  "warnings": [],
+  "checks": [],
+  "claim_assessment": null,
+  "submitted_claim": null,
+  "email_extraction": {
+    "state": "invalid",
+    "provider": "openrouter",
+    "model": "openai/gpt-4o-mini",
+    "model_calls": 2,
+    "input_tokens": 3223,
+    "output_tokens": 802,
+    "extraction": null,
+    "prepared_lines": [],
+    "warnings": [
+      "Attempt 1: extraction validation needs correction (Unsupported line quotation).",
+      "Attempt 2: extraction validation needs correction (Unsupported line quotation).",
+      "Extraction failed schema/source-grounding validation after two attempts. Enter fields manually; no ungrounded draft is returned."
+    ],
+    "partial": false
+  },
+  "claim_search": null,
+  "batch_summary": null,
+  "stock_review": null,
+  "scheme_review": null
+}

@@ -42,6 +42,13 @@ savings. Cite relevant tool evidence as [T1], [T2], etc. Only cite IDs returned 
 Compact result lists disclose omissions: never infer totals, absence or complete
 history from a sample. If evidence is insufficient, say what is missing and point to
 the related workflow. Use short paragraphs inside the JSON summary, with no HTML or tables.
+For circular terms alone use get_registered_schemes with the requested scheme_code.
+Do not call review_scheme unless the user supplies a proposed order's stockist, SKU,
+invoice date and paid packs. Never supply empty strings or zero as missing fields.
+Source row counts and included row counts are distinct. Use their exact labels.
+Never infer zero stock or zero cover from omitted or sampled inventory groups.
+When a new claim explicitly lacks its batch, ask for the batch identity and direct
+the user to the human-confirmed claim workflow. Do not search for a guessed batch.
 Keep model speculation separate from returned facts. No external knowledge search.
 """
 
@@ -124,6 +131,29 @@ def provider_result(result):
     return text
 
 
+def requested_stock_groups(result, request):
+    """Select literal SKU/location references before any context truncation."""
+    groups = result.get("stock_review", {}).get("groups", [])
+    context = " ".join([request.message, *[t.content for t in request.history if t.role == "user"]])
+    codes = set(re.findall(r"\bPFL\d+\b", context.upper()))
+    cities = {g["city"] for g in groups if re.search(r"(?<!\w)" + re.escape(g["city"]) + r"(?!\w)", context, re.I)}
+    if not codes and not cities:
+        return None
+    return [g for g in groups if (not codes or g["sku_code"] in codes) and (not cities or g["city"] in cities)]
+
+
+def model_tool_result(name, result, request):
+    if name == "get_stock_allocation":
+        groups = requested_stock_groups(result, request)
+        if groups is not None:
+            stock = result.get("stock_review", {})
+            return {"status": result.get("status"), "snapshot_date": stock.get("snapshot_date"),
+                    "requested_groups": groups, "matched_groups": len(groups),
+                    "scope": "Only the literal requested SKU/location groups. Missing groups are not zero stock.",
+                    "assumptions": stock.get("assumptions"), "warnings": result.get("warnings", [])}
+    return result
+
+
 class ChatState(TypedDict,total=False):
     request: ChatRequest
     messages: Annotated[list,add_messages]
@@ -165,7 +195,12 @@ def call_chat_model(state):
         # A top-level response_format selects SDK auto-parsing and rejects our
         # existing non-strict tools. extra_body merges JSON mode into the HTTP
         # request on the normal completion path, without that local auto-parser.
-        bound=llm.bind_tools(CLAIM_TOOLS,**({"tool_choice":"none"} if last_call else {})).bind(
+        user_context = ' '.join([state['request'].message, *[t.content for t in state['request'].history if t.role == 'user']])
+        has_order_identity = (re.search(r'\bSTK\d+\b', user_context, re.I)
+                              and re.search(r'\bPFL\d+\b', user_context, re.I)
+                              and re.search(r'\b\d{4}-\d{2}-\d{2}\b', user_context))
+        available_tools = [t for t in CLAIM_TOOLS if t.name != 'review_scheme' or has_order_identity]
+        bound=llm.bind_tools(available_tools,**({"tool_choice":"none"} if last_call else {})).bind(
             extra_body={"response_format":{"type":"json_object"}})
         messages=state["messages"]
         if state['traces']:
@@ -242,7 +277,7 @@ def execute_chat_tools(state):
         except Exception:
             status="error";result={"error":"Tool input or lookup failed. Check exact references and required fields; no action was performed."}
         traces.append({"id":evidence_id,"name":name,"arguments":args,"status":status,"result":result})
-        messages.append(ToolMessage(content=json.dumps({"evidence_id":evidence_id,"status":status,"data":json.loads(provider_result(result))},ensure_ascii=False),tool_call_id=call["id"],name=name))
+        messages.append(ToolMessage(content=json.dumps({"evidence_id":evidence_id,"status":status,"data":json.loads(provider_result(model_tool_result(name,result,state['request'])))},ensure_ascii=False),tool_call_id=call["id"],name=name))
     return {"traces":traces,"messages":messages}
 
 
@@ -380,6 +415,11 @@ def checked_tool_answer(traces):
             registered=result.get("schemes",[])
             lines=[f"**Registered scheme entries: {len(registered)}**"]
             lines.extend(f"- {s['scheme_code']} · {s['circular']} · {s['valid_from']} through {s['valid_to']} · {s['paid_ratio']} paid + {s['free_ratio']} free." for s in registered)
+            if result.get('requested_scheme_code'):
+                for s in registered:
+                    lines.append('Eligible SKU codes: '+', '.join(s['eligible_skus'])+'.')
+                if not registered:
+                    lines.append('The requested scheme code is not in the supplied circular register.')
             lines.append("Listed SKUs, purchase minimum, stockist stock confirmation and approval still require the Scheme Review checks.")
         elif name=="lookup_invoice":
             rows=[r for r in result.get("matching_invoice_records",[]) if r.get("provisional_analysis_included")]
@@ -404,6 +444,35 @@ def checked_tool_answer(traces):
             lines=[result.get("message") or "The tool returned evidence. Inspect its source records below before making a decision."]
         sections.append("\n\n".join(lines)+f" {ref}")
     return ("needs_clarification" if needs_clarification else "ready","\n\n".join(sections))
+
+
+def authoritative_fact_summary(traces, request):
+    """Keep numerical batch/stock summaries tied to full Python evidence."""
+    if len(traces) != 1 or traces[0]['status'] != 'ok':
+        return None
+    trace = traces[0]
+    if trace['name'] == 'get_batch_intelligence':
+        checked = checked_tool_answer(traces)
+        if checked:
+            # The structured history below already contains every returned row.
+            paragraphs = checked[1].split('\n\n')
+            return '\n\n'.join(p for p in paragraphs if not p.startswith(('**Recorded claim history', '- ', 'Showing the first 12')))
+    if trace['name'] == 'get_stock_allocation':
+        groups = requested_stock_groups(trace['result'], request)
+        if groups is not None:
+            stock = trace['result']['stock_review']
+            lines = [f"Stock snapshot: {stock['snapshot_date']}."]
+            for g in groups:
+                quantity = g['quantity_packs'] if g['quantity_usable'] else 'Not established (unresolved source quantities)'
+                cover = g['cover_months'] if g['cover_months'] is not None else 'Not established'
+                lines.append(f"{g['city']} · {g['sku_code']}: recorded stock {quantity} packs; cover {cover} months. Source rows: {', '.join(map(str,g['source_rows']))}.")
+            if not groups:
+                lines.append('No matching group was found in this snapshot. This does not establish zero stock.')
+            lines.append('Cover uses the recorded monthly outward proxy, not a demand forecast.')
+            return '\n\n'.join(lines) + f" [{trace['id']}]"
+    if trace['name'] == 'get_registered_schemes' and trace['result'].get('requested_scheme_code'):
+        return checked_tool_answer(traces)[1]
+    return None
 
 
 def respond_chat(state):
@@ -456,6 +525,19 @@ def respond_chat(state):
         # A tool-free response cannot establish ledger facts or calculations.
         if not (text.rstrip().endswith("?") and not re.search(r"\d",text)):
             text="Please specify the claim ID, batch, invoice plus batch, stock question, scheme order or savings opportunity you want checked. No source records have been checked yet."
+        question = state['request'].message.lower()
+        if ('batch' in question and re.search(r"unknown|missing|not have|don't have|do not have|not written|not.*written", question)
+                and re.search(r'claim|return|expiry', question)):
+            text = ('Please confirm the batch number from the pack label or a verified return/stock record. '
+                    'If the cartons cannot be checked, ask the responsible team to establish the batch identity. '
+                    'Then complete the Claims Auditor form with confirmed identity, claim date and quantity/pack details. '
+                    'No batch was inferred and no claim audit or approval has run.')
+            model_valid = False
+    if status == 'ready':
+        verified = authoritative_fact_summary(traces, state['request'])
+        if verified:
+            text = verified
+            model_valid = False
     structured=assemble_answer(traces, text if model_valid or not traces or status in {'unavailable','limit_reached'} else
         'Here are the checked records and findings. Review the evidence gaps before taking action.',
         checked_tool_answer, model_valid, status in {'unavailable','limit_reached'})

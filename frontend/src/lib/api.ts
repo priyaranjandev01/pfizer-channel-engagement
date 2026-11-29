@@ -13,15 +13,28 @@ export type ReviewRequest = { mode: 'claims'; input_kind: 'form'; fields: ClaimF
   | { mode: 'claims'; input_kind: 'email'; email_text: string; sender_name?: string };
 export type RequestIntent = 'new_claim' | 'status_enquiry' | 'resubmission' | 'other' | 'unclear';
 export type QuotedField = { text: string; quote: string };
-export type EmailLine = { line_evidence: string } & Partial<Record<keyof ClaimFields, QuotedField | null>>;
+export type EmailLine = { line_evidence: string } & Partial<Record<keyof ClaimFields | 'product_text' | 'purchase_month', QuotedField | null>>;
+export type PurchaseCandidate = { invoice: SourceRecord; product: SourceRecord; batch_records: SourceRecord[]; can_use_in_draft: boolean };
+export type PurchaseCandidatesResult = {
+  query: { product_text: string; purchase_month: string; stockist_code: string | null; stockist_name: string | null };
+  stockist_candidates: SourceRecord[]; sku_candidates: SourceRecord[];
+  candidates: PurchaseCandidate[]; total_candidates: number; omitted_candidates: number;
+  excluded_repeat_rows: number; requires_confirmation: boolean; message: string;
+};
 export type ExtractionReport = {
   state: 'ready' | 'invalid' | 'unavailable'; provider: string; model: string;
   model_calls: number; input_tokens: number | null; output_tokens: number | null;
   warnings: string[]; extraction: { request_type: RequestIntent | 'mixed'; request_evidence: string; lines: EmailLine[] } | null;
   partial?: boolean;
-  prepared_lines: { line_number: number; request_type?: RequestIntent; fields: Record<string, string | number>; missing_fields: string[]; audit_missing_fields?: string[]; issues: string[]; duplicate_of_line: number | null;
+  prepared_lines: { line_number: number; request_type?: RequestIntent; fields: Record<string, string | number>; missing_fields: string[]; audit_missing_fields?: string[]; issues: string[]; duplicate_of_line: number | null; mention_line_numbers?: number[];
     tool_results?: {
       error?: string;
+      purchase_candidates?: PurchaseCandidatesResult;
+      invoice_identity?: {
+        status: 'unique' | 'needs_review'; identity: { stockist_code: string; cnf_code: string; sku_code: string } | null;
+        invoice_ref: string; batch_no: string; field_conflicts: string[];
+        matching_rows: SourceRecord[]; batch_records: SourceRecord[]; message: string;
+      };
       find_claims_by_name?: {
         stockist_name: string; batch_no: string; requires_stockist_confirmation: boolean;
         stockist_candidates: { stockist: SourceRecord; candidates: NonNullable<ReviewResult['claim_search']>['candidates'] }[];
@@ -53,6 +66,13 @@ export type ReviewResult = {
   request_id: string; mode: 'claims'; status: 'needs_information' | 'potential_conflict' | 'record_not_found' | 'not_implemented' | 'evidence_retrieved' | 'extraction_ready' | 'extraction_invalid' | 'extraction_unavailable' | 'claim_search_complete';
   message: string; next_owner: string; model_calls: number; executed_nodes: string[];
   evidence: Record<string, SourceRecord[]>; checks: RuleCheck[]; warnings: string[];
+  claim_assessment?: {
+    record_screening: 'records_passed' | 'potential_rejection' | 'human_review';
+    passed_checks: number; record_check_count: number;
+    conflict_rule_ids: string[]; review_rule_ids: string[]; reasons: string[];
+    document_readiness: 'awaiting_evidence'; document_requests: string[];
+    next_action: string; final_decision: 'not_issued';
+  } | null;
   submitted_claim: { values: Record<string, string> } | null;
   email_extraction?: ExtractionReport | null;
   claim_search?: {

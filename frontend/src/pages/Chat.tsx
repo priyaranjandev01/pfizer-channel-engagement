@@ -52,7 +52,13 @@ export default function Chat({onOpen,navigate}:{onOpen:(e:Evidence)=>void;naviga
  <div className="chat-sources">{turn.result.tool_calls.map(tool=><div className="chat-tool" key={tool.id}><Source label={`[${tool.id}] ${tool.name.replaceAll('_',' ')}`} content={tool} onOpen={onOpen}/>{tool.status==='error'&&<Badge tone="warning">Lookup needs attention</Badge>}</div>)}</div>
  <details className="chat-details"><summary>Model usage and explanation limits</summary><p className="small muted">Input tokens: {turn.result.input_tokens} · Output tokens: {turn.result.output_tokens}</p>{turn.result.warnings.map(w=><p className="small muted" key={w}>{w}</p>)}</details></>}
  </article>)}{pending&&<div className="chat-pending" role="status"><LoaderCircle size={18} className="spin"/> Checking available records and preparing an explanation…</div>}</div>
- <form className="chat-composer" onSubmit={e=>{e.preventDefault();void send();}}><label htmlFor="chat-question" className="chat-input-label">Your question</label><textarea id="chat-question" aria-label="Your question" placeholder="Ask about a claim, batch, stock location, scheme or savings opportunity…" value={draft} onChange={e=>setDraft(e.target.value)} maxLength={4000} rows={2} disabled={pending}/><button className="primary-button" disabled={pending||!draft.trim()}>{pending?<LoaderCircle size={17} className="spin"/>:<Send size={17}/>} {pending?'Checking…':'Ask Sankalp'}</button></form>
+ <form className="chat-composer" onSubmit={e=>{e.preventDefault();void send();}}><label htmlFor="chat-question" className="chat-input-label">Your question</label><textarea id="chat-question" aria-label="Your question" aria-describedby="chat-keyboard-hint" placeholder="Ask about a claim, batch, stock location, scheme or savings opportunity…" value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing&&e.nativeEvent.keyCode!==229){
+   e.preventDefault();
+   if(!e.repeat)e.currentTarget.form?.requestSubmit();
+  }
+ }} maxLength={4000} rows={2} disabled={pending}/><button className="primary-button" disabled={pending||!draft.trim()}>{pending?<LoaderCircle size={17} className="spin"/>:<Send size={17}/>} {pending?'Checking…':'Ask Sankalp'}</button></form>
+ <p id="chat-keyboard-hint" className="small muted">Enter to send · Shift+Enter for a new line.</p>
  <p className="small muted">Provide exact references where possible. Conversation history stays in this page and clears when you leave or start a new chat.</p></Panel>
  <div className="chat-workflow-links"><span className="small muted">For structured review:</span>{([['claims','Claims Auditor'],['mailbox','Claims Mailbox'],['stock','Stock & Allocation'],['schemes','Scheme Review'],['savings','Savings & Opportunities']] as [Page,string][]).map(([page,label])=><button className="secondary-button" key={page} onClick={()=>navigate(page)}>{label}</button>)}</div>
  </div>;

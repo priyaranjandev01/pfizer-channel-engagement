@@ -120,6 +120,38 @@ def test_duplicate_lines_retained_and_unknown_units_not_converted(monkeypatch):
     assert "expiry_date_as_claimed" not in first.fields
     assert any("Unit" in issue for issue in first.issues)
     assert second.duplicate_of_line == 1
+    assert first.mention_line_numbers == [1, 2]
+
+
+def test_repeated_email_lines_group_month_variants_without_adding_quantity():
+    lines=[]
+    for expiry in ['Oct-26', 'Oct 2026']:
+        text=f'Cetirizine syp, batch L2430266, exp {expiry}, 61 strips, inv INV/S02/2504/036190'
+        lines.append(e.EmailLine(line_evidence=text,batch_no=e.QuotedField(text='L2430266',quote='L2430266'),
+            original_invoice_ref=e.QuotedField(text='INV/S02/2504/036190',quote='INV/S02/2504/036190'),
+            qty_claimed=e.QuotedField(text='61',quote='61'),quantity_unit=e.QuotedField(text='strips',quote='strips'),
+            expiry_date_as_claimed=e.QuotedField(text=expiry,quote=expiry)))
+    extraction=e.ExtractedEmail(request_type='new_claim',request_evidence='Cetirizine',lines=lines)
+    prepared=e.prepare_lines(extraction)
+    assert len(prepared)==2  # retain every original mention for evidence
+    assert prepared[1].duplicate_of_line==1 and prepared[0].mention_line_numbers==[1,2]
+    assert [p.fields['qty_claimed'] for p in prepared]==[61,61]
+    assert extraction.lines[0].expiry_date_as_claimed.text=='Oct-26'
+    assert extraction.lines[1].expiry_date_as_claimed.text=='Oct 2026'
+    assert all('expiry_date_as_claimed' not in p.fields for p in prepared)  # no invented expiry day
+
+
+@pytest.mark.parametrize('field,value', [('qty_claimed','62'),('expiry_date_as_claimed','Nov 2026'),
+    ('original_invoice_ref','INV2'),('stockist_code','STK0043'),('claim_type','Expired')])
+def test_different_claim_assertions_are_not_grouped(field,value):
+    first=e.EmailLine(line_evidence='Return batch B1 61 strips invoice INV1 Oct 2026',
+        batch_no=e.QuotedField(text='B1',quote='B1'),qty_claimed=e.QuotedField(text='61',quote='61'),
+        quantity_unit=e.QuotedField(text='strips',quote='strips'),
+        original_invoice_ref=e.QuotedField(text='INV1',quote='INV1'),
+        expiry_date_as_claimed=e.QuotedField(text='Oct 2026',quote='Oct 2026'))
+    second=first.model_copy(update={field:e.QuotedField(text=value,quote=value)})
+    prepared=e.prepare_lines(e.ExtractedEmail(request_type='new_claim',request_evidence='Return',lines=[first,second]))
+    assert prepared[1].duplicate_of_line is None
 
 
 def test_cross_line_quantity_quote_is_rejected(monkeypatch):
@@ -289,11 +321,15 @@ def test_unknown_status_reference_does_not_copy_senders_claimed_status(monkeypat
     assert not status["found"] and status["records"] == []
 
 
-def test_status_recovery_does_not_invent_id_or_add_new_claim_lines():
+def test_status_recovery_does_not_invent_or_borrow_claim_ids():
     empty = {"request_type": "status_enquiry", "request_evidence": "Status", "lines": []}
     assert not e.recover_status_references(e.ExtractedEmail.model_validate(empty), "Status please").lines
     empty["request_type"] = "new_claim"
-    assert not e.recover_status_references(e.ExtractedEmail.model_validate(empty), "Status CLM-2608-02345").lines
+    empty['request_evidence'] = 'Return stock'
+    recovered = e.recover_status_references(e.ExtractedEmail.model_validate(empty), 'Return stock. Previous case CLM-2608-02345')
+    assert len(recovered.lines) == 1  # retain the incomplete return request
+    assert recovered.lines[0].claim_no is None  # never borrow a status ID into a new claim
+    assert recovered.lines[0].batch_no is None and recovered.lines[0].qty_claimed is None
 
 
 def test_three_table_rows_keep_each_quantity_invoice_and_batch(monkeypatch):
@@ -384,6 +420,49 @@ def test_quote_alignment_never_substitutes_another_invoice_or_batch():
     }]})
     aligned, changed = e.align_source_quotes(item, "Returns\nB10 INV10\nB1 INV2\nB2 INV1")
     assert not changed and aligned.lines[0].line_evidence == "altered"
+
+
+@pytest.mark.parametrize('newline', ['\n', '\r\n'])
+def test_product_line_and_separate_invoice_align_to_exact_multiline_quote(monkeypatch, newline):
+    email = newline.join(['Hello,','We are holding 43 boxes (10 strips each) of Aceclo-PCM, batch L2420268, expiring Oct-26.','Invoice INV/N02/2505/036911.','Regards'])
+    install(monkeypatch, {'request_type':'new_claim','request_evidence':'holding','lines':[{
+        'line_evidence':'43 boxes Aceclo-PCM L2420268 Oct-26 INV/N02/2505/036911',
+        'batch_no':quoted('L2420268'),'original_invoice_ref':quoted('INV/N02/2505/036911'),
+        'qty_claimed':quoted('43'),'quantity_unit':quoted('boxes'), 'expiry_date_as_claimed':quoted('Oct-26'),
+    }]})
+    report = e.extract_email(email)
+    assert report.state == 'ready' and report.model_calls == 1
+    assert report.extraction.lines[0].line_evidence == newline.join(email.splitlines()[1:3])
+    assert report.prepared_lines[0].fields['qty_claimed'] == 43
+    assert report.prepared_lines[0].fields['quantity_unit'] == 'boxes'
+    assert 'expiry_date_as_claimed' not in report.prepared_lines[0].fields
+
+
+@pytest.mark.parametrize('email', [
+    'Return batch L2420268.\nOther product batch A2530386.\nInvoice INV/N02/2505/036911.',
+    'Return batch L2420268 and A2530386.\nInvoice INV/N02/2505/036911.',
+    'Return batch L2420268.\nInvoice INV/N02/2505/036911 for another product.',
+])
+def test_multiline_alignment_does_not_merge_different_claim_items(email):
+    item = e.ExtractedEmail.model_validate({'request_type':'new_claim','request_evidence':'Return','lines':[{
+        'line_evidence':'altered','batch_no':quoted('L2420268'),
+        'original_invoice_ref':quoted('INV/N02/2505/036911'),
+    }]})
+    aligned, changed = e.align_source_quotes(item, email)
+    assert not changed and aligned.lines[0].line_evidence == 'altered'
+
+
+def test_vague_return_request_is_not_lost_when_model_returns_no_product_lines(monkeypatch):
+    email='we have lot of expired stock of your company. pls take back asap.'
+    install(monkeypatch, {'request_type':'new_claim','request_evidence':'pls take back asap.','lines':[]})
+    report=e.extract_email(email)
+    assert report.state=='ready' and len(report.prepared_lines)==1
+    item=report.prepared_lines[0]
+    assert item.request_type=='new_claim' and item.fields=={}
+    assert set(item.audit_missing_fields)==set(e.REQUIRED)
+    assert not item.tool_results
+    assert report.extraction.lines[0].line_evidence=='pls take back asap.'
+    e.validate_grounding(report.extraction,email)
 
 
 def test_mailbox_name_batch_returns_candidates_without_authenticating_sender(monkeypatch):

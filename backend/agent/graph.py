@@ -14,7 +14,7 @@ from agent.llm import get_llm
 from agent.tools import TOOLS
 from agent.schemas import ClaimForm, ClaimSearch, WorkflowRequest, WorkflowResponse
 from agent.evidence import get_evidence_store
-from agent.rules import review_claim
+from agent.rules import assess_claim_screening, review_claim
 from agent.extraction import ExtractionReport, extract_email
 from agent.claim_tools import enrich_email_report, get_batch_intelligence, get_stock_allocation, review_scheme
 
@@ -151,6 +151,7 @@ def format_pending_response(state: WorkflowState) -> dict:
     evidence_result = state.get("evidence_result", {})
     status = evidence_result.get("status", "not_implemented")
     checks = state.get("checks", [])
+    assessment = assess_claim_screening(checks) if mode == "claims" else None
     if checks and mode == "claims":
         status = "potential_conflict" if any(c.outcome == "conflict" for c in checks) else "needs_information"
     extraction = state.get("email_extraction")
@@ -183,6 +184,7 @@ def format_pending_response(state: WorkflowState) -> dict:
             data_snapshot=evidence_result.get("data_snapshot", {}),
             warnings=[w for w in evidence_result.get("warnings", []) if not checks or w != "No policy checks or credit approval have been performed."] + (["Python record screens have run. Documentary verification and final approval remain with the responsible owners."] if checks else []),
             checks=checks,
+            claim_assessment=assessment,
             submitted_claim=evidence_result.get("submitted_claim"),
             email_extraction=extraction,
             model_calls=extraction.model_calls if extraction else 0,

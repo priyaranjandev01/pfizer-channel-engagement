@@ -6,7 +6,7 @@ observed-supply conflicts are not proof of excess payment in a complete ledger.
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
-from agent.schemas import EvidenceReference, RuleCheck, SourceRecord, SubmittedClaim
+from agent.schemas import ClaimAssessment, EvidenceReference, RuleCheck, SourceRecord, SubmittedClaim
 
 ClaimRecord = SourceRecord | SubmittedClaim
 
@@ -203,6 +203,36 @@ def review_claim(evidence: dict[str, list[SourceRecord]], submitted_claim: Submi
                         "Signed claim form, applicable physical/challan/LR verification and Finance authorization are not established by CSV status, verifier name or remarks. Short-supply document requirements need clarification.",
                         "§§5.3–5.6", [claim]))
     return checks
+
+
+def assess_claim_screening(checks: list[RuleCheck]) -> ClaimAssessment | None:
+    """Route completed record screens independently of unverified documents.
+
+    A conflict is a potential rejection for reconciliation, never a final decision.
+    Missing physical/documentary evidence cannot be verified from CSV status.
+    """
+    records = [c for c in checks if c.rule_id != "required_evidence"]
+    if not records:
+        return None
+    conflicts = [c for c in records if c.outcome == "conflict"]
+    reviews = [c for c in records if c.outcome == "needs_review"]
+    route = "potential_rejection" if conflicts else "human_review" if reviews else "records_passed"
+    actions = {
+        "records_passed": "Record checks passed. Collect and verify the required documents before requesting Finance approval.",
+        "potential_rejection": "Reconcile the flagged record conflicts and applicable policy exceptions before Finance considers rejection.",
+        "human_review": "Resolve the missing or ambiguous record evidence, then rerun the screening.",
+    }
+    documents = [c.message for c in checks if c.rule_id == "required_evidence"]
+    if not documents:
+        documents = ["Obtain the applicable claim documents, physical verification and Finance authorization; these have not been verified by this screening."]
+    # The missing-invoice alternative is an actionable document request as well
+    # as a record-identity issue. It must not disappear behind the generic gap.
+    documents = [c.message for c in reviews if c.rule_id == "invoice_identity"] + documents
+    reasons = [c.message for c in [*conflicts, *reviews]] or ["All available record checks passed, subject to their stated data-coverage and policy assumptions."]
+    return ClaimAssessment(record_screening=route,
+        passed_checks=sum(c.outcome == "pass" for c in records), record_check_count=len(records),
+        conflict_rule_ids=[c.rule_id for c in conflicts], review_rule_ids=[c.rule_id for c in reviews],
+        reasons=reasons, document_requests=list(dict.fromkeys(documents)), next_action=actions[route])
 
 
 def credit_review_opportunity(records):

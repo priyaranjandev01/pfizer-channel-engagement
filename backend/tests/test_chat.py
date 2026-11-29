@@ -314,3 +314,43 @@ def test_hosted_export_requires_explicit_consent():
         body={'message':'CLM-2608-02345'}
         if value is not None:body['hosted_processing_consent']=value
         assert client.post('/api/chat',json=body).status_code==422
+
+
+def test_stock_focus_uses_full_requested_group_and_corrects_wrong_model_numbers(monkeypatch):
+    request=ChatRequest(hosted_processing_consent=True,message='Latest stock and cover for Kolkata PFL1401')
+    use_model(monkeypatch,tool('get_stock_allocation',{}),AIMessage(content=json.dumps({
+        'response_type':'stock_review','summary':'Kolkata has zero stock and zero cover. [T1]',
+        'evidence_ids':['T1'],'sections':[{'tool_id':'T1','title':'Stock'}]})))
+    result=run_chat(request)
+    assert '40780' in result.answer and '5.58' in result.answer
+    assert 'zero stock' not in result.answer and result.structured.explanation_source=='python'
+    projection=chat.model_tool_result('get_stock_allocation',result.tool_calls[0]['result'],request)
+    assert projection['matched_groups']==1
+    assert projection['requested_groups'][0]['quantity_packs']=='40780'
+    assert 'source_rows' in projection['requested_groups'][0]
+
+
+def test_batch_counts_cannot_be_relabelled_by_model(monkeypatch):
+    use_model(monkeypatch,tool('get_batch_intelligence',{'batch_no':'A2530386'}),AIMessage(content=json.dumps({
+        'response_type':'batch_history','summary':'170 included sales rows. [T1]',
+        'evidence_ids':['T1'],'sections':[{'tool_id':'T1','title':'Batch'}]})))
+    result=run_chat(ChatRequest(hosted_processing_consent=True,message='Trace A2530386'))
+    assert '168 included sales rows' in result.answer and '170 included' not in result.answer
+    assert '2026-06-30' in result.answer and '[T1]' in result.answer
+
+
+def test_scheme_terms_filter_needs_no_proposed_order(monkeypatch):
+    model=use_model(monkeypatch,tool('get_registered_schemes',{'scheme_code':'QS-FY27Q2-A'}),AIMessage(content='Checked [T1]'))
+    result=run_chat(ChatRequest(hosted_processing_consent=True,message='Terms for QS-FY27Q2-A'))
+    assert len(result.tool_calls[0]['result']['schemes'])==1
+    assert '2026-09-22' in result.answer and '10 paid + 2 free' in result.answer
+    assert 'PFL1002' in result.answer and 'QS-FY25Q1-A' not in result.answer
+
+
+def test_missing_batch_gets_actionable_question_without_guessing_or_tools(monkeypatch):
+    use_model(monkeypatch,AIMessage(content=json.dumps({'response_type':'clarification',
+        'summary':'Can you confirm the batch for those 168 strips?', 'evidence_ids':[], 'sections':[]})))
+    result=run_chat(ChatRequest(hosted_processing_consent=True,message='Amlo 5 near expiry return, 168 strips. We do not have the batch written down.'))
+    assert result.state=='needs_clarification' and not result.tool_calls
+    assert 'confirm the batch number' in result.answer and 'pack label' in result.answer
+    assert 'no claim audit or approval has run' in result.answer

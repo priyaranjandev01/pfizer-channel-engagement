@@ -1,0 +1,81 @@
+{
+  "scope": "Deterministic grouping of the actual source-grounded live provider reply saved in repeated-email-quote-diagnostic.json",
+  "candidate_count": 1,
+  "mention_count": 2,
+  "quantities": [
+    61,
+    61
+  ],
+  "lines": [
+    {
+      "line_number": 1,
+      "fields": {
+        "batch_no": "L2430266",
+        "qty_claimed": 61,
+        "quantity_unit": "strips",
+        "original_invoice_ref": "INV/S02/2504/036190",
+        "product_text": "Cetirizine syp"
+      },
+      "missing_fields": [
+        "stockist_code",
+        "cnf_code",
+        "sku_code",
+        "claim_date",
+        "claim_type"
+      ],
+      "audit_missing_fields": [
+        "stockist_code",
+        "cnf_code",
+        "sku_code",
+        "claim_date",
+        "claim_type"
+      ],
+      "issues": [
+        "Unit is not explicitly packs. Confirm pack equivalence; do not silently convert strips/bottles/tubes.",
+        "Confirm full, unambiguous expiry_date_as_claimed; extracted text: Oct-26"
+      ],
+      "duplicate_of_line": null,
+      "mention_line_numbers": [
+        1,
+        2
+      ],
+      "tool_results": {},
+      "request_type": "new_claim"
+    },
+    {
+      "line_number": 2,
+      "fields": {
+        "batch_no": "L2430266",
+        "qty_claimed": 61,
+        "quantity_unit": "strips",
+        "original_invoice_ref": "INV/S02/2504/036190",
+        "product_text": "Cetirizine syp"
+      },
+      "missing_fields": [
+        "stockist_code",
+        "cnf_code",
+        "sku_code",
+        "claim_date",
+        "claim_type"
+      ],
+      "audit_missing_fields": [
+        "stockist_code",
+        "cnf_code",
+        "sku_code",
+        "claim_date",
+        "claim_type"
+      ],
+      "issues": [
+        "Unit is not explicitly packs. Confirm pack equivalence; do not silently convert strips/bottles/tubes.",
+        "Confirm full, unambiguous expiry_date_as_claimed; extracted text: Oct 2026",
+        "Repeated line candidate matches line 1; confirm whether intentional before auditing."
+      ],
+      "duplicate_of_line": 1,
+      "mention_line_numbers": [
+        2
+      ],
+      "tool_results": {},
+      "request_type": "new_claim"
+    }
+  ]
+}

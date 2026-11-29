@@ -1,0 +1,267 @@
+{
+  "request_id": "344eac36-20c8-4e6d-b35b-299182524236",
+  "mode": "claims",
+  "status": "extraction_ready",
+  "message": "Email fields extracted and source quotations validated. Review each line before audit; extraction is not verification or approval.",
+  "next_owner": "Finance",
+  "model_calls": 1,
+  "executed_nodes": [
+    "accept_request",
+    "extract_email",
+    "lookup_email_references",
+    "format_response"
+  ],
+  "evidence": {},
+  "data_snapshot": {},
+  "warnings": [],
+  "checks": [],
+  "claim_assessment": null,
+  "submitted_claim": null,
+  "email_extraction": {
+    "state": "ready",
+    "provider": "openrouter",
+    "model": "openai/gpt-4o-mini",
+    "model_calls": 1,
+    "input_tokens": 1587,
+    "output_tokens": 314,
+    "extraction": {
+      "request_type": "new_claim",
+      "request_evidence": "The Amlo 5 we got in April 2024 is near expiry, 168 strips.",
+      "lines": [
+        {
+          "line_evidence": "The Amlo 5 we got in April 2024 is near expiry, 168 strips.",
+          "request_type": "new_claim",
+          "request_evidence": "The Amlo 5 we got in April 2024 is near expiry, 168 strips.",
+          "claim_no": null,
+          "stockist_code": null,
+          "cnf_code": null,
+          "sku_code": null,
+          "batch_no": null,
+          "claim_date": null,
+          "claim_type": {
+            "text": "near expiry",
+            "quote": "is near expiry"
+          },
+          "qty_claimed": {
+            "text": "168",
+            "quote": "168 strips"
+          },
+          "quantity_unit": {
+            "text": "strips",
+            "quote": "168 strips"
+          },
+          "expiry_date_as_claimed": null,
+          "original_invoice_ref": null,
+          "claim_value_inr": null,
+          "product_text": {
+            "text": "Amlo 5",
+            "quote": "The Amlo 5"
+          },
+          "purchase_month": {
+            "text": "April 2024",
+            "quote": "in April 2024"
+          }
+        }
+      ]
+    },
+    "prepared_lines": [
+      {
+        "line_number": 1,
+        "fields": {
+          "claim_type": "Near expiry",
+          "qty_claimed": 168,
+          "quantity_unit": "strips",
+          "product_text": "Amlo 5",
+          "purchase_month": "2024-04"
+        },
+        "missing_fields": [
+          "stockist_code",
+          "cnf_code",
+          "sku_code",
+          "batch_no",
+          "claim_date"
+        ],
+        "audit_missing_fields": [
+          "stockist_code",
+          "cnf_code",
+          "sku_code",
+          "batch_no",
+          "claim_date"
+        ],
+        "issues": [
+          "Unit is not explicitly packs. Confirm pack equivalence; do not silently convert strips/bottles/tubes."
+        ],
+        "duplicate_of_line": null,
+        "tool_results": {
+          "purchase_candidates": {
+            "query": {
+              "product_text": "Amlo 5",
+              "purchase_month": "2024-04",
+              "stockist_code": null,
+              "stockist_name": "New Medicos"
+            },
+            "stockist_candidates": [
+              {
+                "source_file": "stockist_master.csv",
+                "source_row": 44,
+                "values": {
+                  "stockist_code": "STK0043",
+                  "stockist_name": "New Medicos",
+                  "cnf_code": "CF-N02",
+                  "city": "Bareilly",
+                  "state": "Uttar Pradesh",
+                  "appointed_on": "",
+                  "drug_licence_no": "UP-21B-31246",
+                  "gstin": "09AACAE7040E1Z7"
+                },
+                "provisional_analysis_included": true,
+                "exact_duplicate_of_source_row": null,
+                "normalized_duplicate_of_source_row": null
+              },
+              {
+                "source_file": "stockist_master.csv",
+                "source_row": 79,
+                "values": {
+                  "stockist_code": "STK0078",
+                  "stockist_name": "New Medicos",
+                  "cnf_code": "CF-W01",
+                  "city": "Pune",
+                  "state": "Maharashtra",
+                  "appointed_on": "",
+                  "drug_licence_no": "MH-21B-87105",
+                  "gstin": "27AAFDK1432B1Z4"
+                },
+                "provisional_analysis_included": true,
+                "exact_duplicate_of_source_row": null,
+                "normalized_duplicate_of_source_row": null
+              }
+            ],
+            "sku_candidates": [
+              {
+                "source_file": "sku_master.csv",
+                "source_row": 30,
+                "values": {
+                  "sku_code": "PFL1503",
+                  "product_description": "Amlodipine 5 mg tablets",
+                  "pack": "Strip of 15",
+                  "therapy_area": "Cardio-metabolic",
+                  "shelf_life_months": "36",
+                  "storage": "Below 30C",
+                  "nlem_scheduled": "Y",
+                  "pts_inr": "28.6",
+                  "mrp_inr": "40.0"
+                },
+                "provisional_analysis_included": true,
+                "exact_duplicate_of_source_row": null,
+                "normalized_duplicate_of_source_row": null
+              }
+            ],
+            "candidates": [
+              {
+                "invoice": {
+                  "source_file": "primary_sales.csv",
+                  "source_row": 89,
+                  "values": {
+                    "invoice_no": "INV/N02/2404/000599",
+                    "invoice_date": "2024-04-02",
+                    "cnf_code": "CF-N02",
+                    "stockist_code": "STK0043",
+                    "sku_code": "PFL1503",
+                    "batch_no": "L2350331",
+                    "ordered_qty": "673",
+                    "invoiced_qty": "673",
+                    "free_qty": "0",
+                    "pts_inr": "28.6",
+                    "net_value_inr": "19247.80",
+                    "scheme_code": ""
+                  },
+                  "provisional_analysis_included": true,
+                  "exact_duplicate_of_source_row": null,
+                  "normalized_duplicate_of_source_row": null
+                },
+                "product": {
+                  "source_file": "sku_master.csv",
+                  "source_row": 30,
+                  "values": {
+                    "sku_code": "PFL1503",
+                    "product_description": "Amlodipine 5 mg tablets",
+                    "pack": "Strip of 15",
+                    "therapy_area": "Cardio-metabolic",
+                    "shelf_life_months": "36",
+                    "storage": "Below 30C",
+                    "nlem_scheduled": "Y",
+                    "pts_inr": "28.6",
+                    "mrp_inr": "40.0"
+                  },
+                  "provisional_analysis_included": true,
+                  "exact_duplicate_of_source_row": null,
+                  "normalized_duplicate_of_source_row": null
+                },
+                "batch_records": [
+                  {
+                    "source_file": "batch_master.csv",
+                    "source_row": 517,
+                    "values": {
+                      "batch_no": "L2350331",
+                      "sku_code": "PFL1503",
+                      "mfg_site": "GOA-01",
+                      "mfg_date": "2023-11-05",
+                      "expiry_date": "2026-10-31",
+                      "batch_qty_packs": "153840"
+                    },
+                    "provisional_analysis_included": true,
+                    "exact_duplicate_of_source_row": null,
+                    "normalized_duplicate_of_source_row": null
+                  }
+                ],
+                "can_use_in_draft": true
+              }
+            ],
+            "total_candidates": 1,
+            "omitted_candidates": 0,
+            "excluded_repeat_rows": 0,
+            "requires_confirmation": true,
+            "message": "Possible purchases only. Confirm stockist identity and the batch on the returned goods before using an invoice/batch. Quantity was not converted and no claim audit has run.",
+            "data_snapshot": {
+              "manifest_sha256": "f524ebaa8e4231915dd22cc599a8e9a9bc725ce1a5c327799d1a745117c96d56",
+              "cleaned_sha256": {
+                "sku_master.csv": "4baf9ef44eafcf353274b51a81c42728922b277d5817e6a78b2f5c75ae95a5b3",
+                "batch_master.csv": "08d3e5751356b590370a77eb9ccc960c9ce1e9c4ee29fc30802528800512dcb6",
+                "stockist_master.csv": "0748a402e6654db9e7948cc2b626073e6e1d64648b9725d87b8e3eedb9aebc5d",
+                "primary_sales.csv": "e96f37dbbbf874fbe42c6d2291d9a46fa9d0c3f59c101774d0bf873d02172ac3",
+                "expiry_claims.csv": "5b17038f07dc5b326e9d45b563ee9bd18ea100a7662a75eb96df9f4e536a6144"
+              },
+              "date_ranges": {
+                "primary_sales.invoice_date": {
+                  "field": "invoice_date",
+                  "min": "2024-04-01",
+                  "max": "2026-09-30"
+                },
+                "expiry_claims.claim_date": {
+                  "field": "claim_date",
+                  "min": "2024-04-18",
+                  "max": "2026-09-30"
+                },
+                "expiry_claims.credit_note_date": {
+                  "field": "credit_note_date",
+                  "min": "2024-05-20",
+                  "max": "2026-09-30"
+                }
+              },
+              "basis": "All source rows retained in cleaned files. Only raw exact repeats excluded from provisional analysis. Normalized-equal candidates retained."
+            }
+          }
+        },
+        "request_type": "new_claim"
+      }
+    ],
+    "warnings": [
+      "Extraction is unverified. Review quoted fields, identity, dates and units before a structured claim audit. No attachments or approvals have been verified."
+    ],
+    "partial": false
+  },
+  "claim_search": null,
+  "batch_summary": null,
+  "stock_review": null,
+  "scheme_review": null
+}

@@ -3,6 +3,7 @@ import { CheckCircle2, CircleHelp, ShieldCheck, AlertTriangle, FileSearch, Loade
 import data from '../lib/snapshot.json';
 import { ApiError, reviewClaim, type ClaimFields, type ClaimType, type ReviewRequest, type ReviewResult, type RuleCheck } from '../lib/api';
 import { Header, Panel, Notice, Source, Badge, type Evidence } from '../components/ui';
+import ClaimAssessment from '../components/ClaimAssessment';
 
 type SavedCase = typeof data.cases[number];
 type Draft = Record<'claim_no' | 'stockist_code' | 'cnf_code' | 'sku_code' | 'batch_no' | 'qty_claimed' | 'original_invoice_ref' | 'claim_date' | 'expiry_date_as_claimed' | 'claim_value_inr', string> & { claim_type: ClaimType };
@@ -41,8 +42,11 @@ const money = (value: string) => new Intl.NumberFormat('en-IN', { style: 'curren
 export default function Claims({ onOpen }: { onOpen: (e: Evidence) => void }) {
   const [row, setRow] = useState(initial.source_row);
   const [draft, setDraft] = useState<Draft>(() => draftFrom(initial));
+  const [reviewMode, setReviewMode] = useState<'record' | 'form'>('record');
+  const [draftKind, setDraftKind] = useState<'edited' | 'new'>('edited');
   const [result, setResult] = useState<ReviewResult | null>(null);
-  const [resultKind, setResultKind] = useState<'form' | 'record'>('form');
+  const [resultKind, setResultKind] = useState<'form' | 'record'>('record');
+  const [resultDraftKind, setResultDraftKind] = useState<'edited' | 'new'>('edited');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const [formExpanded, setFormExpanded] = useState(true);
@@ -60,14 +64,25 @@ export default function Claims({ onOpen }: { onOpen: (e: Evidence) => void }) {
   }
   function choose(value: number) {
     invalidate(); setRow(value); setDraft(draftFrom(data.cases.find(c => c.source_row === value)!));
+    setReviewMode('record'); setDraftKind('edited');
   }
   function update<K extends keyof Draft>(name: K, value: Draft[K]) {
-    invalidate(); setDraft(previous => ({ ...previous, [name]: value }));
+    invalidate(); setDraft(previous => ({ ...previous, [name]: value })); setReviewMode('form');
+  }
+  function switchMode(mode: 'record' | 'form') {
+    invalidate(); setReviewMode(mode); setFormExpanded(true);
+    if (mode === 'record') { setDraft(draftFrom(selected)); setDraftKind('edited'); }
+  }
+  function startNew() {
+    invalidate(); setReviewMode('form'); setDraftKind('new'); setFormExpanded(true);
+    setDraft({ claim_no: '', stockist_code: '', cnf_code: '', sku_code: '', batch_no: '',
+      qty_claimed: '', original_invoice_ref: '', claim_date: '', expiry_date_as_claimed: '',
+      claim_value_inr: '', claim_type: 'Near expiry' });
   }
   async function review(request: Extract<ReviewRequest, { input_kind: 'form' | 'record' }>) {
     invalidate();
     const controller = new AbortController(); active.current = controller;
-    setPending(true); setResultKind(request.input_kind);
+    setPending(true); setResultKind(request.input_kind); setResultDraftKind(draftKind);
     try {
       const response = await reviewClaim(request, controller.signal);
       if (!controller.signal.aborted) {
@@ -82,6 +97,10 @@ export default function Claims({ onOpen }: { onOpen: (e: Evidence) => void }) {
   }
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (reviewMode === 'record') {
+      void review({ mode: 'claims', input_kind: 'record', record_id: selected.claim.claim_no });
+      return;
+    }
     const fields: ClaimFields = {
       stockist_code: draft.stockist_code, cnf_code: draft.cnf_code, sku_code: draft.sku_code,
       batch_no: draft.batch_no, claim_date: draft.claim_date, claim_type: draft.claim_type,
@@ -105,11 +124,10 @@ export default function Claims({ onOpen }: { onOpen: (e: Evidence) => void }) {
       {issue && <small className="field-error" id={`${name}-error`}>{issue}</small>}
     </label>;
   }
-  const valuation = result?.checks.find(c => c.rule_id === 'pts_valuation')?.calculations.reconstructed_claim_value_inr;
-  const conflicting = result?.status === 'potential_conflict';
-  const attention = result?.checks.filter(check => check.outcome !== 'pass').length || 0;
-  const passed = result?.checks.filter(check => check.outcome === 'pass').length || 0;
-  const visibleChecks = result?.checks.filter(check => filter === 'all' || (filter === 'passed' ? check.outcome === 'pass' : check.outcome !== 'pass')) || [];
+  const recordChecks = result?.checks.filter(check => !result.claim_assessment || check.rule_id !== 'required_evidence') || [];
+  const attention = recordChecks.filter(check => check.outcome !== 'pass').length;
+  const passed = recordChecks.filter(check => check.outcome === 'pass').length;
+  const visibleChecks = recordChecks.filter(check => filter === 'all' || (filter === 'passed' ? check.outcome === 'pass' : check.outcome !== 'pass'));
   const summaryValues = !formExpanded && resultKind === 'record' && result
     ? result.evidence.claim_records?.find(record => record.provisional_analysis_included)?.values || draft : draft;
 
@@ -121,14 +139,16 @@ export default function Claims({ onOpen }: { onOpen: (e: Evidence) => void }) {
 
   return <div className="claims-page"><Header eyebrow="Finance workspace · claim review" title="Claims Auditor">Check an existing claim or edited form against the supplied records. Findings support Finance review; they do not issue a credit.</Header>
     <div className="workspace-grid claims-workspace"><Panel className="claim-form-panel">
-      <div className="panel-top"><h2>Claim details</h2><button className="claim-toggle" aria-expanded={formExpanded} aria-controls="claim-form-body" onClick={() => setFormExpanded(!formExpanded)}>{formExpanded ? 'Collapse form' : <><Pencil size={14} />Edit claim details</>}<ChevronDown className={formExpanded ? 'rotated' : ''} size={17} /></button></div>
+      <div className="panel-top"><h2>Claim details</h2><button className="claim-toggle" aria-expanded={formExpanded} aria-controls="claim-form-body" onClick={() => setFormExpanded(!formExpanded)}>{formExpanded ? 'Hide details' : <><Pencil size={14} />Show details</>}<ChevronDown className={formExpanded ? 'rotated' : ''} size={17} /></button></div>
+      <div className="claim-mode-switch" role="group" aria-label="Choose claim review mode"><button aria-pressed={reviewMode === 'record'} onClick={() => switchMode('record')}>Review existing claim</button><button aria-pressed={reviewMode === 'form'} onClick={() => switchMode('form')}>Check new or edited claim</button></div>
+      <div className={`claim-mode-note ${reviewMode}`} role="status"><strong>{reviewMode === 'record' ? 'Existing claim review' : draftKind === 'new' ? 'New claim screening' : 'Edited claim screening'}</strong><p>{reviewMode === 'record' ? 'Reviews the selected saved record. Editing a field switches to checking an edited submission.' : 'Checks the entered details as a submission. An existing claim number triggers resubmission and earlier-credit checks.'}</p>{reviewMode === 'form' && draftKind !== 'new' && <button className="claim-new-button" onClick={startNew}>Start a blank new claim</button>}</div>
       <div className="claim-overview"><span><small>Claim</small><strong>{summaryValues.claim_no || 'Not assigned'}</strong></span><span><small>Stockist</small><strong>{summaryValues.stockist_code || 'Not entered'}</strong></span><span><small>Batch</small><strong>{summaryValues.batch_no || 'Not entered'}</strong></span><span><small>Quantity</small><strong>{summaryValues.qty_claimed || '—'} packs</strong></span><span><small>Type</small><strong>{summaryValues.claim_type}</strong></span></div>
       <div id="claim-form-body" hidden={!formExpanded}>
-      <div className="claim-case-picker">
-      <label className="field">Load a discovery case<select aria-label="Load a discovery case" value={row} onChange={e => choose(Number(e.target.value))}>{data.cases.map(c => <option value={c.source_row} key={c.source_row}>{c.claim.claim_no} · {c.claim.status}</option>)}</select></label>
-      <p className="small muted">Saved examples prefill this form. Submitted values are checked as assertions against the cleaned CSV records.</p>
-      </div>
-      <form onSubmit={submit}>
+      {(reviewMode === 'record' || draftKind !== 'new') && <div className="claim-case-picker">
+      <label className="field">Choose an existing claim<select aria-label="Choose an existing claim" value={row} onChange={e => choose(Number(e.target.value))}>{data.cases.map(c => <option value={c.source_row} key={c.source_row}>{c.claim.claim_no} · {c.claim.status}</option>)}</select></label>
+      <p className="small muted">Choosing a saved claim switches to reviewing its original record.</p>
+      </div>}
+      <form onSubmit={submit} noValidate={reviewMode === 'record'}>
         <fieldset className="claim-fields" disabled={pending}>
           <div className="form-grid">
             {field('claim_no', 'Claim number (optional)')}
@@ -145,22 +165,21 @@ export default function Claims({ onOpen }: { onOpen: (e: Evidence) => void }) {
             {field('claim_value_inr', 'Claim value INR (optional)', { type: 'number' })}
             {field('original_invoice_ref', 'Original invoice reference (optional)', { span: true, hint: 'If missing, batch-ledger evidence and written Area Manager approval must be established.' })}
           </div>
-          <div className="claim-submit-row"><p className="small muted">Existing claim numbers are checked for prior records and credits.</p><button type="submit" className="primary-button">{pending ? <LoaderCircle className="spin" size={17} /> : <FileSearch size={17} />}{pending ? 'Checking records…' : 'Check claim form'}</button></div>
+          <div className="claim-submit-row"><p className="small muted">{reviewMode === 'record' ? `Reviewing saved claim ${selected.claim.claim_no}.` : 'Edited/new details do not replace the saved record.'}</p><button type="submit" className="primary-button">{pending ? <LoaderCircle className="spin" size={17} /> : <FileSearch size={17} />}{pending ? 'Checking records…' : reviewMode === 'record' ? 'Review existing claim' : draftKind === 'new' ? 'Check new claim' : 'Check edited claim'}</button></div>
         </fieldset>
       </form>
       {error && <div className="review-error" role="alert"><strong>Review unavailable</strong><p>{error.message}</p>{Object.entries(error.fields).map(([name, message]) => <p key={name}>{name}: {message}</p>)}</div>}
       </div>
-      <div className="claim-saved-row"><div><span className="small muted">Saved reference: {selected.claim.claim_no} · {selected.claim.status}</span><Source label={`expiry_claims.csv · row ${row}`} content={selected.claim} onOpen={onOpen} /></div><button className="claim-original-button" disabled={pending} onClick={() => void review({ mode: 'claims', input_kind: 'record', record_id: selected.claim.claim_no })}>Review original record</button></div>
+      {(reviewMode === 'record' || draftKind !== 'new') && <div className="claim-saved-row"><div><span className="small muted">Saved reference: {selected.claim.claim_no} · {selected.claim.status}</span><Source label={`expiry_claims.csv · row ${row}`} content={selected.claim} onOpen={onOpen} /></div></div>}
     </Panel>
     <Panel className="audit-panel"><div className="panel-top"><h2 ref={findingsHeading} tabIndex={-1}>Review findings</h2><ShieldCheck className="teal-text" size={23} /></div>
       <div aria-live="polite" aria-atomic="true">{pending && <p className="review-loading" role="status">Retrieving source records and running Python checks…</p>}</div>
       {!result && !pending && <div className="review-intro"><FileSearch size={42} /><h3>Follow the record.</h3><p>{error ? 'No result is available. Resolve the error and submit again.' : 'Submit the form to retrieve source evidence and run the backend checks.'}</p></div>}
       {result && <>
-        <div className="review-verdict" role="status"><Badge tone={conflicting ? 'danger' : 'warning'}><AlertTriangle size={13} />{conflicting ? 'Potential conflict' : 'Needs information'}</Badge>
-          {valuation && <div className="verdict-value"><span>RECONSTRUCTED CLAIM VALUE</span><strong>{money(valuation)}</strong></div>}
-          <p>{result.message}</p><p><strong>Next owner:</strong> {result.next_owner} · {resultKind === 'form' ? 'Submitted form' : 'Original register record'}</p>
-        </div>
-        <div className="check-filters" role="group" aria-label="Filter review checks"><button aria-pressed={filter === 'attention'} onClick={() => { setFilter('attention'); setExpandedCheck(null); }}>Needs attention <span>{attention}</span></button><button aria-pressed={filter === 'all'} onClick={() => { setFilter('all'); setExpandedCheck(null); }}>All checks <span>{result.checks.length}</span></button><button aria-pressed={filter === 'passed'} onClick={() => { setFilter('passed'); setExpandedCheck(null); }}>Passed screens <span>{passed}</span></button></div>
+        <div className="claim-result-mode"><Badge tone={resultKind === 'record' ? 'success' : 'warning'}>{resultKind === 'record' ? 'Existing claim review' : resultDraftKind === 'new' ? 'New claim screening' : 'Edited claim screening'}</Badge><span>{resultKind === 'record' ? 'Saved register record' : 'Submitted details, including resubmission checks'}</span></div>
+        <ClaimAssessment result={result} />
+        <p className="small muted claim-review-context">{resultKind === 'form' ? resultDraftKind === 'new' ? 'New claim form' : 'Edited claim form' : 'Original register record'} · Next owner: {result.next_owner}</p>
+        <div className="check-filters" role="group" aria-label="Filter review checks"><button aria-pressed={filter === 'attention'} onClick={() => { setFilter('attention'); setExpandedCheck(null); }}>Needs attention <span>{attention}</span></button><button aria-pressed={filter === 'all'} onClick={() => { setFilter('all'); setExpandedCheck(null); }}>Record checks <span>{recordChecks.length}</span></button><button aria-pressed={filter === 'passed'} onClick={() => { setFilter('passed'); setExpandedCheck(null); }}>Passed screens <span>{passed}</span></button></div>
         <div className="audit-list live-checks">{visibleChecks.map(check => <details className={`audit-item compact-check ${check.outcome}`} key={check.rule_id} open={expandedCheck === check.rule_id}>
           <summary onClick={event => { event.preventDefault(); setExpandedCheck(expandedCheck === check.rule_id ? null : check.rule_id); }}>
           <span className={`check-icon ${check.outcome === 'pass' ? 'record' : check.outcome === 'conflict' ? 'conflict' : 'review'}`}>{check.outcome === 'pass' ? <CheckCircle2 size={18} /> : check.outcome === 'conflict' ? <AlertTriangle size={18} /> : <CircleHelp size={18} />}</span>

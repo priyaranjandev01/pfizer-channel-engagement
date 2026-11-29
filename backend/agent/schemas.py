@@ -158,6 +158,19 @@ class WorkflowRequest(BaseModel):
         return self
 
 
+class ClaimAssessment(BaseModel):
+    record_screening: Literal["records_passed", "potential_rejection", "human_review"]
+    passed_checks: int
+    record_check_count: int
+    conflict_rule_ids: list[str] = Field(default_factory=list)
+    review_rule_ids: list[str] = Field(default_factory=list)
+    reasons: list[str]
+    document_readiness: Literal["awaiting_evidence"] = "awaiting_evidence"
+    document_requests: list[str]
+    next_action: str
+    final_decision: Literal["not_issued"] = "not_issued"
+
+
 class WorkflowResponse(BaseModel):
     request_id: str
     mode: Mode
@@ -170,6 +183,7 @@ class WorkflowResponse(BaseModel):
     data_snapshot: dict[str, Any] = Field(default_factory=dict)
     warnings: list[str] = Field(default_factory=list)
     checks: list["RuleCheck"] = Field(default_factory=list)
+    claim_assessment: ClaimAssessment | None = None
     submitted_claim: SubmittedClaim | None = None
     email_extraction: ExtractionReport | None = None
     claim_search: dict[str, Any] | None = None

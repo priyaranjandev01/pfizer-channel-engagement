@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import os
+import re
 from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
@@ -41,6 +42,7 @@ class EvidenceStore:
         self._indexes = {}
         self._supply = defaultdict(list)
         self._history = defaultdict(list)
+        self._purchases_by_stockist_month = defaultdict(list)
         self._batch_history = {"primary_sales": defaultdict(list), "expiry_claims": defaultdict(list)}
         try:
             manifest_bytes = (directory / "manifest.json").read_bytes()
@@ -71,6 +73,7 @@ class EvidenceStore:
                     index[identifier(record.values[key])].append(record)
                     if table == "primary_sales":
                         self._supply[self._identity(record)].append(record)
+                        self._purchases_by_stockist_month[(record.values.get('stockist_code', ''), record.values.get('invoice_date', '')[:7])].append(record)
                     elif table == "expiry_claims":
                         self._history[self._history_identity(record)].append(record)
                 self._tables[table] = records
@@ -419,6 +422,51 @@ class EvidenceStore:
                 'Aging-only and ambiguous repeated-grain pairs are excluded from the potential-exception table.',
                 'No FIFO conclusion is possible without receipt/GRN history. No loss, savings or approval is inferred.'],
             'data_snapshot':{**stock['data_snapshot'],'fefo_report_sha256':report_hash}}
+
+    def find_purchase_candidates(self, product_text: str, purchase_month: str,
+                                 stockist_code: str | None = None, stockist_name: str | None = None) -> dict:
+        """Product prefix/strength + month candidates. Never infer returned-goods identity."""
+        if not re.fullmatch(r'\d{4}-(?:0[1-9]|1[0-2])', purchase_month):
+            raise ValueError('An explicit YYYY-MM purchase month is required')
+        normalize = lambda text: ' '.join(text.split()).casefold()
+        stockists = [r for r in self._tables['stockist_master'] if r.provisional_analysis_included and (
+            identifier(r.values.get('stockist_code', '')) == identifier(stockist_code) if stockist_code else
+            bool(stockist_name) and normalize(r.values.get('stockist_name', '')) == normalize(stockist_name))]
+        tokens = re.findall(r'[a-z]+|\d+', product_text.casefold())
+        words = [t for t in tokens if t.isalpha() and t not in {'mg', 'ml', 'tab', 'tabs', 'tablet', 'tablets', 'strip', 'strips', 'syrup', 'syp', 'capsule', 'capsules'}]
+        strengths = {t for t in tokens if t.isdigit()}
+        products = []
+        for r in self._tables['sku_master']:
+            if not r.provisional_analysis_included or not words:
+                continue
+            master = re.findall(r'[a-z]+|\d+', r.values.get('product_description', '').casefold())
+            if all(any(m == w or len(w) >= 4 and m.startswith(w) for m in master) for w in words) and strengths.issubset(set(master)):
+                products.append(r)
+        skus = {r.values['sku_code']: r for r in products}
+        matches, excluded = [], 0
+        for stockist in stockists:
+            for row in self._purchases_by_stockist_month.get((stockist.values['stockist_code'], purchase_month), []):
+                if row.values.get('sku_code') not in skus:
+                    continue
+                if not row.provisional_analysis_included:
+                    excluded += 1
+                    continue
+                batch = [b for b in self._indexes['batch_master'].get(identifier(row.values.get('batch_no', '')), [])
+                         if b.provisional_analysis_included and b.values.get('sku_code') == row.values.get('sku_code')]
+                matches.append({'invoice': row.model_dump(), 'product': skus[row.values['sku_code']].model_dump(),
+                                'batch_records': [b.model_dump() for b in batch],
+                                'can_use_in_draft': len(batch) == 1 and not row.normalized_duplicate_of_source_row})
+        matches.sort(key=lambda item: (item['invoice']['values'].get('invoice_date', ''), item['invoice']['source_row']))
+        return {'query': {'product_text': product_text, 'purchase_month': purchase_month,
+                         'stockist_code': stockist_code, 'stockist_name': stockist_name},
+                'stockist_candidates': [r.model_dump() for r in stockists],
+                'sku_candidates': [r.model_dump() for r in products],
+                'candidates': matches[:50], 'total_candidates': len(matches),
+                'omitted_candidates': max(0, len(matches)-50), 'excluded_repeat_rows': excluded,
+                'requires_confirmation': True,
+                'message': 'Possible purchases only. Confirm stockist identity and the batch on the returned goods before using an invoice/batch. Quantity was not converted and no claim audit has run.' if stockists else
+                           'A stockist code or exact master-name match is needed before searching customer purchases. Sender names are hints, not authentication.',
+                'data_snapshot': json.loads(json.dumps(self._snapshot))}
 
     def find_claims_by_stockist_name(self, stockist_name: str, batch_no: str) -> dict:
         """Exact display-name candidates only. Never authenticate or select a stockist."""

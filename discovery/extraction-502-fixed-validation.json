@@ -1,0 +1,460 @@
+{
+  "http_status": 200,
+  "result": {
+    "request_id": "4b217c3f-7d65-4f47-81a0-f4fc054fc98c",
+    "mode": "claims",
+    "status": "extraction_ready",
+    "message": "Email fields extracted and source quotations validated. Review each line before audit; extraction is not verification or approval.",
+    "next_owner": "Finance",
+    "model_calls": 1,
+    "executed_nodes": [
+      "accept_request",
+      "extract_email",
+      "lookup_email_references",
+      "format_response"
+    ],
+    "evidence": {},
+    "data_snapshot": {},
+    "warnings": [],
+    "checks": [],
+    "claim_assessment": null,
+    "submitted_claim": null,
+    "email_extraction": {
+      "state": "ready",
+      "provider": "openrouter",
+      "model": "openai/gpt-4o-mini",
+      "model_calls": 1,
+      "input_tokens": 1594,
+      "output_tokens": 401,
+      "extraction": {
+        "request_type": "new_claim",
+        "request_evidence": "We are holding 43 boxes (10 strips each) of Aceclo-PCM, batch L2420268, expiring Oct-26.",
+        "lines": [
+          {
+            "line_evidence": "We are holding 43 boxes (10 strips each) of Aceclo-PCM, batch L2420268, expiring Oct-26.\r\nInvoice INV/N02/2505/036911.",
+            "request_type": "new_claim",
+            "request_evidence": "We are holding 43 boxes (10 strips each) of Aceclo-PCM, batch L2420268, expiring Oct-26.",
+            "claim_no": null,
+            "stockist_code": null,
+            "cnf_code": null,
+            "sku_code": null,
+            "batch_no": {
+              "text": "L2420268",
+              "quote": "batch L2420268"
+            },
+            "claim_date": null,
+            "claim_type": {
+              "text": "near expiry",
+              "quote": "near expiry"
+            },
+            "qty_claimed": {
+              "text": "43",
+              "quote": "43"
+            },
+            "quantity_unit": {
+              "text": "boxes",
+              "quote": "boxes"
+            },
+            "expiry_date_as_claimed": {
+              "text": "Oct-26",
+              "quote": "expiring Oct-26"
+            },
+            "original_invoice_ref": {
+              "text": "INV/N02/2505/036911",
+              "quote": "Invoice INV/N02/2505/036911"
+            },
+            "claim_value_inr": null,
+            "product_text": {
+              "text": "Aceclo-PCM",
+              "quote": "Aceclo-PCM"
+            },
+            "purchase_month": null
+          }
+        ]
+      },
+      "prepared_lines": [
+        {
+          "line_number": 1,
+          "fields": {
+            "batch_no": "L2420268",
+            "claim_type": "Near expiry",
+            "qty_claimed": 43,
+            "quantity_unit": "boxes",
+            "original_invoice_ref": "INV/N02/2505/036911",
+            "product_text": "Aceclo-PCM"
+          },
+          "missing_fields": [
+            "stockist_code",
+            "cnf_code",
+            "sku_code",
+            "claim_date"
+          ],
+          "audit_missing_fields": [
+            "stockist_code",
+            "cnf_code",
+            "sku_code",
+            "claim_date"
+          ],
+          "issues": [
+            "Unit is not explicitly packs. Confirm pack equivalence; do not silently convert strips/bottles/tubes.",
+            "Confirm full, unambiguous expiry_date_as_claimed; extracted text: Oct-26"
+          ],
+          "duplicate_of_line": null,
+          "tool_results": {
+            "lookup_batch": {
+              "found": true,
+              "batch_records": [
+                {
+                  "source_file": "batch_master.csv",
+                  "source_row": 263,
+                  "values": {
+                    "batch_no": "L2420268",
+                    "sku_code": "PFL1202",
+                    "mfg_site": "GOA-01",
+                    "mfg_date": "2024-11-14",
+                    "expiry_date": "2026-10-31",
+                    "batch_qty_packs": "213760"
+                  },
+                  "provisional_analysis_included": true,
+                  "exact_duplicate_of_source_row": null,
+                  "normalized_duplicate_of_source_row": null
+                }
+              ],
+              "sku_records": [
+                {
+                  "source_file": "sku_master.csv",
+                  "source_row": 16,
+                  "values": {
+                    "sku_code": "PFL1202",
+                    "product_description": "Aceclofenac 100 mg + Paracetamol 325 mg tablets",
+                    "pack": "Strip of 10",
+                    "therapy_area": "Pain and inflammation",
+                    "shelf_life_months": "24",
+                    "storage": "Below 30C",
+                    "nlem_scheduled": "N",
+                    "pts_inr": "61.8",
+                    "mrp_inr": "86.5"
+                  },
+                  "provisional_analysis_included": true,
+                  "exact_duplicate_of_source_row": null,
+                  "normalized_duplicate_of_source_row": null
+                }
+              ],
+              "warning": "Master dates and pack definitions are source facts; claimed dates and unit equivalence still need comparison and confirmation."
+            },
+            "lookup_invoice": {
+              "found": true,
+              "invoice_records": [
+                {
+                  "source_file": "primary_sales.csv",
+                  "source_row": 41860,
+                  "values": {
+                    "invoice_no": "INV/N02/2505/036911",
+                    "invoice_date": "2025-05-30",
+                    "cnf_code": "CF-N02",
+                    "stockist_code": "STK0047",
+                    "sku_code": "PFL1202",
+                    "batch_no": "L2420268",
+                    "ordered_qty": "1981",
+                    "invoiced_qty": "533",
+                    "free_qty": "0",
+                    "pts_inr": "61.8",
+                    "net_value_inr": "32939.4",
+                    "scheme_code": ""
+                  },
+                  "provisional_analysis_included": true,
+                  "exact_duplicate_of_source_row": null,
+                  "normalized_duplicate_of_source_row": null
+                },
+                {
+                  "source_file": "primary_sales.csv",
+                  "source_row": 41861,
+                  "values": {
+                    "invoice_no": "INV/N02/2505/036911",
+                    "invoice_date": "2025-05-30",
+                    "cnf_code": "CF-N02",
+                    "stockist_code": "STK0047",
+                    "sku_code": "PFL1202",
+                    "batch_no": "L2420268",
+                    "ordered_qty": "1981",
+                    "invoiced_qty": "1448",
+                    "free_qty": "0",
+                    "pts_inr": "61.8",
+                    "net_value_inr": "89486.4",
+                    "scheme_code": ""
+                  },
+                  "provisional_analysis_included": true,
+                  "exact_duplicate_of_source_row": null,
+                  "normalized_duplicate_of_source_row": null
+                }
+              ],
+              "matching_invoice_records": [
+                {
+                  "source_file": "primary_sales.csv",
+                  "source_row": 41860,
+                  "values": {
+                    "invoice_no": "INV/N02/2505/036911",
+                    "invoice_date": "2025-05-30",
+                    "cnf_code": "CF-N02",
+                    "stockist_code": "STK0047",
+                    "sku_code": "PFL1202",
+                    "batch_no": "L2420268",
+                    "ordered_qty": "1981",
+                    "invoiced_qty": "533",
+                    "free_qty": "0",
+                    "pts_inr": "61.8",
+                    "net_value_inr": "32939.4",
+                    "scheme_code": ""
+                  },
+                  "provisional_analysis_included": true,
+                  "exact_duplicate_of_source_row": null,
+                  "normalized_duplicate_of_source_row": null
+                },
+                {
+                  "source_file": "primary_sales.csv",
+                  "source_row": 41861,
+                  "values": {
+                    "invoice_no": "INV/N02/2505/036911",
+                    "invoice_date": "2025-05-30",
+                    "cnf_code": "CF-N02",
+                    "stockist_code": "STK0047",
+                    "sku_code": "PFL1202",
+                    "batch_no": "L2420268",
+                    "ordered_qty": "1981",
+                    "invoiced_qty": "1448",
+                    "free_qty": "0",
+                    "pts_inr": "61.8",
+                    "net_value_inr": "89486.4",
+                    "scheme_code": ""
+                  },
+                  "provisional_analysis_included": true,
+                  "exact_duplicate_of_source_row": null,
+                  "normalized_duplicate_of_source_row": null
+                }
+              ],
+              "warning": "Recorded billing identity is not sender authentication. No invoice quantities have been reconciled against returns."
+            },
+            "find_existing_claims": {
+              "message": "No matching claim found in the supplied register. Review the invoice evidence, request the previous claim number or obtain an updated register.",
+              "claim_search": {
+                "query": {
+                  "batch_no": "L2420268",
+                  "original_invoice_ref": "INV/N02/2505/036911"
+                },
+                "invoice_identities": [
+                  {
+                    "stockist_code": "STK0047",
+                    "cnf_code": "CF-N02",
+                    "sku_code": "PFL1202",
+                    "batch_no": "L2420268"
+                  }
+                ],
+                "candidates": []
+              },
+              "evidence": {
+                "invoice_records": [
+                  {
+                    "source_file": "primary_sales.csv",
+                    "source_row": 41860,
+                    "values": {
+                      "invoice_no": "INV/N02/2505/036911",
+                      "invoice_date": "2025-05-30",
+                      "cnf_code": "CF-N02",
+                      "stockist_code": "STK0047",
+                      "sku_code": "PFL1202",
+                      "batch_no": "L2420268",
+                      "ordered_qty": "1981",
+                      "invoiced_qty": "533",
+                      "free_qty": "0",
+                      "pts_inr": "61.8",
+                      "net_value_inr": "32939.4",
+                      "scheme_code": ""
+                    },
+                    "provisional_analysis_included": true,
+                    "exact_duplicate_of_source_row": null,
+                    "normalized_duplicate_of_source_row": null
+                  },
+                  {
+                    "source_file": "primary_sales.csv",
+                    "source_row": 41861,
+                    "values": {
+                      "invoice_no": "INV/N02/2505/036911",
+                      "invoice_date": "2025-05-30",
+                      "cnf_code": "CF-N02",
+                      "stockist_code": "STK0047",
+                      "sku_code": "PFL1202",
+                      "batch_no": "L2420268",
+                      "ordered_qty": "1981",
+                      "invoiced_qty": "1448",
+                      "free_qty": "0",
+                      "pts_inr": "61.8",
+                      "net_value_inr": "89486.4",
+                      "scheme_code": ""
+                    },
+                    "provisional_analysis_included": true,
+                    "exact_duplicate_of_source_row": null,
+                    "normalized_duplicate_of_source_row": null
+                  }
+                ],
+                "matching_invoice_records": [
+                  {
+                    "source_file": "primary_sales.csv",
+                    "source_row": 41860,
+                    "values": {
+                      "invoice_no": "INV/N02/2505/036911",
+                      "invoice_date": "2025-05-30",
+                      "cnf_code": "CF-N02",
+                      "stockist_code": "STK0047",
+                      "sku_code": "PFL1202",
+                      "batch_no": "L2420268",
+                      "ordered_qty": "1981",
+                      "invoiced_qty": "533",
+                      "free_qty": "0",
+                      "pts_inr": "61.8",
+                      "net_value_inr": "32939.4",
+                      "scheme_code": ""
+                    },
+                    "provisional_analysis_included": true,
+                    "exact_duplicate_of_source_row": null,
+                    "normalized_duplicate_of_source_row": null
+                  },
+                  {
+                    "source_file": "primary_sales.csv",
+                    "source_row": 41861,
+                    "values": {
+                      "invoice_no": "INV/N02/2505/036911",
+                      "invoice_date": "2025-05-30",
+                      "cnf_code": "CF-N02",
+                      "stockist_code": "STK0047",
+                      "sku_code": "PFL1202",
+                      "batch_no": "L2420268",
+                      "ordered_qty": "1981",
+                      "invoiced_qty": "1448",
+                      "free_qty": "0",
+                      "pts_inr": "61.8",
+                      "net_value_inr": "89486.4",
+                      "scheme_code": ""
+                    },
+                    "provisional_analysis_included": true,
+                    "exact_duplicate_of_source_row": null,
+                    "normalized_duplicate_of_source_row": null
+                  }
+                ],
+                "batch_records": [
+                  {
+                    "source_file": "batch_master.csv",
+                    "source_row": 263,
+                    "values": {
+                      "batch_no": "L2420268",
+                      "sku_code": "PFL1202",
+                      "mfg_site": "GOA-01",
+                      "mfg_date": "2024-11-14",
+                      "expiry_date": "2026-10-31",
+                      "batch_qty_packs": "213760"
+                    },
+                    "provisional_analysis_included": true,
+                    "exact_duplicate_of_source_row": null,
+                    "normalized_duplicate_of_source_row": null
+                  }
+                ],
+                "sku_records": [
+                  {
+                    "source_file": "sku_master.csv",
+                    "source_row": 16,
+                    "values": {
+                      "sku_code": "PFL1202",
+                      "product_description": "Aceclofenac 100 mg + Paracetamol 325 mg tablets",
+                      "pack": "Strip of 10",
+                      "therapy_area": "Pain and inflammation",
+                      "shelf_life_months": "24",
+                      "storage": "Below 30C",
+                      "nlem_scheduled": "N",
+                      "pts_inr": "61.8",
+                      "mrp_inr": "86.5"
+                    },
+                    "provisional_analysis_included": true,
+                    "exact_duplicate_of_source_row": null,
+                    "normalized_duplicate_of_source_row": null
+                  }
+                ],
+                "stockist_records": [
+                  {
+                    "source_file": "stockist_master.csv",
+                    "source_row": 48,
+                    "values": {
+                      "stockist_code": "STK0047",
+                      "stockist_name": "Shree Pharma",
+                      "cnf_code": "CF-N02",
+                      "city": "Gorakhpur",
+                      "state": "Uttar Pradesh",
+                      "appointed_on": "",
+                      "drug_licence_no": "UP-20B-16109",
+                      "gstin": "09AACDK2855A1Z8"
+                    },
+                    "provisional_analysis_included": true,
+                    "exact_duplicate_of_source_row": null,
+                    "normalized_duplicate_of_source_row": null
+                  }
+                ],
+                "exact_invoice_claim_records": [],
+                "related_claim_records": []
+              },
+              "data_snapshot": {
+                "manifest_sha256": "f524ebaa8e4231915dd22cc599a8e9a9bc725ce1a5c327799d1a745117c96d56",
+                "cleaned_sha256": {
+                  "sku_master.csv": "4baf9ef44eafcf353274b51a81c42728922b277d5817e6a78b2f5c75ae95a5b3",
+                  "batch_master.csv": "08d3e5751356b590370a77eb9ccc960c9ce1e9c4ee29fc30802528800512dcb6",
+                  "stockist_master.csv": "0748a402e6654db9e7948cc2b626073e6e1d64648b9725d87b8e3eedb9aebc5d",
+                  "primary_sales.csv": "e96f37dbbbf874fbe42c6d2291d9a46fa9d0c3f59c101774d0bf873d02172ac3",
+                  "expiry_claims.csv": "5b17038f07dc5b326e9d45b563ee9bd18ea100a7662a75eb96df9f4e536a6144"
+                },
+                "date_ranges": {
+                  "primary_sales.invoice_date": {
+                    "field": "invoice_date",
+                    "min": "2024-04-01",
+                    "max": "2026-09-30"
+                  },
+                  "expiry_claims.claim_date": {
+                    "field": "claim_date",
+                    "min": "2024-04-18",
+                    "max": "2026-09-30"
+                  },
+                  "expiry_claims.credit_note_date": {
+                    "field": "credit_note_date",
+                    "min": "2024-05-20",
+                    "max": "2026-09-30"
+                  }
+                },
+                "basis": "All source rows retained in cleaned files. Only raw exact repeats excluded from provisional analysis. Normalized-equal candidates retained."
+              },
+              "warnings": [
+                "Read-only history search. Candidates are not a new claim, duplicate-payment finding or approval.",
+                "Invoice-linked stockist identity comes from ledger records, not sender-name authentication; confirm the sender before acting.",
+                "Quantity units, claim date/category and exact claimed expiry are not required for history lookup. They remain necessary for any later new-claim audit.",
+                "Missing claims in an incomplete/static extract do not prove no earlier submission exists. Ask for a prior claim ID or an updated register when needed."
+              ]
+            },
+            "expiry_comparison": {
+              "claimed_text": "Oct-26",
+              "recorded_expiry_dates": [
+                "2026-10-31"
+              ],
+              "outcome": "match",
+              "message": "Claimed expiry matches the batch master at month precision. No claimed expiry day was inferred."
+            }
+          },
+          "request_type": "new_claim"
+        }
+      ],
+      "warnings": [
+        "Quotation formatting was aligned to exact source text using unambiguous references. Extracted values were not changed; review the quoted evidence.",
+        "Extraction is unverified. Review quoted fields, identity, dates and units before a structured claim audit. No attachments or approvals have been verified."
+      ],
+      "partial": false
+    },
+    "claim_search": null,
+    "batch_summary": null,
+    "stock_review": null,
+    "scheme_review": null
+  }
+}
